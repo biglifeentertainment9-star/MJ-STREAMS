@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#0c0c0e;border-top:1px solid #222;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4% calc(8px + env(safe-area-inset-bottom))}
 .bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#888;font-weight:700}.bottom-nav button.active{color:#fff}
 .wa-float{position:fixed;right:16px;bottom:84px;z-index:101;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.45);border:2px solid #fff}
-.empty{text-align:center;padding:40px 10px;color:#888}.empty h3{color:#fff}
+.empty{text-align:center;padding:40px 10px;color:#888}.empty h3{color:#fff}.row-track>.empty{min-width:100%;box-sizing:border-box}
 .progress{height:6px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.vj-grid,.genre-grid{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr}.pay-box{grid-template-columns:1fr}.movie-card{flex:0 0 150px}.sign-btn{display:inline-flex;padding:8px 10px;font-size:11px;min-width:66px}.search-wrap{min-width:0;padding:8px 10px}.topbar-inner{gap:8px}.brand-name{font-size:16px}.hero-bg2{display:none}.hero{min-height:360px}.hero h1{font-size:30px}.footer{grid-template-columns:1fr 1fr}.other-search{flex-wrap:wrap}}
 
@@ -159,7 +159,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 </div>
 
 <div id="page-home" class="page active">
-<section class="hero"><div class="hero-bg" id="heroBg">FALL 2 DEADPOINT</div><div class="hero-bg2" id="heroPoster">FALL 2</div><div class="hero-content"><span class="featured-badge">FEATURED</span><h1 id="featuredTitle">Fall 2 Deadpoint - Vj Junior</h1><div class="hero-meta"><span class="vj"><span id="featuredVJ">VJ Junior</span></span><span id="featuredYear">2026</span><span class="pill" id="featuredGenre">Action</span><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 2l2.4 4.9 5.6.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/></svg> <span id="featuredRating">4.6</span></span></div><p class="hero-desc" id="featuredDesc">A climber fights for survival. Watch trailer free.</p><div class="hero-btns"><button class="btn btn-red" onclick="watchFeatured()">▶ PLAY</button><button class="btn btn-green" onclick="showPage('subscribe')">SUBSCRIBE</button></div><div class="hero-dots" id="heroDots"><button class="on" onclick="setFeatured(0)"></button><button onclick="setFeatured(1)"></button><button onclick="setFeatured(2)"></button><button onclick="setFeatured(3)"></button></div></div></section>
+<section class="hero"><div class="hero-bg" id="heroBg">M J STREAMS</div><div class="hero-bg2" id="heroPoster">YOUR<br>MOVIES</div><div class="hero-content"><span class="featured-badge">WELCOME</span><h1 id="featuredTitle">YOUR MOVIE LIBRARY IS GETTING READY</h1><div class="hero-meta"><span class="vj"><span id="featuredVJ">M J STREAMS</span></span><span id="featuredYear"></span><span class="pill" id="featuredGenre"></span><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 2l2.4 4.9 5.6.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/></svg> <span id="featuredRating"></span></span></div><p class="hero-desc" id="featuredDesc">Your real movies will appear here once they are connected to M J STREAMS.</p><div class="hero-btns"><button class="btn btn-red" id="heroPlayBtn" style="display:none" onclick="watchFeatured()">▶ PLAY</button><button class="btn btn-green" onclick="showPage('subscribe')">SUBSCRIBE</button></div><div class="hero-dots" id="heroDots" style="display:none"><button class="on" onclick="setFeatured(0)"></button><button onclick="setFeatured(1)"></button><button onclick="setFeatured(2)"></button><button onclick="setFeatured(3)"></button></div></div></section>
 
 <section class="section"><div class="sec-head"><h2><span class="ico">F</span> Free Movies</h2><button class="see" onclick="showPage('movies')">See More</button></div><div class="row-track" id="freeRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">TV</span> Live TV Channels</h2><button class="see" onclick="showPage('livetv')">See More</button></div><div class="row-track" id="tvRow"></div></section>
@@ -184,7 +184,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div id="page-livetv" class="page"><section class="section"><div class="sec-head"><h2>LIVE TV CHANNELS</h2></div><p class="sec-sub">Watch Ugandan TV live - Free with any plan</p><div class="grid" id="liveGrid" style="margin-top:14px"></div></section></div>
 <div id="page-genres" class="page"><section class="section"><div class="sec-head"><h2>BROWSE BY GENRE</h2></div><div class="genre-grid" id="genreGrid"></div></section></div>
 <div id="page-mylist" class="page"><section class="section"><div class="sec-head"><h2>MY LIST</h2><button class="sign-btn" onclick="clearMyList()">Clear List</button></div><div class="grid" id="myListGrid"></div><div id="myListEmpty" class="empty" style="display:none"><h3>Your list is empty</h3><p>Tap Add to My List on any movie.</p><br><button class="btn btn-red" onclick="showPage('movies')">Browse Movies</button></div></section></div>
-<div id="page-search" class="page"><section class="section"><div class="sec-head"><h2 id="searchTitle">Search</h2></div><p class="sec-sub" id="searchSub"></p><div class="grid" id="searchGrid"></div><div id="searchEmpty" class="empty" style="display:none"><h3>No results found</h3><p>Try Action, VJ Junior, Love, VJ Soul</p></div></section></div>
+<div id="page-search" class="page"><section class="section"><div class="sec-head"><h2 id="searchTitle">Search</h2></div><p class="sec-sub" id="searchSub"></p><div class="grid" id="searchGrid"></div><div id="searchEmpty" class="empty" style="display:none"><h3>No results found</h3><p>Try another title, genre or VJ name</p></div></section></div>
 <div id="page-subscribe" class="page"><section class="section"><p style="font-size:10px;letter-spacing:2px;color:#1db954;font-weight:800">CHOOSE YOUR PLAN • AIRTEL MONEY ONLY</p><h2 style="font-size:28px;margin:8px 0">Subscription Plans</h2><p style="color:#aaa;font-size:13px">Trailer FREE. Full movie and Download needs a plan.</p><div class="plans">
 <div class="plan"><strong>DAILY</strong><h3>UGX 1,000</h3><p style="color:#999;font-size:11px">1 Day</p><ul><li>All Full Movies - 24 Hours</li><li>HD Quality</li><li>1 Device</li><li>Download 1 Movie</li></ul><button class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('DAILY - UGX 1,000')">Choose Daily</button><button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('DAILY - UGX 1,000')">Payment help</button></div>
 <div class="plan hot"><span class="plan-tag">MOST POPULAR</span><strong style="color:#ff6b72">WEEKLY</strong><h3>UGX 3,000</h3><p style="color:#999;font-size:11px">7 Days</p><ul><li>All Movies + TV Series</li><li>HD - No Ads</li><li>2 Devices</li><li>Download 5 Movies</li></ul><button class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('WEEKLY - UGX 3,000')">Choose Weekly</button><button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('WEEKLY - UGX 3,000')">Payment help</button></div>
@@ -242,28 +242,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <script>
 const mainVJs=["VJ Junior","VJ Emmy","VJ Ice P","VJ Mark","VJ Kevo","VJ Muba","VJ Moon","VJ Nelly","VJ Ham","VJ Uncle T","VJ Jingo","VJ Ulio","VJ Heavy Q"];
 function isOtherVJ(vj){return vj && !mainVJs.includes(vj)}
-const movies=[
-{id:1,title:"Fall 2 Deadpoint",year:2026,genre:"Action",vj:"VJ Junior",rating:4.6,views:"18.2K",duration:"1h 41m",size:"1.8GB",art:"FALL 2",type:"Movie",isNew:true,translated:true,free:true,desc:"Fall 2 Deadpoint - A climber fights for survival. VJ Junior."},
-{id:2,title:"Prey",year:2022,genre:"Action",vj:"VJ Ice P",rating:4.4,views:"14.1K",duration:"1h 39m",size:"1.6GB",art:"PREY",type:"Movie",isNew:false,translated:true,free:true,desc:"Prey - Free movie. VJ Ice P."},
-{id:3,title:"Ghost Train",year:2024,genre:"Horror",vj:"VJ Soul",rating:4.1,views:"8.2K",art:"GHOST",type:"Movie",isNew:false,translated:true,free:false,desc:"Ghost Train - VJ Soul - Other VJs movie."},
-{id:4,title:"Papi Ricky",year:2024,genre:"Comedy",vj:"VJ SMK",rating:4.1,views:"6.2K",art:"PAPI",type:"Movie",isNew:true,translated:true,free:false,desc:"Papi Ricky - VJ SMK - Other VJs movie."},
-{id:5,title:"Meet Bill",year:2008,genre:"Comedy",vj:"VJ Pauleta",rating:4.1,views:"5.9K",art:"BILL",type:"Movie",isNew:false,translated:true,free:false,desc:"Meet Bill - VJ Pauleta - Other VJs movie."},
-{id:6,title:"Killer Whale",year:2025,genre:"Action",vj:"VJ Emmy",rating:4.3,views:"9.4K",art:"WHALE",type:"Movie",isNew:true,translated:true,free:false,desc:"Killer Whale - VJ Emmy."},
-{id:7,title:"Mercy",year:2026,genre:"Action",vj:"VJ Junior",rating:4.5,views:"12.5K",art:"MERCY",type:"Movie",isNew:true,translated:true,free:false,desc:"Mercy - VJ Junior."},
-{id:8,title:"The Final Battle",year:2026,genre:"Action",vj:"VJ Ivo",rating:4.3,views:"7.1K",art:"FINAL",type:"Movie",isNew:true,translated:true,free:false,desc:"VJ Ivo - Other VJs movie."},
-{id:9,title:"Double Trouble",year:2026,genre:"Comedy",vj:"VJ Muba",rating:4.2,views:"13.5K",art:"DOUBLE",type:"Movie",isNew:true,translated:true,free:false,desc:"Double Trouble - VJ Muba."},
-{id:10,title:"Spider Man Brand New Day",year:2026,genre:"Action",vj:"VJ Junior",rating:4.7,views:"16.8K",art:"SPIDER",type:"Movie",isNew:true,translated:true,free:false,desc:"Spider Man - VJ Junior."},
-{id:11,title:"Love in Kampala",year:2025,genre:"Romance",vj:"VJ Ice P",rating:4.5,views:"9.8K",art:"LOVE",type:"Movie",isNew:true,translated:true,free:false,desc:"Love in Kampala - VJ Ice P."},
-{id:12,title:"Kampala Nights - S1",year:2025,genre:"Drama",vj:"VJ Junior",rating:4.3,views:"9.2K",art:"S1",type:"Series",isNew:true,translated:true,free:false,desc:"Season 1 - 8 Episodes."},
-{id:13,title:"City Secrets - S1",year:2024,genre:"Thriller",vj:"VJ Emmy",rating:4.0,views:"8.8K",art:"S2",type:"Series",isNew:false,translated:true,free:false,desc:"Season 1 - 6 Episodes."},
-{id:14,title:"The King Returns",year:2025,genre:"Adventure",vj:"VJ Mark",rating:5.2,views:"13.2K",art:"KING",type:"Movie",isNew:false,translated:true,free:false,desc:"The King Returns - VJ Mark."},
-{id:15,title:"Family Time",year:2025,genre:"Family",vj:"VJ Nelly",rating:4.6,views:"6.5K",art:"FAMILY",type:"Movie",isNew:true,translated:true,free:false,desc:"Family Time - VJ Nelly."},
-{id:16,title:"Nollywood Love",year:2024,genre:"Nigerian Movies",vj:"VJ Kevo",rating:4.4,views:"7.5K",art:"NOLLY",type:"Movie",isNew:true,translated:true,free:false,desc:"Nollywood Love - VJ Kevo."},
-{id:17,title:"Midnight Desire",year:2025,genre:"Erotic",vj:"VJ Moon",rating:4.1,views:"5.2K",art:"DESIRE",type:"Movie",isNew:true,translated:true,free:false,desc:"Erotic - Adults 18+ only - VJ Moon."},
-{id:18,title:"Avengers: Endgame",year:2019,genre:"Action",vj:"",rating:4.8,views:"20.1K",art:"AVENGERS",type:"Movie",isNew:false,translated:false,free:false,desc:"Non-Translated - Original English audio."},
-{id:19,title:"Anikulapo",year:2022,genre:"Nigerian Movies",vj:"",rating:4.6,views:"15.3K",art:"ANIKULAPO",type:"Movie",isNew:false,translated:false,free:false,desc:"Non-Translated - Nigerian movie."},
-{id:20,title:"Inside Out 2",year:2024,genre:"Animation",vj:"",rating:4.7,views:"12.8K",art:"INSIDE OUT",type:"Movie",isNew:true,translated:false,free:false,desc:"Non-Translated - Animation."}
-];
+const movies=[];
 const channels=[
 {name:"NTV Uganda",short:"NTV",color:"#e11d48",desc:"News • Entertainment"},
 {name:"NBS TV",short:"NBS",color:"#2563eb",desc:"News • Sports"},
@@ -273,8 +252,9 @@ const channels=[
 {name:"UBC TV",short:"UBC",color:"#16a34a",desc:"National TV"}
 ];
 const genres=[{name:"Action",desc:"Fast-paced hits"},{name:"Comedy",desc:"Laugh out loud"},{name:"Drama",desc:"Stories that move you"},{name:"Romance",desc:"Love stories"},{name:"Thriller",desc:"Edge of your seat"},{name:"Horror",desc:"Suspense"},{name:"Adventure",desc:"Journeys"},{name:"Animation",desc:"Animated"},{name:"Family",desc:"For family"},{name:"Erotic",desc:"Adults 18+ only"},{name:"Nigerian Movies",desc:"Nollywood"},{name:"Sci-Fi",desc:"Beyond stars"}];
-let activeGenre="All",activeVJ="All",activeSort="popular",myList=JSON.parse(localStorage.getItem("mj_mylist")||"[]"),currentPage="home",featuredIdx=0,paidPlan="",userName=localStorage.getItem("mj_name")||"",otherQuery="",currentUser=JSON.parse(localStorage.getItem("mj_user")||"null"),accountMode="login",currentMovieId=null,authReturnMovieId=null,viewHistory=JSON.parse(localStorage.getItem("mj_history")||"[]");
-const featuredList=[movies[0],movies[9],movies[6],movies[13]];
+localStorage.removeItem("mj_mylist");localStorage.removeItem("mj_history");
+let activeGenre="All",activeVJ="All",activeSort="popular",myList=[],currentPage="home",featuredIdx=0,paidPlan="",userName=localStorage.getItem("mj_name")||"",otherQuery="",currentUser=JSON.parse(localStorage.getItem("mj_user")||"null"),accountMode="login",currentMovieId=null,authReturnMovieId=null,viewHistory=[];
+const featuredList=[];
 function shortName(n){return n.replace("VJ ","").slice(0,2).toUpperCase()}
 function isSaved(id){return myList.includes(id)}
 function toggleSave(id,ev){if(ev)ev.stopPropagation();myList=isSaved(id)?myList.filter(x=>x!==id):[...myList,id];localStorage.setItem("mj_mylist",JSON.stringify(myList));renderAll()}
@@ -285,29 +265,32 @@ function micSVG(){return `<svg width="11" height="11" viewBox="0 0 24 24" fill="
 function playSVG(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`}
 function lockSVG(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`}
 function cardHTML(m,i){let vjLabel=m.translated?micSVG()+" "+m.vj:"Original Audio";let ntBadge=m.translated?"":`<span class="badge-nt">NON-TRANS.</span>`;let freeBadge=m.free?`<span class="badge-free">FREE</span>`:"";let eroticBadge=m.genre==="Erotic"?`<span class="badge-18">18+</span>`:"";return `<article class="movie-card" style="animation-delay:${(i||0)*50}ms" onclick="openMovie(${m.id})"><div class="poster"><div class="poster-art">${m.art}</div>${ntBadge}${freeBadge}${m.translated?`<span class="badge-rate">${starSVG()} ${m.rating}</span>`:""}<span class="badge-hd">HD</span>${eroticBadge}</div><div class="movie-info"><div class="movie-title">${m.title}</div><div class="movie-vj">${vjLabel}</div><div class="movie-meta"><span>${m.genre}</span><span>${m.year}</span></div></div></article>`}
+function emptyBlock(title="No movies added yet",detail="Your movie library will appear here once your movies are connected."){return `<div class="empty"><h3>${title}</h3><p>${detail}</p></div>`}
 function tvHTML(c){return `<div class="tv-card" onclick="openTV('${c.name}')"><b style="color:${c.color}">${c.short}</b><span>LIVE • ${c.desc}</span></div>`}
 function sorted(list){let a=[...list];if(activeSort==="rating")a.sort((x,y)=>y.rating-x.rating);else if(activeSort==="newest")a.sort((x,y)=>y.year-x.year);else if(activeSort==="az")a.sort((x,y)=>x.title.localeCompare(y.title));else a.sort((x,y)=>parseFloat(y.views)-parseFloat(x.views));return a}
 function otherMovies(){return movies.filter(m=>m.translated&&isOtherVJ(m.vj))}
 function filteredMovies(){return sorted(movies.filter(m=>m.translated&&m.type==="Movie"&&(activeGenre==="All"||m.genre===activeGenre)&&(activeVJ==="All"||m.vj===activeVJ)))}
 function renderOthers(){let list=otherMovies();if(otherQuery){let q=otherQuery.toLowerCase();list=list.filter(m=>(m.title+" "+m.vj+" "+m.genre).toLowerCase().includes(q))}document.getElementById("otherGrid").innerHTML=list.map((m,i)=>cardHTML(m,i)).join("");document.getElementById("otherCount").textContent=list.length+" movies";document.getElementById("otherEmpty").style.display=list.length?"none":"block"}
 function renderAll(){
-document.getElementById("freeRow").innerHTML=movies.filter(m=>m.free).map((m,i)=>cardHTML(m,i)).join("");
+const hasMovies=movies.length>0;
+const rowEmpty=emptyBlock("Your movie library is getting ready","Real movies will appear here after they are added to M J STREAMS.");
+document.getElementById("freeRow").innerHTML=movies.filter(m=>m.free).map((m,i)=>cardHTML(m,i)).join("")||(rowEmpty);
 document.getElementById("tvRow").innerHTML=channels.map(c=>tvHTML(c)).join("");
-document.getElementById("newRow").innerHTML=movies.filter(m=>m.isNew&&m.translated).map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("latestRow").innerHTML=movies.filter(m=>m.isNew).map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("topRatedRow").innerHTML=sorted(movies.filter(m=>m.translated)).slice(0,8).map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("actionRow").innerHTML=movies.filter(m=>m.genre==="Action").map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("ntRow").innerHTML=movies.filter(m=>!m.translated).map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("ntGrid").innerHTML=movies.filter(m=>!m.translated).map((m,i)=>cardHTML(m,i)).join("");
+document.getElementById("newRow").innerHTML=movies.filter(m=>m.isNew&&m.translated).map((m,i)=>cardHTML(m,i)).join("")||(rowEmpty);
+document.getElementById("latestRow").innerHTML=movies.filter(m=>m.isNew).map((m,i)=>cardHTML(m,i)).join("")||(rowEmpty);
+document.getElementById("topRatedRow").innerHTML=sorted(movies.filter(m=>m.translated)).slice(0,8).map((m,i)=>cardHTML(m,i)).join("")||(rowEmpty);
+document.getElementById("actionRow").innerHTML=movies.filter(m=>m.genre==="Action").map((m,i)=>cardHTML(m,i)).join("")||(rowEmpty);
+document.getElementById("ntRow").innerHTML=movies.filter(m=>!m.translated).map((m,i)=>cardHTML(m,i)).join("")||(rowEmpty);
+document.getElementById("ntGrid").innerHTML=movies.filter(m=>!m.translated).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No non-translated movies yet"));
 document.getElementById("ntCount").textContent=movies.filter(m=>!m.translated).length+" movies";
 document.getElementById("liveGrid").innerHTML=channels.map(c=>tvHTML(c)).join("");
-document.getElementById("allMoviesGrid").innerHTML=movies.filter(m=>m.translated).slice(0,8).map((m,i)=>cardHTML(m,i)).join("");
+document.getElementById("allMoviesGrid").innerHTML=movies.filter(m=>m.translated).slice(0,8).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock());
 document.getElementById("allCount").textContent=movies.filter(m=>m.translated).length+" translated movies";
-document.getElementById("movieGrid").innerHTML=filteredMovies().map((m,i)=>cardHTML(m,i)).join("");
+document.getElementById("movieGrid").innerHTML=filteredMovies().map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No movies available yet","Your real movie collection will appear here once connected."));
 document.getElementById("movieCount").textContent=filteredMovies().length+" movies";
-document.getElementById("trendingGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("seriesGrid").innerHTML=movies.filter(m=>m.type==="Series").map((m,i)=>cardHTML(m,i)).join("");
-document.getElementById("topGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("");
+document.getElementById("trendingGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No trending movies yet"));
+document.getElementById("seriesGrid").innerHTML=movies.filter(m=>m.type==="Series").map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No series added yet"));
+document.getElementById("topGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No rated movies yet"));
 document.getElementById("vjGrid").innerHTML=mainVJs.map(v=>{let c=movies.filter(m=>m.vj===v).length;return `<div class="vj-card" onclick="filterByVJ('${v}')"><div class="vj-avatar">${shortName(v)}</div><strong>${v}</strong><br><small>${c} titles - Tap to view</small></div>`}).join("");
 document.getElementById("vjPills").innerHTML=mainVJs.slice(0,5).map(v=>`<button class="vj-pill" onclick="filterByVJ('${v}')">${micSVG()} ${v}</button>`).join("")+`<button class="vj-pill other" onclick="showPage('others')">${micSVG()} Other VJs</button>`;
 document.getElementById("genrePills").innerHTML=genres.map(g=>`<button class="vj-pill" onclick="filterByGenre('${g.name}')">${g.name}</button>`).join("");
@@ -317,11 +300,12 @@ if(userName)document.getElementById("signBtn").textContent="Hi, "+userName;
 if(paidPlan)document.getElementById("paidStatus").textContent="Active plan: "+paidPlan+" - Full movies unlocked.";
 renderOthers();
 updateAccountUI();
+if(!hasMovies)setFeatured(0);
 }
 function searchOthers(){otherQuery=document.getElementById("otherSearchInput").value.trim();renderOthers()}
-function setFeatured(i){featuredIdx=i;let m=featuredList[i];document.getElementById("featuredTitle").textContent=m.title+" - "+m.vj;document.getElementById("featuredVJ").textContent=m.vj;document.getElementById("featuredYear").textContent=m.year;document.getElementById("featuredGenre").textContent=m.genre;document.getElementById("featuredRating").textContent=m.rating;document.getElementById("featuredDesc").textContent=m.desc+" Watch the trailer free.";document.getElementById("heroBg").textContent=m.title.toUpperCase();document.getElementById("heroPoster").innerHTML=m.art.replace(" ","<br>");document.querySelectorAll("#heroDots button").forEach((b,j)=>b.classList.toggle("on",j===i))}
-function watchFeatured(){openTrailer(featuredList[featuredIdx].id)}
-setInterval(()=>{if(document.getElementById("page-home").classList.contains("active"))setFeatured((featuredIdx+1)%featuredList.length)},5000);
+function setFeatured(i){featuredIdx=i;let m=featuredList[i];if(!m){document.getElementById("featuredTitle").textContent="YOUR MOVIE LIBRARY IS GETTING READY";document.getElementById("featuredVJ").textContent="M J STREAMS";document.getElementById("featuredYear").textContent="";document.getElementById("featuredGenre").textContent="";document.getElementById("featuredRating").textContent="";document.getElementById("featuredDesc").textContent="Your real movies will appear here once they are connected to M J STREAMS.";document.getElementById("heroBg").textContent="M J STREAMS";document.getElementById("heroPoster").innerHTML="YOUR<br>MOVIES";document.querySelectorAll("#heroDots button").forEach(b=>b.style.display="none");let play=document.getElementById("heroPlayBtn");if(play)play.style.display="none";return}document.getElementById("featuredTitle").textContent=m.title+" - "+m.vj;document.getElementById("featuredVJ").textContent=m.vj;document.getElementById("featuredYear").textContent=m.year;document.getElementById("featuredGenre").textContent=m.genre;document.getElementById("featuredRating").textContent=m.rating;document.getElementById("featuredDesc").textContent=m.desc+" Watch the trailer free.";document.getElementById("heroBg").textContent=m.title.toUpperCase();document.getElementById("heroPoster").innerHTML=m.art.replace(" ","<br>");document.querySelectorAll("#heroDots button").forEach((b,j)=>{b.style.display="";b.classList.toggle("on",j===i)});let play=document.getElementById("heroPlayBtn");if(play)play.style.display=""}
+function watchFeatured(){let m=featuredList[featuredIdx];if(m)openTrailer(m.id);else toast("Your movies will be available here soon.")}
+setInterval(()=>{if(featuredList.length&&document.getElementById("page-home").classList.contains("active"))setFeatured((featuredIdx+1)%featuredList.length)},5000);
 function showPage(p,fromBack){if(!fromBack&&p!==currentPage){history.pushState({page:p},"","#"+p)}currentPage=p;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));let el=document.getElementById("page-"+p);if(el)el.classList.add("active");document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("mobileNav").style.display="none";if(p==="profile")updateAccountUI();window.scrollTo(0,0)}
 window.addEventListener("popstate",e=>{let p=(e.state&&e.state.page)||location.hash.replace("#","")||"home";showPage(p,true)});
 if(location.hash){showPage(location.hash.replace("#",""),true)}else{history.replaceState({page:"home"},"","#home")}
