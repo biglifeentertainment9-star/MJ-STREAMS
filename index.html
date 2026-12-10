@@ -518,29 +518,50 @@ function renderDetailTrailer(m,autoplay=false){let box=document.getElementById("
 function renderInlineMovie(id,mode){
  let m=movies.find(x=>x.id===id);if(!m)return;
  let box=document.getElementById("detailTrailerPlayer"),full=mode==="full";
- let src=full?(m.videoUrl||m.video||""):(m.trailerUrl||m.trailer||"");
+ let src=full?(m.videoUrl||m.video||m.movieUrl||""):(m.trailerUrl||m.trailer||"");
  let label=full?"NOW PLAYING - Full Movie":"TRAILER";
- let yt=!full?youtubeEmbed(src):"",drive=googleDrivePreview(src);
- let directDrive=googleDriveFileId(src)?"https://drive.google.com/uc?export=download&id="+encodeURIComponent(googleDriveFileId(src)):"";
+ let yt=youtubeEmbed(src),drive=googleDrivePreview(src);
  let heading=document.querySelector("#detailTrailerSection h2");if(heading)heading.textContent=full?"Watch Full Movie":"Watch Trailer";
  let fullBtn=document.getElementById("detailWatchFull");if(fullBtn){fullBtn.textContent="▶ Watch Full Movie";fullBtn.disabled=false;fullBtn.onclick=()=>{if(!full)openFullMovie(id)};fullBtn.style.opacity="1"}
  let dl=document.getElementById("detailDownload");if(dl)dl.onclick=()=>startDownload(id);
  let wl=document.getElementById("detailWatchlist");if(wl){wl.textContent=isSaved(id)?"✓ In Watchlist":"Add to Watchlist";wl.onclick=()=>{toggleSave(id);wl.textContent=isSaved(id)?"✓ In Watchlist":"Add to Watchlist"}}
  let share=document.getElementById("detailShare");if(share)share.onclick=shareCurrentMovie;
  let save=document.getElementById("detailSaveInline");if(save){save.textContent=isSaved(id)?"✓ In My List":"+ Add to My List";save.onclick=()=>{toggleSave(id);save.textContent=isSaved(id)?"✓ In My List":"+ Add to My List";document.getElementById("detailSave").textContent=save.textContent}}
- if(yt||(!full&&drive)){box.innerHTML=`<iframe src="${escapeHTML(yt||drive)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe><div class="mj-inline-top"><span class="mj-inline-status">${label}</span></div>`;return}
+ // YouTube and Google Drive must use their own embedded player. Their download/stream
+ // endpoints are not reliable HTML5 video sources and can cause an endless spinner.
+ if(yt||drive){
+  let embed=yt||drive;
+  if(full&&yt)embed=embed.replace("?autoplay=1&rel=0","?autoplay=1&mute=0&playsinline=1&rel=0");
+  box.innerHTML=`<iframe src="${escapeHTML(embed)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="mj-inline-top"><span class="mj-inline-status">${label}</span></div>`;
+  return;
+ }
  if(!src){box.innerHTML=`<div class="trailer-placeholder">${full?"Full movie link not connected yet":"Trailer Coming Soon"}</div>`;return}
  let poster=m.posterUrl||"",subtitle=m.subtitleUrl||m.subtitlesUrl||"";
- let track=subtitle?`<track kind="subtitles" src="${escapeHTML(subtitle)}" srclang="en" label="Subtitles" default>`:"";
+ let track=subtitle?`<track kind="subtitles" src="${escapeHTML(subtitle)}" srclang="en" label="Subtitles">`:"";
  box.innerHTML=`
- <video id="mjMovieVideo" playsinline webkit-playsinline preload="auto" autoplay muted poster="${escapeHTML(poster)}" aria-label="${escapeHTML(m.title)}"><source src="${escapeHTML(directDrive||src)}">${track}</video>
+ <video id="mjMovieVideo" playsinline webkit-playsinline preload="auto" autoplay poster="${escapeHTML(poster)}" aria-label="${escapeHTML(m.title)}"></video>
  <div class="mj-inline-top"><button class="mj-inline-back" type="button" onclick="document.getElementById('detailTrailerSection').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="Back to movie details">‹</button><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span><button class="mj-inline-fullscreen" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div>
  <button class="mj-inline-center" id="mjInlineCenter" type="button" onclick="inlinePlayerToggle()" aria-label="Play movie" style="display:none">${playerIcon('play')}</button>
  <div class="mj-inline-loading" id="mjInlineLoading"></div><div class="mj-inline-error" id="mjInlineError" hidden></div>
  <div class="mj-inline-settings" id="mjInlineSettings"><label>Playback speed <select class="mj-inline-speed" aria-label="Settings playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label></div>
  <div class="mj-inline-controls" id="mjInlineControls"><input class="mj-inline-timeline" id="mjInlineTimeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek movie" oninput="inlinePlayerSeek(this.value)"><div class="mj-inline-control-row"><button class="mj-inline-btn" id="mjInlinePlay" type="button" onclick="inlinePlayerToggle()" aria-label="Pause">${playerIcon('pause')}</button><span class="mj-inline-time" id="mjInlineTime">0:00 / 0:00</span><span class="mj-inline-spacer"></span><button class="mj-inline-btn" id="mjInlineCC" type="button" onclick="inlinePlayerCC()" aria-label="Subtitles" style="display:${subtitle?'grid':'none'}">CC</button><button class="mj-inline-btn" id="mjInlineMute" type="button" onclick="inlinePlayerMute()" aria-label="Mute">${playerIcon('volume')}</button><input class="mj-inline-volume" id="mjInlineVolume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume" oninput="inlinePlayerVolume(this.value)"><select class="mj-inline-speed" aria-label="Playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button class="mj-inline-btn" type="button" onclick="inlinePlayerSettings()" aria-label="Settings">⚙</button><button class="mj-inline-btn" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div></div>`;
- let v=box.querySelector("video");if(!v)return;bindInlinePlayer(v);v.muted=true;
- v.play().then(()=>{setTimeout(()=>{if(!v.paused){v.muted=false;let vol=document.getElementById("mjInlineVolume");if(vol)vol.value=String(v.volume||1);inlinePlayerUpdate()}},250)}).catch(()=>{let center=document.getElementById("mjInlineCenter");if(center)center.style.display="grid";inlinePlayerUpdate()});
+ let v=box.querySelector("video");if(!v)return;
+ bindInlinePlayer(v);
+ // Assign the real media URL directly and start play immediately in the tap handler.
+ // Do not mute first or wait for a delayed unmute timer.
+ v.src=src;
+ try{v.load()}catch(e){}
+ let playAttempt=v.play();
+ if(playAttempt&&typeof playAttempt.catch==="function")playAttempt.catch(()=>{
+  let center=document.getElementById("mjInlineCenter"),spin=document.getElementById("mjInlineLoading");
+  if(center)center.style.display="grid";
+  if(spin&&v.error)spin.style.display="none";
+  inlinePlayerUpdate();
+ });
+ // Stop showing an endless spinner if the host never provides playable media.
+ setTimeout(()=>{
+  if(mjInlineVideo===v&&v.readyState<2&&!v.error){let spin=document.getElementById("mjInlineLoading"),err=document.getElementById("mjInlineError");if(spin)spin.style.display="none";if(err){err.hidden=false;err.textContent="The video has not started. Check that the video link is public and supports streaming, then try again."}}
+ },15000);
 }
 var mjInlineHideTimer=null,mjInlineVideo=null;
 function inlinePlayerUpdate(){
