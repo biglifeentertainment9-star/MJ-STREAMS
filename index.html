@@ -3,43 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Movies - M J STREAMS</title>
-<link rel="icon" href="mj-icon.jpg" type="image/jpeg">
-<link rel="stylesheet" href="styles.css">
+<title>M J STREAMS - Your movies. Your language.</title>
+<link rel="icon" href="mj-icon.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#fff;font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.app{max-width:1500px;margin:auto}
+.topbar{height:72px;padding:0 5%;display:flex;align-items:center;gap:24px;background:#090909;position:sticky;top:0;z-index:20;border-bottom:1px solid #1d1d1d}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1.5px solid #e50914;box-shadow:0 0 18px rgba(229,9,20,.45)}
+.brand-name{font-size:15px;letter-spacing:2px;line-height:1.1}.brand-name strong{color:#e50914}.brand-tag{display:block;font-size:8px;letter-spacing:2px;color:#999;margin-top:3px}
+.nav{display:flex;gap:22px;flex:1}.nav button{border:0;background:none;color:#bbb;font-size:13px;padding:6px 0}.nav button.active{color:#fff}.nav button.active:after{content:"";display:block;width:18px;height:2px;background:#e50914;margin-top:8px}
+.sub-btn{background:#e50914;color:#fff;border:0;padding:11px 18px;border-radius:6px;font-size:12px;font-weight:700}
+.menu{display:none;border:0;background:none;color:#fff;font-size:22px}
+.page{display:none}.page.active{display:block}
+.hero{min-height:500px;position:relative;display:flex;align-items:center;padding:60px 7%;background:linear-gradient(90deg,#080808,#080808e8 40%,transparent),radial-gradient(ellipse at 75% 40%,#7e111b,#090909 70%)}
+.hero-content{max-width:560px;position:relative;z-index:2}.eyebrow{font-size:10px;letter-spacing:2.5px;color:#ef454d;font-weight:800;margin:0 0 14px}
+h1{font-size:clamp(42px,6vw,74px);line-height:.98;letter-spacing:-3px;margin:0 0 18px}h1 em{font-style:normal;color:#e50914}h2{font-size:30px;margin:0}.hero-copy{color:#c4c4c4;line-height:1.7;max-width:440px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 19px;border-radius:6px;font-size:12px;font-weight:800;border:0}.btn-red{background:#e50914;color:#fff}.btn-ghost{border:1px solid #666;background:#ffffff0b;color:#fff}
+.hero-logo{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:270px;height:270px}.hero-logo img{width:100%;height:100%;object-fit:cover;border-radius:24px;border:2px solid #e50914;box-shadow:0 20px 60px rgba(229,9,20,.35)}
+.hero-stats{display:flex;gap:22px;margin-top:22px;font-size:12px;color:#bbb}.hero-stats b{color:#fff}
+.section{padding:45px 6%}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.muted{color:#a4a4a4;font-size:11px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tab{border:1px solid #333;background:#141414;color:#ccc;padding:11px 18px;border-radius:30px;font-size:12px;font-weight:700}.tab.active{background:#e50914;border-color:#e50914;color:#fff}
+.chip{border:1px solid #333;background:#121212;color:#aaa;border-radius:30px;padding:8px 16px;font-size:11px}.chip.active{background:#e50914;border-color:#e50914;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card{cursor:pointer}.poster{aspect-ratio:2/2.8;border-radius:10px;position:relative;background:linear-gradient(145deg,#3b171b,#171717 55%,#090909);display:flex;align-items:flex-end;padding:16px;border:1px solid #2a2a2a}.poster-art{position:absolute;top:18%;left:0;right:0;text-align:center;font-size:56px;font-weight:900;color:#ffffff25;letter-spacing:-4px}.poster-label{font-size:9px;letter-spacing:2px;color:#ffffffa8}.movie-info{padding:10px 2px}.movie-title{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie-meta{font-size:10px;color:#929292;display:flex;gap:8px;flex-wrap:wrap}.movie-meta .vj{color:#e85a61;font-weight:700}
+.vj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.vj-card{background:#191919;border:1px solid #292929;border-radius:10px;padding:20px 12px;text-align:center}.vj-card:hover{border-color:#e50914}.vj-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(145deg,#8d101a,#242424);border:1px solid #444;font-size:16px;font-weight:900}.vj-card small{color:#999;font-size:10px}
+.genre-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.genre-tile{border:1px solid #303030;background:#1b1b1b;color:#fff;text-align:left;border-radius:10px;padding:18px;display:flex;align-items:center;gap:13px}.genre-tile:hover{border-color:#e50914}.genre-icon{width:40px;height:40px;min-width:40px;border-radius:10px;background:#1f1f1f;border:1px solid #333;display:grid;place-items:center;color:#e50914;font-size:20px;font-weight:900}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.plan{background:#191919;border:1px solid #292929;border-radius:12px;padding:26px;text-align:center}.plan.hot{border-color:#e50914}.plan h3{font-size:26px;margin:10px 0}.plan p{color:#aaa;font-size:12px;line-height:1.7}
+.sub-box{margin:15px 6% 50px;padding:36px 5%;border:1px solid #422126;border-radius:12px;background:radial-gradient(ellipse at 85% 50%,#451018,#111 70%);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer{padding:36px 6% 20px;border-top:1px solid #242424;display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:20px}.footer img{width:52px;height:52px;border-radius:12px;object-fit:cover;border:1.5px solid #e50914}.footer-links,.footer-contact{display:flex;flex-direction:column;gap:10px;font-size:11px;color:#aaa}.copy{grid-column:1/-1;color:#666;font-size:10px;border-top:1px solid #222;padding-top:16px}
+.search{padding:16px 6%;background:#151515}.search input{width:100%;background:#080808;border:1px solid #333;border-radius:6px;padding:13px;color:#fff;outline:none}
+.dialog{width:min(520px,92vw);background:#171717;color:#fff;border:1px solid #444;border-radius:12px;padding:24px}.dialog::backdrop{background:#000c}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,1fr)}.vj-grid,.genre-grid{grid-template-columns:repeat(3,1fr)}.hero-logo{width:190px;height:190px}}
+@media(max-width:620px){.nav{display:none;position:absolute;top:72px;left:0;right:0;background:#111;padding:16px 6%;flex-direction:column}.nav.open{display:flex}.menu{display:block}.topbar{justify-content:space-between}.brand img{width:40px;height:40px}.brand-tag{display:none}.hero{min-height:460px;padding:50px 7%}.hero-logo{width:120px;height:120px;right:5%;top:20%;opacity:.6}.grid{grid-template-columns:repeat(2,1fr)}.vj-grid,.genre-grid,.plans{grid-template-columns:repeat(2,1fr)}.sub-box{flex-direction:column;align-items:flex-start}.footer{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<div class="app-shell">
+<div class="app">
 <header class="topbar">
-<a class="brand" href="index.html"><img class="brand-logo-img" src="mj-icon.jpg" alt="M J STREAMS"><span class="brand-name">M J <strong>STREAMS</strong><span class="brand-tag">WATCH • ENJOY • SUBSCRIBE</span></span></a>
-<button class="icon-button menu-button" id="menuButton"><span class="menu-lines"><i></i><i></i><i></i></span></button>
-<nav class="desktop-nav" id="mainNav">
-<a href="index.html">Home</a><a class="active" href="movies.html">Movies</a><a href="series.html">TV Series</a><a href="vjs.html">VJs</a><a href="genres.html">Genres</a>
+<a class="brand" href="#" onclick="showPage('home')"><img src="mj-icon.jpg" alt="M J STREAMS"><span class="brand-name">M J <strong>STREAMS</strong><span class="brand-tag">WATCH • ENJOY • SUBSCRIBE</span></span></a>
+<nav class="nav" id="nav">
+<button class="active" data-page="home" onclick="showPage('home')">Home</button>
+<button data-page="movies" onclick="showPage('movies')">Movies</button>
+<button data-page="series" onclick="showPage('series')">TV Series</button>
+<button data-page="vjs" onclick="showPage('vjs')">VJs</button>
+<button data-page="genres" onclick="showPage('genres')">Genres</button>
 </nav>
-<div class="top-actions"><a class="subscribe-small" href="subscribe.html">Subscribe</a></div>
+<div style="display:flex;gap:12px;align-items:center"><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button><button class="sub-btn" onclick="showPage('subscribe')">Subscribe</button></div>
 </header>
-<main>
-<section class="section">
-<div class="section-heading"><div><p class="eyebrow">M J STREAMS COLLECTION</p><h2>Movies</h2></div><span class="muted">Luganda translated movies</span></div>
-<div class="filter-row" id="genreFilters">
-<button class="chip selected" data-genre="All">All</button>
-<button class="chip" data-genre="Action">Action</button>
-<button class="chip" data-genre="Comedy">Comedy</button>
-<button class="chip" data-genre="Drama">Drama</button>
-<button class="chip" data-genre="Romance">Romance</button>
-<button class="chip" data-genre="Thriller">Thriller</button>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+<section class="hero"><div class="hero-content"><p class="eyebrow">● WELCOME TO M J STREAMS</p><h1>Your movies.<br><em>Your language.</em></h1><p class="hero-copy">Discover movies and series brought closer to home with Luganda translations from your favourite VJs.</p><div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><button class="btn btn-red" onclick="showPage('movies')">Explore movies ▶</button><button class="btn btn-ghost" onclick="showPage('subscribe')">View plans</button></div><div class="hero-stats"><span><b>8+</b> Demo Titles</span><span><b>8</b> VJs</span><span><b>UGX</b> Mobile Money</span></div></div><div class="hero-logo"><img src="mj-icon.jpg"></div></section>
+<section class="section"><div class="head"><div><p class="eyebrow">BROWSE M J STREAMS</p><h2>Categories</h2></div></div><div class="tabs"><button class="tab active" onclick="showPage('movies')">All Content</button><button class="tab" onclick="showPage('movies')">Movies</button><button class="tab" onclick="showPage('series')">TV Series</button><button class="tab" onclick="showPage('vjs')">By VJ</button><button class="tab" onclick="showPage('genres')">By Genre</button></div></section>
+<section class="section"><div class="head"><div><p class="eyebrow">PICK YOUR NEXT MOVIE</p><h2>Featured movies</h2></div><button style="background:none;border:0;color:#ddd;font-size:12px" onclick="showPage('movies')">View all movies →</button></div><div class="grid" id="featuredGrid"></div></section>
+<section class="sub-box"><div><p class="eyebrow">YOUR NEXT MOVIE NIGHT STARTS HERE</p><h2>Get closer to<br><span style="color:#e50914">the stories you love.</span></h2><p style="color:#aaa;font-size:12px;max-width:480px;line-height:1.7">Daily, weekly and monthly plans with MTN MoMo & Airtel Money.</p></div><button class="btn btn-red" onclick="showPage('subscribe')">See subscription plans →</button></section>
 </div>
-<div class="movie-grid" id="movieGrid"></div>
-</section>
-</main>
+
+<!-- MOVIES -->
+<div id="page-movies" class="page"><section class="section"><div class="head"><div><p class="eyebrow">M J STREAMS COLLECTION</p><h2>Movies</h2></div><span class="muted">Luganda translated movies</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="genreFilters"><button class="chip active" data-genre="All">All</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Comedy">Comedy</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Romance">Romance</button><button class="chip" data-genre="Thriller">Thriller</button></div><div class="grid" id="movieGrid"></div></section></div>
+
+<!-- SERIES -->
+<div id="page-series" class="page"><section class="section"><div class="head"><div><p class="eyebrow">M J STREAMS COLLECTION</p><h2>TV Series</h2></div><span class="muted">Binge in Luganda</span></div><div class="grid"><div class="card"><div class="poster"><div class="poster-art">S1</div><span class="poster-label">SERIES • VJ JUNIOR</span></div><div class="movie-info"><div class="movie-title">Kampala Nights - S1</div><div class="movie-meta"><span>2025</span><span>Drama</span><span class="vj">VJ Junior</span></div></div></div><div class="card"><div class="poster"><div class="poster-art">S2</div><span class="poster-label">SERIES • VJ EMMY</span></div><div class="movie-info"><div class="movie-title">City Secrets - S1</div><div class="movie-meta"><span>2024</span><span>Thriller</span><span class="vj">VJ Emmy</span></div></div></div></div><p class="muted" style="margin-top:18px">More series will be added with licensed titles.</p></section></div>
+
+<!-- VJs -->
+<div id="page-vjs" class="page"><section class="section"><div class="head"><div><p class="eyebrow">THE VOICES BEHIND THE MOVIES</p><h2>Explore by VJ</h2></div><span class="muted">Tap a VJ to see their movies</span></div><div class="vj-grid">
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">J</div><strong>VJ Junior</strong><br><small>Action • Drama</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">E</div><strong>VJ Emmy</strong><br><small>Thriller • Drama</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">IP</div><strong>VJ Ice P</strong><br><small>Romance • Comedy</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">JG</div><strong>VJ Jingo</strong><br><small>Comedy</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">U</div><strong>VJ Ulio</strong><br><small>Drama</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">S</div><strong>VJ Soul</strong><br><small>Sci-Fi • Adventure</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">HQ</div><strong>VJ Heavy Q</strong><br><small>Adventure</small></div>
+<div class="vj-card" onclick="showPage('movies')"><div class="vj-avatar">SH</div><strong>VJ Shield</strong><br><small>Horror • Thriller</small></div>
+</div></section></div>
+
+<!-- GENRES -->
+<div id="page-genres" class="page"><section class="section"><p class="eyebrow">FIND YOUR MOOD</p><h2>Explore genres</h2><div class="genre-grid">
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">↗</span><span><b>Action</b><br><small>Fast-paced hits</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">◉</span><span><b>Comedy</b><br><small>Laugh out loud</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">★</span><span><b>Drama</b><br><small>Stories that move you</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">♥</span><span><b>Romance</b><br><small>Love stories</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">◐</span><span><b>Thriller</b><br><small>Edge of seat</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">⬢</span><span><b>Horror</b><br><small>Suspense</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">▲</span><span><b>Adventure</b><br><small>Journeys</small></span></button>
+<button class="genre-tile" onclick="showPage('movies')"><span class="genre-icon">✦</span><span><b>Sci-Fi</b><br><small>Beyond the stars</small></span></button>
+</div></section></div>
+
+<!-- SUBSCRIBE -->
+<div id="page-subscribe" class="page"><section class="section"><p class="eyebrow">CHOOSE YOUR PLAN</p><h2>Subscription Plans</h2><p class="muted">Pay with MTN MoMo & Airtel Money via WhatsApp</p><div class="plans">
+<div class="plan"><strong>DAILY</strong><h3>UGX 1,000</h3><p>24 Hours • All Movies<br>1 Device</p><a class="btn btn-red" style="justify-content:center;margin-top:14px" href="https://wa.me/256744512203?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20DAILY%20plan">Subscribe on WhatsApp</a></div>
+<div class="plan hot"><strong style="color:#e50914">WEEKLY • POPULAR</strong><h3>UGX 5,000</h3><p>7 Days • Movies + Series<br>2 Devices</p><a class="btn btn-red" style="justify-content:center;margin-top:14px" href="https://wa.me/256744512203?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20WEEKLY%20plan">Subscribe on WhatsApp</a></div>
+<div class="plan"><strong>MONTHLY</strong><h3>UGX 15,000</h3><p>30 Days • Movies + Series<br>3 Devices • Priority Support</p><a class="btn btn-red" style="justify-content:center;margin-top:14px" href="https://wa.me/256744512203?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20MONTHLY%20plan">Subscribe on WhatsApp</a></div>
+</div></section></div>
+
 <footer class="footer">
-<div class="footer-brand"><img class="footer-logo" src="mj-icon.jpg" alt="M J STREAMS"><div>M J <strong>STREAMS</strong><p>Your movies. Your language.</p></div></div>
-<div class="footer-links"><a href="movies.html">Movies</a><a href="vjs.html">VJs</a><a href="genres.html">Genres</a><a href="subscribe.html">Subscriptions</a></div>
+<div style="display:flex;gap:12px"><img src="mj-icon.jpg"><div><b>M J <span style="color:#e50914">STREAMS</span></b><p style="color:#888;font-size:11px;margin:6px 0 0">Your movies. Your language.</p></div></div>
+<div class="footer-links"><a href="#" onclick="showPage('movies')">Movies</a><a href="#" onclick="showPage('vjs')">VJs</a><a href="#" onclick="showPage('genres')">Genres</a><a href="#" onclick="showPage('subscribe')">Subscriptions</a></div>
 <div class="footer-contact"><a href="https://wa.me/256744512203">WhatsApp: +256 744 512 203</a><a href="mailto:info.mjstreams@gmail.com">info.mjstreams@gmail.com</a></div>
-<p class="copyright">© <span id="year"></span> M J STREAMS. All rights reserved.</p>
+<p class="copy">© <span id="year"></span> M J STREAMS. All rights reserved.</p>
 </footer>
 </div>
-<dialog class="movie-dialog" id="movieDialog"><button class="dialog-close" id="closeDialog">×</button><div id="dialogContent"></div></dialog>
-<script src="app.js"></script>
-<script>document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));</script>
+<dialog class="dialog" id="movieDialog"><button style="float:right;background:none;border:0;color:#fff;font-size:26px" onclick="document.getElementById('movieDialog').close()">×</button><div id="dialogContent"></div></dialog>
+<script>
+const movies=[
+{id:1,title:"The Last Mission",year:2025,genre:"Action",vj:"VJ Junior",rating:"8.4",art:"MISSION",desc:"A determined hero faces one final mission."},
+{id:2,title:"City of Secrets",year:2024,genre:"Thriller",vj:"VJ Emmy",rating:"8.1",art:"SECRETS",desc:"A mystery unfolds in a city where every secret has a price."},
+{id:3,title:"Love in Kampala",year:2025,genre:"Romance",vj:"VJ Ice P",rating:"7.9",art:"LOVE",desc:"A warm romantic story set against the energy of the city."},
+{id:4,title:"Laugh Out Loud",year:2023,genre:"Comedy",vj:"VJ Jingo",rating:"7.6",art:"LOL",desc:"A light-hearted comedy for movie night."},
+{id:5,title:"Dark Horizon",year:2024,genre:"Drama",vj:"VJ Ulio",rating:"8.2",art:"DARK",desc:"A family drama about choices and second chances."},
+{id:6,title:"Beyond the Stars",year:2025,genre:"Action",vj:"VJ Soul",rating:"8.5",art:"BEYOND",desc:"An adventure beyond the edge of the known world."},
+{id:7,title:"The Hidden Path",year:2022,genre:"Drama",vj:"VJ Heavy Q",rating:"7.8",art:"PATH",desc:"A journey through danger and discovery."},
+{id:8,title:"Night Whispers",year:2024,genre:"Thriller",vj:"VJ Shield",rating:"7.7",art:"NIGHT",desc:"A supernatural mystery for fans of suspense."}];
+let activeGenre="All";
+function cardHTML(m){return `<div class="card" onclick="openMovie(${m.id})"><div class="poster"><div class="poster-art">${m.art}</div><span class="poster-label">M J STREAMS</span></div><div class="movie-info"><div class="movie-title">${m.title}</div><div class="movie-meta"><span>${m.year}</span><span>★ ${m.rating}</span><span>${m.genre}</span><span class="vj">${m.vj}</span></div></div></div>`}
+function render(){const f=movies.filter(m=>activeGenre==="All"||m.genre===activeGenre);document.getElementById("movieGrid").innerHTML=f.map(cardHTML).join("");document.getElementById("featuredGrid").innerHTML=movies.slice(0,4).map(cardHTML).join("")}
+function openMovie(id){const m=movies.find(x=>x.id===id);document.getElementById("dialogContent").innerHTML=`<p class="eyebrow">MOVIE DETAILS</p><h2>${m.title}</h2><p class="movie-meta">${m.year} • ${m.genre} • ★ ${m.rating} • ${m.vj}</p><p style="color:#aaa;line-height:1.7">${m.desc}</p><button class="btn btn-red" onclick="document.getElementById('movieDialog').close();showPage('subscribe')">View subscription plans →</button>`;document.getElementById("movieDialog").showModal()}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p).classList.add("active");document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("nav").classList.remove("open");window.scrollTo(0,0)}
+document.getElementById("genreFilters").addEventListener("click",e=>{const b=e.target.closest("[data-genre]");if(!b)return;activeGenre=b.dataset.genre;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
 </body>
 </html>
