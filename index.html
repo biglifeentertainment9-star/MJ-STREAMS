@@ -520,19 +520,21 @@ function renderInlineMovie(id,mode){
  let box=document.getElementById("detailTrailerPlayer"),full=mode==="full";
  let src=full?(m.videoUrl||m.video||m.movieUrl||""):(m.trailerUrl||m.trailer||"");
  let label=full?"NOW PLAYING - Full Movie":"TRAILER";
- let yt=youtubeEmbed(src),drive=googleDrivePreview(src);
+ let yt=youtubeEmbed(src),drive=googleDrivePreview(src),driveId=googleDriveFileId(src);
+ // Keep Google Drive movies inside the approved M J custom player. Use Drive's
+ // direct-download stream endpoint instead of replacing the design with Drive's iframe UI.
+ if(driveId)src="https://drive.google.com/uc?export=download&id="+encodeURIComponent(driveId);
  let heading=document.querySelector("#detailTrailerSection h2");if(heading)heading.textContent=full?"Watch Full Movie":"Watch Trailer";
  let fullBtn=document.getElementById("detailWatchFull");if(fullBtn){fullBtn.textContent="▶ Watch Full Movie";fullBtn.disabled=false;fullBtn.onclick=()=>{if(!full)openFullMovie(id)};fullBtn.style.opacity="1"}
  let dl=document.getElementById("detailDownload");if(dl)dl.onclick=()=>startDownload(id);
  let wl=document.getElementById("detailWatchlist");if(wl){wl.textContent=isSaved(id)?"✓ In Watchlist":"Add to Watchlist";wl.onclick=()=>{toggleSave(id);wl.textContent=isSaved(id)?"✓ In Watchlist":"Add to Watchlist"}}
  let share=document.getElementById("detailShare");if(share)share.onclick=shareCurrentMovie;
  let save=document.getElementById("detailSaveInline");if(save){save.textContent=isSaved(id)?"✓ In My List":"+ Add to My List";save.onclick=()=>{toggleSave(id);save.textContent=isSaved(id)?"✓ In My List":"+ Add to My List";document.getElementById("detailSave").textContent=save.textContent}}
- // YouTube and Google Drive must use their own embedded player. Their download/stream
- // endpoints are not reliable HTML5 video sources and can cause an endless spinner.
- if(yt||drive){
-  let embed=yt||drive;
-  if(full&&yt)embed=embed.replace("?autoplay=1&rel=0","?autoplay=1&mute=0&playsinline=1&rel=0");
-  box.innerHTML=`<iframe src="${escapeHTML(embed)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="mj-inline-top"><span class="mj-inline-status">${label}</span></div>`;
+ // YouTube requires its provider iframe. Google Drive is attempted as a direct
+ // media stream below so the approved custom M J player controls remain visible.
+ if(yt){
+  let embed=yt.replace("?autoplay=1&rel=0","?autoplay=1&mute=0&playsinline=1&rel=0");
+  box.innerHTML=`<div class="mj-inline-top"><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span></div><iframe src="${escapeHTML(embed)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   return;
  }
  if(!src){box.innerHTML=`<div class="trailer-placeholder">${full?"Full movie link not connected yet":"Trailer Coming Soon"}</div>`;return}
@@ -576,7 +578,7 @@ function inlinePlayerShowControls(){let c=document.getElementById("mjInlineContr
 function bindInlinePlayer(v){
  mjInlineVideo=v;let stage=v.closest(".trailer-frame");if(!stage)return;
  ["loadedmetadata","durationchange","timeupdate","play","pause","ended","volumechange","waiting","playing","canplay","seeking","seeked"].forEach(ev=>v.addEventListener(ev,inlinePlayerUpdate));
- v.addEventListener("error",()=>{let spin=document.getElementById("mjInlineLoading");if(spin)spin.style.display="none";let preview=v.dataset.drivePreview||googleDrivePreview(v.currentSrc||v.src);if(preview&&!v.dataset.driveFallback){v.dataset.driveFallback="1";stage.innerHTML=`<iframe src="${escapeHTML(preview)}" title="${escapeHTML(v.getAttribute("aria-label")||"Movie")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe><div class="mj-inline-top"><span class="mj-inline-status">NOW PLAYING - Full Movie</span></div>`;toast("This Google Drive file is opening in its built-in player. Streaming depends on Drive permissions.");return}let e=document.getElementById("mjInlineError");if(e){e.hidden=false;e.textContent="This video source cannot be played here. Check its sharing permissions and streaming support."}});
+ v.addEventListener("error",()=>{let spin=document.getElementById("mjInlineLoading");if(spin)spin.style.display="none";let e=document.getElementById("mjInlineError");if(e){e.hidden=false;e.textContent="This video link cannot stream in the custom player. Check that the Google Drive file is shared with anyone who has the link, or use a direct MP4 streaming link."}});
  stage.addEventListener("pointermove",inlinePlayerShowControls,{passive:true});stage.addEventListener("pointerdown",()=>inlinePlayerShowControls(),{passive:true});
  v.addEventListener("click",e=>{e.stopPropagation();inlinePlayerToggle();inlinePlayerShowControls()});
  stage.addEventListener("click",e=>{if(e.target===stage){inlinePlayerToggle();inlinePlayerShowControls()}});
