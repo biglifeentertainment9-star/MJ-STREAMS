@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .vj-strip::-webkit-scrollbar{display:none}
 .vj-chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#16161e;border:1px solid #262633;color:#d4d4dc;padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;transition:all .15s}
 .vj-chip:hover{border-color:#444456;color:#fff}
-.vj-chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.vj-chip.active{background:#e50914;border-color:#e50914;color:#fff}
 
 .page{display:none}.page.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
 
@@ -93,10 +93,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:16px 14px}.grid .movie-card{flex:none;width:100%}
 .tv-card{flex:0 0 220px;cursor:pointer;border-radius:12px;overflow:hidden;background:#fff;color:#000;aspect-ratio:16/9;display:grid;place-items:center;position:relative;border:1px solid #262633}.tv-card b{font-size:28px;letter-spacing:-1px}.tv-card span{position:absolute;bottom:8px;left:10px;font-size:10px;font-weight:800;background:#000000d4;color:#fff;padding:4px 9px;border-radius:999px}
-.vj-pills{display:flex;gap:8px;flex-wrap:wrap}.vj-pill{display:flex;align-items:center;gap:7px;background:#16161e;border:1px solid #272734;color:#e0e0e8;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:700}.vj-pill.other{background:#0e2a1a;border-color:#1db95455;color:#2ee66b}
+.vj-pills{display:flex;gap:8px;flex-wrap:wrap}.vj-pill{display:flex;align-items:center;gap:7px;background:#16161e;border:1px solid #272734;color:#e0e0e8;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:700}.vj-pill.other{background:#0e2a1a;border-color:#1db95455;color:#2ee66b}.vj-pill.active{background:#e50914;border-color:#e50914;color:#fff}
 .plans-banner{margin:28px 4% 4px;background:linear-gradient(135deg,#161822,#0f1a18);border:1px solid #283530;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.plans-banner h3{font-size:20px;line-height:1.25}.plans-banner p{color:#a8a8b5;font-size:12px;margin:6px 0 0}.plans-btn{background:var(--green);color:#041309;padding:12px 22px;border-radius:10px;font-size:13px;font-weight:850}
-.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.chip{border:1px solid #282834;background:#15151d;color:#cfcfe0;border-radius:999px;padding:8px 15px;font-size:11.5px;font-weight:700}.chip.active{background:var(--red);border-color:var(--red);color:#fff}.select{background:#15151d;border:1px solid #282834;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px}
-.vj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.vj-card{background:#15151d;border:1px solid #262633;border-radius:14px;padding:20px 12px;text-align:center;cursor:pointer;transition:border-color .15s}.vj-card:hover{border-color:var(--red)}.vj-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(145deg,#8d101a,#20202a);border:1px solid #3c3c4a;font-weight:900}.vj-card small{color:var(--muted);font-size:11px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.chip{border:1px solid #282834;background:#15151d;color:#cfcfe0;border-radius:999px;padding:8px 15px;font-size:11.5px;font-weight:700}.chip.active{background:#e50914;border-color:#e50914;color:#fff}.select{background:#15151d;border:1px solid #282834;color:#fff;border-radius:10px;padding:8px 12px;font-size:12px}
+.vj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.vj-card{background:#15151d;border:1px solid #262633;border-radius:14px;padding:20px 12px;text-align:center;cursor:pointer;transition:border-color .15s}.vj-card:hover,.vj-card.active{border-color:#e50914}.vj-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(145deg,#8d101a,#20202a);border:1px solid #3c3c4a;font-weight:900}.vj-card small{color:var(--muted);font-size:11px}
 .genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.genre-tile{border:1px solid #262633;background:#15151d;text-align:left;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px}.genre-tile:hover{border-color:var(--red)}.genre-icon{width:40px;height:40px;min-width:40px;border-radius:10px;background:#1d1d27;border:1px solid #2f2f3d;display:grid;place-items:center;color:var(--red)}.genre-tile small{color:var(--muted);font-size:11px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.plan{background:#15151d;border:1px solid #262633;border-radius:16px;padding:24px;text-align:center;position:relative}.plan.hot{border-color:var(--red)}.plan-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--red);font-size:10px;font-weight:800;padding:4px 12px;border-radius:999px}.plan h3{font-size:28px;margin:8px 0}.plan ul{list-style:none;text-align:left;margin:16px 0;font-size:12px;color:#c8c8d4;line-height:2}
 .pay-box{margin-top:18px;background:#13131a;border:1px solid #262633;border-radius:14px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.pay-box ol{font-size:12px;color:#bbb;line-height:2;padding-left:18px}.pay-box code{background:#1e1e28;border:1px solid #333;padding:2px 8px;border-radius:5px}
@@ -249,7 +249,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div id="mobileNav" style="display:none;flex-wrap:wrap;gap:8px;padding:10px 4%;border-top:1px solid #222"><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('home')">Home</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('movies')">Movies</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('series')">Series</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('nontranslated')">Non Translated</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('trending')">Trending</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('vjs')">VJs</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('others')">Other VJs</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('livetv')">Live TV</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('genres')">Genres</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('profile')">Profile</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('subscribe')">Go Premium</button></div>
 </header>
 
-<div class="vj-strip" id="vjStrip"><button type="button" class="vj-chip active" onclick="clearVJFilter(this)">All VJs</button></div>
+<div class="vj-strip" id="vjStrip"><button type="button" class="vj-chip active" data-vj="All" onclick="clearVJFilter(this)">All VJs</button></div>
 
 <div id="page-home" class="page active">
 <section class="hero"><div class="hero-bg" id="heroBg">M J STREAMS</div><div class="hero-bg2" id="heroPoster">YOUR<br>MOVIES</div><div class="hero-content"><span class="featured-badge">FEATURED</span><h1 id="featuredTitle">YOUR MOVIE LIBRARY IS GETTING READY</h1><div class="hero-meta"><span class="vj"><span id="featuredVJ">M J STREAMS</span></span><span id="featuredYear"></span><span class="pill" id="featuredGenre"></span><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 2l2.4 4.9 5.6.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/></svg> <span id="featuredRating"></span></span></div><p class="hero-desc" id="featuredDesc">Your real movies will appear here once they are connected to M J STREAMS.</p><div class="hero-btns"><button type="button" class="btn btn-red" id="heroPlayBtn" style="display:none" onclick="watchFeatured()">▶ Watch Now</button><button type="button" class="btn btn-green" onclick="showPage('subscribe')">Subscribe</button></div><div class="hero-dots" id="heroDots" style="display:none"><button type="button" class="on" onclick="setFeatured(0)"></button><button type="button" onclick="setFeatured(1)"></button><button type="button" onclick="setFeatured(2)"></button><button type="button" onclick="setFeatured(3)"></button></div></div></section>
@@ -269,7 +269,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <section class="section"><div class="sec-head"><h2><span class="ico">M</span> All Movies</h2><span class="count" id="allCount"></span></div><p class="sec-sub">Luganda translated movies</p><div class="grid" id="allMoviesGrid"></div></section>
 </div>
 
-<div id="page-movies" class="page"><section class="section"><div class="sec-head"><h2>All Movies</h2><span class="count" id="movieCount"></span></div><p class="sec-sub">Trailer free • Full movie and download with subscription</p><div class="filter-bar" id="genreFilters"><button type="button" class="chip active" data-genre="All">All</button><button type="button" class="chip" data-genre="Action">Action</button><button type="button" class="chip" data-genre="Comedy">Comedy</button><button type="button" class="chip" data-genre="Drama">Drama</button><button type="button" class="chip" data-genre="Romance">Romance</button><button type="button" class="chip" data-genre="Thriller">Thriller</button><button type="button" class="chip" data-genre="Horror">Horror</button><button type="button" class="chip" data-genre="Adventure">Adventure</button><button type="button" class="chip" data-genre="Animation">Animation</button><button type="button" class="chip" data-genre="Family">Family</button><button type="button" class="chip" data-genre="Erotic">Erotic 18+</button><button type="button" class="chip" data-genre="Nigerian Movies">Nigerian Movies</button><button type="button" class="chip" data-genre="Sci-Fi">Sci-Fi</button><button type="button" class="chip" data-genre="Non Translated Movies">Non Translated Movies</button><select class="select" id="sortSelect" onchange="onSort(this.value)"><option value="popular">Most Popular</option><option value="rating">Highest Rated</option><option value="newest">Newest</option><option value="az">A - Z</option></select></div><div class="grid" id="movieGrid"></div></section></div>
+<div id="page-movies" class="page"><section class="section"><div class="sec-head"><h2>All Movies</h2><span class="count" id="movieCount"></span></div><p class="sec-sub">Trailer free • Full movie and download with subscription</p><div class="filter-bar" id="genreFilters"><button type="button" class="chip active" data-genre="All" onclick="filterByGenre('All',this)">All</button><button type="button" class="chip" data-genre="Action" onclick="filterByGenre('Action',this)">Action</button><button type="button" class="chip" data-genre="Comedy" onclick="filterByGenre('Comedy',this)">Comedy</button><button type="button" class="chip" data-genre="Drama" onclick="filterByGenre('Drama',this)">Drama</button><button type="button" class="chip" data-genre="Romance" onclick="filterByGenre('Romance',this)">Romance</button><button type="button" class="chip" data-genre="Thriller" onclick="filterByGenre('Thriller',this)">Thriller</button><button type="button" class="chip" data-genre="Horror" onclick="filterByGenre('Horror',this)">Horror</button><button type="button" class="chip" data-genre="Adventure" onclick="filterByGenre('Adventure',this)">Adventure</button><button type="button" class="chip" data-genre="Animation" onclick="filterByGenre('Animation',this)">Animation</button><button type="button" class="chip" data-genre="Family" onclick="filterByGenre('Family',this)">Family</button><button type="button" class="chip" data-genre="Erotic" onclick="filterByGenre('Erotic',this)">Erotic 18+</button><button type="button" class="chip" data-genre="Nigerian Movies" onclick="filterByGenre('Nigerian Movies',this)">Nigerian Movies</button><button type="button" class="chip" data-genre="Sci-Fi" onclick="filterByGenre('Sci-Fi',this)">Sci-Fi</button><button type="button" class="chip" data-genre="Non Translated Movies" onclick="filterByGenre('Non Translated Movies',this)">Non Translated Movies</button><select class="select" id="sortSelect" onchange="onSort(this.value)"><option value="popular">Most Popular</option><option value="rating">Highest Rated</option><option value="newest">Newest</option><option value="az">A - Z</option></select></div><div class="grid" id="movieGrid"></div></section></div>
 <div id="page-nontranslated" class="page"><section class="section"><div class="sec-head"><h2>Non Translated Movies</h2><span class="count" id="ntCount"></span></div><p class="sec-sub">Original audio - No Luganda VJ</p><div class="grid" id="ntGrid"></div></section></div>
 <div id="page-series" class="page"><section class="section"><div class="sec-head"><h2>TV Series</h2></div><div class="grid" id="seriesGrid"></div></section></div>
 <div id="page-trending" class="page"><section class="section"><div class="sec-head"><h2>Trending Now</h2></div><div class="grid" id="trendingGrid"></div></section></div>
@@ -455,9 +455,9 @@ function micSVG(){return `<svg width="11" height="11" viewBox="0 0 24 24" fill="
 function playSVG(){return `<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`}
 function lockSVG(){return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`}
 const mjPreloadCache=new Map();
-function preloadMovie(id){let m=movies.find(x=>x.id===id);if(!m)return;let src=m.trailerUrl||m.videoUrl||m.video||"";if(!src||youtubeEmbed(src)||googleDrivePreview(src)||mjPreloadCache.has(src))return;let v=document.createElement("video");v.preload="auto";v.muted=true;v.src=src;try{v.load();mjPreloadCache.set(src,v);if(mjPreloadCache.size>4){let first=mjPreloadCache.keys().next().value,old=mjPreloadCache.get(first);if(old){old.removeAttribute("src");old.load()}mjPreloadCache.delete(first)}}catch(e){}}
+function preloadMovie(id){let m=movies.find(x=>x.id===id);if(!m)return;let src=m.videoUrl||m.video||m.movieUrl||m.sourceUrl||m.url||m.link||m.trailerUrl||"";if(!src||youtubeEmbed(src)||googleDrivePreview(src)||mjPreloadCache.has(src))return;let v=document.createElement("video");v.preload="auto";v.muted=true;v.src=src;try{v.load();mjPreloadCache.set(src,v);if(mjPreloadCache.size>4){let first=mjPreloadCache.keys().next().value,old=mjPreloadCache.get(first);if(old){old.removeAttribute("src");old.load()}mjPreloadCache.delete(first)}}catch(e){}}
 
-/* LugaFlix-inspired clean card layout: Poster on top -> Title -> VJ Name · Year -> Series or Movie label */
+/* LugaFlix-inspired clean card layout */
 function cardHTML(m,i){
   let vjName=m.translated?(m.vj||"Other VJ"):"Original Audio";
   let yearVal=m.year||"";
@@ -482,10 +482,48 @@ function cardHTML(m,i){
 
 function emptyBlock(title="No movies added yet",detail="Your movie library will appear here once your movies are connected."){return `<div class="empty"><h3>${title}</h3><p>${detail}</p></div>`}
 function tvHTML(c){return `<div class="tv-card" onclick="openTV('${c.name}')"><b style="color:${c.color}">${c.short}</b><span>LIVE • ${c.desc}</span></div>`}
-function sorted(list){let a=[...list];if(activeSort==="rating")a.sort((x,y)=>y.rating-x.rating);else if(activeSort==="newest")a.sort((x,y)=>y.year-x.year);else if(activeSort==="az")a.sort((x,y)=>x.title.localeCompare(y.title));else a.sort((x,y)=>parseFloat(y.views)-parseFloat(x.views));return a}
+function sorted(list){let a=[...list];if(activeSort==="rating")a.sort((x,y)=>(Number(y.rating)||0)-(Number(x.rating)||0));else if(activeSort==="newest")a.sort((x,y)=>(Number(y.year)||0)-(Number(x.year)||0));else if(activeSort==="az")a.sort((x,y)=>String(x.title||"").localeCompare(String(y.title||"")));else a.sort((x,y)=>(parseFloat(y.views)||0)-(parseFloat(x.views)||0));return a}
 function otherMovies(){return movies.filter(m=>m.translated&&isOtherVJ(m.vj))}
-function filteredMovies(){return sorted(movies.filter(m=>m.type==="Movie"&&(activeGenre==="All"||m.genre===activeGenre)&&(activeVJ==="All"||m.vj===activeVJ)))}
+
+/* BUG 3 FIX: Render Movies page directly from the same movies array as Home & Detail */
+function filteredMovies(){
+  const targetGenre = String(activeGenre || "All").trim().toLowerCase();
+  const targetVJ = String(activeVJ || "All").trim().toLowerCase();
+  return sorted(movies.filter(m => {
+    if(!m || m.type === "Series") return false;
+    const mGenre = String(m.genre || "").trim().toLowerCase();
+    const mVJ = String(m.vj || "").trim().toLowerCase();
+    const genreMatch = targetGenre === "all" || mGenre === targetGenre || (targetGenre === "non translated movies" && (!m.translated || mGenre === "non translated movies"));
+    const vjMatch = targetVJ === "all" || mVJ === targetVJ;
+    return genreMatch && vjMatch;
+  }));
+}
+
 function renderOthers(){let list=otherMovies();if(otherQuery){let q=otherQuery.toLowerCase();list=list.filter(m=>(m.title+" "+m.vj+" "+m.genre).toLowerCase().includes(q))}document.getElementById("otherGrid").innerHTML=list.map((m,i)=>cardHTML(m,i)).join("");document.getElementById("otherCount").textContent=list.length+" movies";document.getElementById("otherEmpty").style.display=list.length?"none":"block"}
+
+/* BUG 2 FIX: Keep active VJ chip and active Genre chip highlighted in #e50914 red across every render */
+function syncFilterChipStates(){
+  const curVJ = String(activeVJ || "All").trim().toLowerCase();
+  document.querySelectorAll("#vjStrip .vj-chip").forEach(btn => {
+    const btnVJ = String(btn.dataset.vj || btn.textContent || "").trim().toLowerCase();
+    const isMatch = (curVJ === "all" && (btnVJ === "all" || btnVJ === "all vjs")) || btnVJ === curVJ;
+    btn.classList.toggle("active", isMatch);
+  });
+  document.querySelectorAll("#vjPills .vj-pill").forEach(btn => {
+    const btnVJ = String(btn.dataset.vj || btn.textContent || "").trim().toLowerCase();
+    btn.classList.toggle("active", curVJ !== "all" && btnVJ === curVJ);
+  });
+  document.querySelectorAll("#vjGrid .vj-card").forEach(card => {
+    const cardVJ = String(card.dataset.vj || "").trim().toLowerCase();
+    card.classList.toggle("active", curVJ !== "all" && cardVJ === curVJ);
+  });
+  const curGenre = String(activeGenre || "All").trim().toLowerCase();
+  document.querySelectorAll("#genreFilters .chip").forEach(btn => {
+    const g = String(btn.dataset.genre || "").trim().toLowerCase();
+    btn.classList.toggle("active", g === curGenre);
+  });
+}
+
 function renderAllBase(){
 const hasMovies=movies.length>0;
 const rowEmpty=emptyBlock("Your movie library is getting ready","Real movies will appear here after they are added to M J STREAMS.");
@@ -500,20 +538,29 @@ document.getElementById("ntRow").innerHTML=movies.filter(m=>!m.translated||m.gen
 document.getElementById("ntGrid").innerHTML=movies.filter(m=>!m.translated||m.genre==="Non Translated Movies").map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No non-translated movies yet"));
 document.getElementById("ntCount").textContent=movies.filter(m=>!m.translated||m.genre==="Non Translated Movies").length+" movies";
 document.getElementById("liveGrid").innerHTML=channels.map(c=>tvHTML(c)).join("");
-document.getElementById("allMoviesGrid").innerHTML=movies.filter(m=>m.type==="Movie").slice(0,8).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock());
-document.getElementById("allCount").textContent=movies.filter(m=>m.type==="Movie").length+" movies";
-document.getElementById("movieGrid").innerHTML=filteredMovies().map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No movies available yet","Your real movie collection will appear here once connected."));
-document.getElementById("movieCount").textContent=filteredMovies().length+" movies";
+
+const allOnlyMovies = movies.filter(m=>m && m.type!=="Series");
+document.getElementById("allMoviesGrid").innerHTML=allOnlyMovies.slice(0,8).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock());
+document.getElementById("allCount").textContent=allOnlyMovies.length+" movies";
+
+const matchingMovies = filteredMovies();
+const moviesEmptyMsg = allOnlyMovies.length > 0
+  ? emptyBlock("No movies match this filter","Try selecting All VJs or All genres to view all "+allOnlyMovies.length+" movies.")
+  : emptyBlock("No movies available yet","Your real movie collection will appear here once connected.");
+document.getElementById("movieGrid").innerHTML=matchingMovies.map((m,i)=>cardHTML(m,i)).join("")||moviesEmptyMsg;
+document.getElementById("movieCount").textContent=matchingMovies.length+" movies";
+
 document.getElementById("trendingGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No trending movies yet"));
 document.getElementById("seriesGrid").innerHTML=movies.filter(m=>m.type==="Series").map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No series added yet"));
 document.getElementById("topGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No rated movies yet"));
-document.getElementById("vjGrid").innerHTML=mainVJs.slice(0,-1).map(v=>{let c=movies.filter(m=>m.vj===v).length;return `<div class="vj-card" onclick="filterByVJ('${v}')"><div class="vj-avatar">${shortName(v)}</div><strong>${v}</strong><br><small>${c} titles - Tap to view</small></div>`}).join("");
-document.getElementById("vjPills").innerHTML=mainVJs.slice(0,-1).map(v=>`<button type="button" class="vj-pill" onclick="filterByVJ('${v}')">${micSVG()} ${v}</button>`).join("")+`<button type="button" class="vj-pill other" onclick="showPage('others')">${micSVG()} Other VJs</button>`;
-document.getElementById("vjStrip").innerHTML=`<button type="button" class="vj-chip active" onclick="clearVJFilter(this)">All VJs</button>`+mainVJs.slice(0,-1).map(v=>`<button type="button" class="vj-chip" onclick="filterByVJ('${v}',this)">${v}</button>`).join("");
-document.getElementById("genrePills").innerHTML=genres.map(g=>`<button type="button" class="vj-pill" onclick="filterByGenre('${g.name}')">${g.name}</button>`).join("");
-document.getElementById("genreGrid").innerHTML=genres.map(g=>`<button type="button" class="genre-tile" onclick="filterByGenre('${g.name}')"><span class="genre-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span><span><b>${g.name}</b><br><small>${g.desc}</small></span></button>`).join("");
+document.getElementById("vjGrid").innerHTML=mainVJs.slice(0,-1).map(v=>{let c=movies.filter(m=>m.vj===v).length;return `<div class="vj-card${activeVJ===v?' active':''}" data-vj="${escapeHTML(v)}" onclick="filterByVJ('${escapeHTML(v)}',this)"><div class="vj-avatar">${shortName(v)}</div><strong>${escapeHTML(v)}</strong><br><small>${c} titles - Tap to view</small></div>`}).join("");
+document.getElementById("vjPills").innerHTML=mainVJs.slice(0,-1).map(v=>`<button type="button" class="vj-pill${activeVJ===v?' active':''}" data-vj="${escapeHTML(v)}" onclick="filterByVJ('${escapeHTML(v)}',this)">${micSVG()} ${escapeHTML(v)}</button>`).join("")+`<button type="button" class="vj-pill other" onclick="showPage('others')">${micSVG()} Other VJs</button>`;
+document.getElementById("vjStrip").innerHTML=`<button type="button" class="vj-chip${activeVJ==='All'?' active':''}" data-vj="All" onclick="clearVJFilter(this)">All VJs</button>`+mainVJs.slice(0,-1).map(v=>`<button type="button" class="vj-chip${activeVJ===v?' active':''}" data-vj="${escapeHTML(v)}" onclick="filterByVJ('${escapeHTML(v)}',this)">${escapeHTML(v)}</button>`).join("");
+document.getElementById("genrePills").innerHTML=genres.map(g=>`<button type="button" class="vj-pill" onclick="filterByGenre('${escapeHTML(g.name)}')">${escapeHTML(g.name)}</button>`).join("");
+document.getElementById("genreGrid").innerHTML=genres.map(g=>`<button type="button" class="genre-tile" onclick="filterByGenre('${escapeHTML(g.name)}')"><span class="genre-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span><span><b>${escapeHTML(g.name)}</b><br><small>${escapeHTML(g.desc)}</small></span></button>`).join("");
 let list=movies.filter(m=>myList.includes(m.id));document.getElementById("myListGrid").innerHTML=list.map((m,i)=>cardHTML(m,i)).join("");document.getElementById("myListEmpty").style.display=list.length?"none":"block";
 
+syncFilterChipStates();
 if(paidPlan)document.getElementById("paidStatus").textContent="Active plan: "+paidPlan+" - Full movies unlocked.";
 renderOthers();
 updateAccountUI();
@@ -524,14 +571,37 @@ function setFeatured(i){featuredIdx=i;let m=featuredList[i];if(!m){document.getE
 function watchFeatured(){let m=featuredList[featuredIdx];if(m)openTrailer(m.id);else toast("Your movies will be available here soon.")}
 setInterval(()=>{if(featuredList.length&&document.getElementById("page-home").classList.contains("active"))setFeatured((featuredIdx+1)%featuredList.length)},5000);
 let adminUnlocked=false,adminEntryAllowed=false;
-function stopInlineMovie(){clearTimeout(mjInlineHideTimer);if(mjInlineVideo)clearTimeout(mjInlineVideo._mjDriveTimer);mjInlineVideo=null;let box=document.getElementById("detailTrailerPlayer");if(!box)return;box.querySelectorAll("video").forEach(v=>{try{v.pause();v.removeAttribute("src");v.load()}catch(e){}});box.querySelectorAll("iframe").forEach(f=>{try{f.src="about:blank"}catch(e){}})}
+function stopInlineMovie(){clearTimeout(mjInlineHideTimer);if(mjInlineVideo)clearTimeout(mjInlineVideo._mjDriveTimer);if(window.mjInlineHls){try{window.mjInlineHls.destroy()}catch(e){}window.mjInlineHls=null}mjInlineVideo=null;let box=document.getElementById("detailTrailerPlayer");if(!box)return;box.querySelectorAll("video").forEach(v=>{try{v.pause();v.removeAttribute("src");v.load()}catch(e){}});box.querySelectorAll("iframe").forEach(f=>{try{f.src="about:blank"}catch(e){}})}
 function lockAdminBase(){adminUnlocked=false;adminEntryAllowed=false;try{localStorage.removeItem("mj_admin_logged_in")}catch(e){}}
 function showPageBase(p,fromBack){if((p==="admin-login"&&!adminEntryAllowed)||(p==="admin"&&!adminUnlocked)){p="home"}if(p!=="detail")stopInlineMovie();if((currentPage==="admin"||currentPage==="admin-login")&&p!=="admin"&&p!=="admin-login")lockAdmin();if(p==="admin-login")adminEntryAllowed=false;if(!fromBack&&p!==currentPage&&p!=="admin"&&p!=="admin-login")history.pushState({page:p},"","#"+p);currentPage=p;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));let el=document.getElementById("page-"+p);if(el)el.classList.add("active");document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("mobileNav").style.display="none";if(p==="profile")updateAccountUI();window.scrollTo(0,0)}
 window.addEventListener("popstate",e=>{let p=(e.state&&e.state.page)||location.hash.replace("#","")||"home";showPage(p,true)});
 if(location.hash){showPage(location.hash.replace("#",""),true)}else{history.replaceState({page:"home"},"","#home")}
-function clearVJFilter(btn){activeVJ="All";document.querySelectorAll(".vj-chip").forEach(c=>c.classList.remove("active"));btn.classList.add("active");renderAll();showPage("movies")}
-function filterByVJ(v,btn){activeVJ=v;if(btn){document.querySelectorAll(".vj-chip").forEach(c=>c.classList.remove("active"));btn.classList.add("active")}renderAll();showPage("movies")}
-function filterByGenre(g){activeGenre=g;document.querySelectorAll("#genreFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.genre===g));renderAll();showPage("movies")}
+
+/* BUG 2 FIX: Unified VJ & Genre filter handlers that always set active chip red */
+function clearVJFilter(btn){
+  activeVJ="All";
+  document.querySelectorAll("#vjStrip .vj-chip").forEach(c=>c.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  renderAll();
+  syncFilterChipStates();
+  if(currentPage!=="series")showPage("movies");
+}
+function filterByVJ(v,btn){
+  activeVJ=v||"All";
+  document.querySelectorAll("#vjStrip .vj-chip").forEach(c=>c.classList.remove("active"));
+  if(btn && btn.classList)btn.classList.add("active");
+  renderAll();
+  syncFilterChipStates();
+  if(currentPage!=="series")showPage("movies");
+}
+function filterByGenre(g,btn){
+  activeGenre=g||"All";
+  document.querySelectorAll("#genreFilters .chip").forEach(c=>c.classList.remove("active"));
+  if(btn && btn.classList)btn.classList.add("active");
+  renderAll();
+  syncFilterChipStates();
+  showPage("movies");
+}
 function onSort(v){activeSort=v;renderAll()}
 function onSearch(q){q=(q||"").trim();if(!q){showPage("home");return}let lower=q.toLowerCase();let res=movies.filter(m=>(m.title+" "+m.vj+" "+m.genre).toLowerCase().includes(lower));document.getElementById("searchTitle").textContent=`Results for "${q}"`;document.getElementById("searchSub").textContent=res.length+" titles found";document.getElementById("searchGrid").innerHTML=res.map((m,i)=>cardHTML(m,i)).join("");document.getElementById("searchEmpty").style.display=res.length?"none":"block";showPage("search")}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -556,19 +626,75 @@ function bindPlayerVideo(){let v=document.getElementById('mjMovieVideo');if(!v)r
 function drivePreviewAutoplay(url){let preview=googleDrivePreview(url);if(!preview)return "";return preview+(preview.includes("?")?"&":"?")+"autoplay=1"}
 function trailerMarkup(m,autoplay=false){let src=m.trailerUrl||m.trailer||"";if(!src)return `<div class="trailer-placeholder">Trailer Coming Soon</div>`;let yt=youtubeEmbed(src),drive=drivePreviewAutoplay(src);if(yt||drive)return `<iframe src="${escapeHTML(yt||drive)}" title="${escapeHTML(m.title)} trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="eager"></iframe>`;return `<video controls playsinline webkit-playsinline preload="metadata" ${autoplay?"autoplay":""} style="width:100%;height:100%;background:#000"><source src="${escapeHTML(src)}"></video>`}
 function renderDetailTrailer(m,autoplay=false){let box=document.getElementById("detailTrailerPlayer");box.innerHTML=trailerMarkup(m,autoplay);if(autoplay){let v=box.querySelector("video");if(v)v.play().catch(()=>{});}}
+
+/* BUG 1 FIX: Load real movie/trailer video into <video> with Hls.js for .m3u8 and direct playback for .mp4, never using poster as video source */
+var mjInlineHideTimer=null,mjInlineVideo=null,mjInlineMode="trailer";
+function getMovieStreamSource(m){
+  if(!m)return "";
+  return String(m.videoUrl||m.video||m.movieUrl||m.sourceUrl||m.url||m.link||"").trim();
+}
+function getTrailerStreamSource(m){
+  if(!m)return "";
+  return String(m.trailerUrl||m.trailer||"").trim();
+}
+function attachVideoSourceWithHls(videoEl, rawUrl, autoplay=true){
+  if(!videoEl || !rawUrl)return;
+  if(window.mjInlineHls){try{window.mjInlineHls.destroy()}catch(e){}window.mjInlineHls=null}
+  const cleanUrl = String(rawUrl).trim();
+  const isHls = /\.m3u8(?:$|[?#])/i.test(cleanUrl);
+  const startPlayback = () => {
+    inlinePlayerUpdate();
+    if(autoplay){
+      const p = videoEl.play();
+      if(p && p.catch){
+        p.catch(() => {
+          const c = document.getElementById("mjInlineCenter");
+          const spin = document.getElementById("mjInlineLoading");
+          if(spin)spin.style.display="none";
+          if(c)c.style.display="grid";
+          inlinePlayerUpdate();
+        });
+      }
+    }
+  };
+  if(isHls && window.Hls && Hls.isSupported()){
+    const hls = new Hls({enableWorker:true, lowLatencyMode:true});
+    window.mjInlineHls = hls;
+    hls.loadSource(cleanUrl);
+    hls.attachMedia(videoEl);
+    hls.on(Hls.Events.MANIFEST_PARSED, startPlayback);
+    hls.on(Hls.Events.ERROR, (ev, data) => {
+      if(data && data.fatal){
+        const spin = document.getElementById("mjInlineLoading");
+        if(spin)spin.style.display="none";
+        toast("HLS stream error. Check the .m3u8 link and try again.");
+      }
+    });
+  } else {
+    videoEl.src = cleanUrl;
+    try{videoEl.load()}catch(e){}
+    startPlayback();
+  }
+}
+
 function renderInlineMovie(id,mode){
  let m=movies.find(x=>x.id===id);if(!m)return;
- let box=document.getElementById("detailTrailerPlayer"),full=mode==="full";
- let src=full?(m.videoUrl||m.video||m.movieUrl||""):(m.trailerUrl||m.trailer||"");
- let label=full?"NOW PLAYING - Full Movie":"TRAILER";
+ stopInlineMovie();
+ mjInlineMode = mode || "trailer";
+ let box=document.getElementById("detailTrailerPlayer"),full=mjInlineMode==="full";
+ let fullSrc=getMovieStreamSource(m);
+ let trailerSrc=getTrailerStreamSource(m);
+ let src=full?(fullSrc||trailerSrc):(trailerSrc||fullSrc);
+ let playingFullMovie = full || (!trailerSrc && !!fullSrc);
+ let label=playingFullMovie?"NOW PLAYING - Full Movie":"TRAILER";
  let yt=youtubeEmbed(src),driveId=googleDriveFileId(src),drivePreview=driveId?drivePreviewAutoplay(src):"";
- let heading=document.querySelector("#detailTrailerSection h2");if(heading)heading.textContent=full?"Watch Full Movie":"Watch Trailer";
- let fullBtn=document.getElementById("detailWatchFull");if(fullBtn){fullBtn.textContent="▶ Watch Full Movie";fullBtn.disabled=false;fullBtn.onclick=()=>{if(!full)openFullMovie(id)};fullBtn.style.opacity="1"}
+ let heading=document.querySelector("#detailTrailerSection h2");if(heading)heading.textContent=playingFullMovie?"Watch Full Movie":"Watch Trailer";
+ let fullBtn=document.getElementById("detailWatchFull");if(fullBtn){fullBtn.textContent="▶ Watch Full Movie";fullBtn.disabled=false;fullBtn.onclick=()=>openFullMovie(id);fullBtn.style.opacity="1"}
  let dl=document.getElementById("detailDownload");if(dl)dl.onclick=()=>startDownload(id);
  let wl=document.getElementById("detailWatchlist");if(wl){wl.textContent=isSaved(id)?"✓ In Watchlist":"Add to Watchlist";wl.onclick=()=>{toggleSave(id);wl.textContent=isSaved(id)?"✓ In Watchlist":"Add to Watchlist"}}
  let share=document.getElementById("detailShare");if(share)share.onclick=shareCurrentMovie;
  let save=document.getElementById("detailSaveInline");if(save){save.textContent=isSaved(id)?"✓ In My List":"+ Add to My List";save.onclick=()=>{toggleSave(id);save.textContent=isSaved(id)?"✓ In My List":"+ Add to My List";document.getElementById("detailSave").textContent=save.textContent}}
- if(!src){box.innerHTML=`<div class="trailer-placeholder">${full?"Full movie link not connected yet":"Trailer Coming Soon"}</div>`;return}
+ if(!src){box.innerHTML=`<div class="trailer-placeholder">${full?"Full movie video link not added yet":"Trailer Coming Soon"}</div>`;return}
  if(drivePreview){
   box.innerHTML=`<div class="mj-inline-top"><button class="mj-inline-back" type="button" onclick="document.getElementById('detailTrailerSection').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="Back to movie details">‹</button><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span><button class="mj-inline-fullscreen" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div><div class="mj-inline-loading" id="mjInlineLoading"></div><iframe class="mj-drive-iframe" src="${escapeHTML(drivePreview)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin" onload="driveFrameLoaded()"></iframe>`;
   mjInlineVideo=null;clearTimeout(mjInlineHideTimer);return;
@@ -576,28 +702,31 @@ function renderInlineMovie(id,mode){
  if(yt){let embed=yt.replace("?autoplay=1&rel=0","?autoplay=1&mute=0&playsinline=1&rel=0");box.innerHTML=`<div class="mj-inline-top"><button class="mj-inline-back" type="button" onclick="document.getElementById('detailTrailerSection').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="Back to movie details">‹</button><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span><button class="mj-inline-fullscreen" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div><iframe src="${escapeHTML(embed)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>`;mjInlineVideo=null;clearTimeout(mjInlineHideTimer);return}
  let poster=m.posterUrl||"",subtitle=m.subtitleUrl||m.subtitlesUrl||"";
  let track=subtitle?`<track kind="subtitles" src="${escapeHTML(subtitle)}" srclang="en" label="Subtitles">`:"";
- box.innerHTML=`<video id="mjMovieVideo" playsinline webkit-playsinline preload="auto" autoplay poster="${escapeHTML(poster)}" aria-label="${escapeHTML(m.title)}">${track}</video>
+ box.innerHTML=`<video id="mjMovieVideo" playsinline webkit-playsinline preload="metadata" ${poster?`poster="${escapeHTML(poster)}"`:''} aria-label="${escapeHTML(m.title)}">${track}</video>
  <div class="mj-inline-top"><button class="mj-inline-back" type="button" onclick="document.getElementById('detailTrailerSection').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="Back to movie details">‹</button><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span><button class="mj-inline-fullscreen" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div>
- <button class="mj-inline-center" id="mjInlineCenter" type="button" onclick="inlinePlayerToggle()" aria-label="Play movie" style="display:none">${playerIcon('play')}</button>
- <div class="mj-inline-loading" id="mjInlineLoading"></div>
+ <button class="mj-inline-center" id="mjInlineCenter" type="button" onclick="inlinePlayerToggle()" aria-label="Play movie">${playerIcon('play')}</button>
+ <div class="mj-inline-loading" id="mjInlineLoading" style="display:none"></div>
  <div class="mj-inline-settings" id="mjInlineSettings"><label>Playback speed <select class="mj-inline-speed" aria-label="Settings playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label></div>
- <div class="mj-inline-controls" id="mjInlineControls"><input class="mj-inline-timeline" id="mjInlineTimeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek movie" oninput="inlinePlayerSeek(this.value)"><div class="mj-inline-control-row"><button class="mj-inline-btn" id="mjInlinePlay" type="button" onclick="inlinePlayerToggle()" aria-label="Pause">${playerIcon('pause')}</button><span class="mj-inline-time" id="mjInlineTime">0:00 / 0:00</span><span class="mj-inline-spacer"></span><button class="mj-inline-btn" id="mjInlineCC" type="button" onclick="inlinePlayerCC()" aria-label="Subtitles" style="display:${subtitle?'grid':'none'}">CC</button><button class="mj-inline-btn" id="mjInlineMute" type="button" onclick="inlinePlayerMute()" aria-label="Mute">${playerIcon('volume')}</button><input class="mj-inline-volume" id="mjInlineVolume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume" oninput="inlinePlayerVolume(this.value)"><select class="mj-inline-speed" aria-label="Playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button class="mj-inline-btn" type="button" onclick="inlinePlayerSettings()" aria-label="Settings">⚙</button><button class="mj-inline-btn" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div></div>`;
- let v=box.querySelector("video");if(!v)return;bindInlinePlayer(v);v.src=src;try{v.load()}catch(e){}let playAttempt=v.play();if(playAttempt&&playAttempt.catch)playAttempt.catch(()=>{let c=document.getElementById("mjInlineCenter");if(c)c.style.display="grid";inlinePlayerUpdate()});
+ <div class="mj-inline-controls" id="mjInlineControls"><input class="mj-inline-timeline" id="mjInlineTimeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek movie" oninput="inlinePlayerSeek(this.value)"><div class="mj-inline-control-row"><button class="mj-inline-btn" id="mjInlinePlay" type="button" onclick="inlinePlayerToggle()" aria-label="Play">${playerIcon('play')}</button><span class="mj-inline-time" id="mjInlineTime">0:00 / 0:00</span><span class="mj-inline-spacer"></span><button class="mj-inline-btn" id="mjInlineCC" type="button" onclick="inlinePlayerCC()" aria-label="Subtitles" style="display:${subtitle?'grid':'none'}">CC</button><button class="mj-inline-btn" id="mjInlineMute" type="button" onclick="inlinePlayerMute()" aria-label="Mute">${playerIcon('volume')}</button><input class="mj-inline-volume" id="mjInlineVolume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume" oninput="inlinePlayerVolume(this.value)"><select class="mj-inline-speed" aria-label="Playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button class="mj-inline-btn" type="button" onclick="inlinePlayerSettings()" aria-label="Settings">⚙</button><button class="mj-inline-btn" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div></div>`;
+ let v=box.querySelector("video");if(!v)return;
+ bindInlinePlayer(v);
+ attachVideoSourceWithHls(v, src, full);
 }
 function driveFrameLoaded(){let spin=document.getElementById("mjInlineLoading");if(spin)spin.style.display="none"}
-var mjInlineHideTimer=null,mjInlineVideo=null;
 function inlinePlayerUpdate(){
  let v=mjInlineVideo;if(!v)return;let d=Number.isFinite(v.duration)?v.duration:0,t=v.currentTime||0,fmt=n=>{n=Math.floor(n||0);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
  let p=document.getElementById("mjInlineTimeline"),tm=document.getElementById("mjInlineTime"),b=document.getElementById("mjInlinePlay"),c=document.getElementById("mjInlineCenter"),spin=document.getElementById("mjInlineLoading"),mute=document.getElementById("mjInlineMute");
- if(p&&!p.matches(":active"))p.value=d?String(Math.round(t/d*1000)):"0";if(tm)tm.textContent=fmt(t)+" / "+(d?fmt(d):"0:00");
+ if(p&&!p.matches(":active"))p.value=d?String(Math.round(t/d*1000)):"0";
+ if(tm)tm.textContent=fmt(t)+" / "+(d?fmt(d):"0:00");
  if(b){b.innerHTML=playerIcon(v.paused?"play":"pause");b.setAttribute("aria-label",v.paused?"Play":"Pause")}
  if(c){c.innerHTML=playerIcon("play");c.style.display=v.paused?"grid":"none"}
- if(spin)spin.style.display=(v.readyState<3&&!v.error)?"block":"none";if(mute)mute.innerHTML=playerIcon(v.muted||v.volume===0?"mute":"volume");
+ if(spin)spin.style.display=(!v.paused && v.readyState<3 && !v.error)?"block":"none";
+ if(mute)mute.innerHTML=playerIcon(v.muted||v.volume===0?"mute":"volume");
 }
 function inlinePlayerShowControls(){let c=document.getElementById("mjInlineControls");if(!c)return;c.classList.remove("is-hidden");clearTimeout(mjInlineHideTimer);if(mjInlineVideo&&!mjInlineVideo.paused)mjInlineHideTimer=setTimeout(()=>{let x=document.getElementById("mjInlineControls");if(x&&mjInlineVideo&&!mjInlineVideo.paused)x.classList.add("is-hidden")},3000)}
 function bindInlinePlayer(v){
  mjInlineVideo=v;let stage=v.closest(".trailer-frame");if(!stage)return;
- ["loadedmetadata","durationchange","timeupdate","play","pause","ended","volumechange","waiting","playing","canplay","seeking","seeked"].forEach(ev=>v.addEventListener(ev,inlinePlayerUpdate));
+ ["loadedmetadata","loadeddata","durationchange","timeupdate","play","pause","ended","volumechange","waiting","playing","canplay","seeking","seeked"].forEach(ev=>v.addEventListener(ev,inlinePlayerUpdate));
  v.addEventListener("error",()=>{let spin=document.getElementById("mjInlineLoading");if(spin)spin.style.display="none";toast("This video file could not be played. Check the video link and sharing permissions.")});
  v.addEventListener("loadeddata",()=>clearTimeout(v._mjDriveTimer));
  v.addEventListener("canplay",()=>clearTimeout(v._mjDriveTimer));
@@ -608,7 +737,27 @@ function bindInlinePlayer(v){
  v.addEventListener("play",()=>inlinePlayerShowControls());v.addEventListener("pause",()=>{clearTimeout(mjInlineHideTimer);let c=document.getElementById("mjInlineControls");if(c)c.classList.remove("is-hidden")});
  inlinePlayerUpdate();inlinePlayerShowControls();
 }
-function inlinePlayerToggle(){let v=mjInlineVideo||document.getElementById("mjMovieVideo");if(!v)return;if(v.paused)v.play().catch(()=>toast("Playback was blocked. Tap play again to allow playback."));else v.pause();inlinePlayerShowControls()}
+function inlinePlayerToggle(){
+  let v=mjInlineVideo||document.getElementById("mjMovieVideo");
+  if(!v){
+    if(currentMovieId!==null)openFullMovie(currentMovieId);
+    return;
+  }
+  let m=movies.find(x=>x.id===currentMovieId);
+  if(v.paused){
+    if((!v.currentSrc && !v.src) && m){
+      let src=getMovieStreamSource(m)||getTrailerStreamSource(m);
+      if(src){attachVideoSourceWithHls(v,src,true);return;}
+    }
+    let spin=document.getElementById("mjInlineLoading");
+    if(spin && v.readyState<3)spin.style.display="block";
+    let p=v.play();
+    if(p&&p.catch)p.catch(()=>toast("Playback was blocked. Tap play again to allow playback."));
+  } else {
+    v.pause();
+  }
+  inlinePlayerShowControls();
+}
 function inlinePlayerSeek(value){let v=mjInlineVideo;if(v&&Number.isFinite(v.duration)&&v.duration>0)v.currentTime=Number(value)/1000*v.duration}
 function inlinePlayerMute(){let v=mjInlineVideo;if(!v)return;v.muted=!v.muted;inlinePlayerUpdate()}
 function inlinePlayerVolume(value){let v=mjInlineVideo;if(!v)return;v.volume=Number(value);v.muted=Number(value)===0;inlinePlayerUpdate()}
@@ -704,12 +853,21 @@ function openMovieBase(id,scrollTrailer=false){
 }
 
 function openTrailer(id){if(currentMovieId!==id)openMovie(id);renderInlineMovie(id,"trailer");document.getElementById("detailTrailerSection").scrollIntoView({behavior:"smooth",block:"start"})}
-function openFullMovie(id){let m=movies.find(x=>x.id===id);if(!m)return;if(!m.free){if(!currentUser){openCreateAccount(id);return}if(!paidPlan){toast("Subscribe first to watch this premium movie.");return}}if(currentMovieId!==id)openMovie(id);renderInlineMovie(id,"full");}
+function openFullMovie(id){
+  let m=movies.find(x=>x.id===id);if(!m)return;
+  if(!m.free){
+    if(!currentUser){openCreateAccount(id);return}
+    if(!paidPlan){toast("Subscribe first to watch this premium movie.");return}
+  }
+  if(currentMovieId!==id)openMovie(id);
+  renderInlineMovie(id,"full");
+  document.getElementById("detailTrailerSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function stopPlayerMedia(){let root=document.getElementById("playerContent");if(!root)return;root.querySelectorAll("video").forEach(v=>{try{v.pause();v.removeAttribute("autoplay");v.removeAttribute("src");v.querySelectorAll("source").forEach(x=>x.removeAttribute("src"));v.load()}catch(e){}});root.querySelectorAll("iframe").forEach(frame=>{try{frame.src="about:blank"}catch(e){}});root.innerHTML=""}
 function closePlayer(){let dlg=document.getElementById("playerDialog");stopPlayerMedia();if(dlg&&dlg.open)dlg.close()}
 (function bindPlayerExitSafety(){let dlg=document.getElementById("playerDialog");if(!dlg||dlg.dataset.exitSafetyBound)return;dlg.dataset.exitSafetyBound="1";dlg.addEventListener("cancel",e=>{e.preventDefault();closePlayer()});dlg.addEventListener("close",stopPlayerMedia);window.addEventListener("pagehide",stopPlayerMedia);})();
 function openTV(name){let c=channels.find(x=>x.name===name);document.getElementById("tvContent").innerHTML=`<div style="background:#fff;color:#000;border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px"><div><b style="font-size:36px;color:${c.color}">${c.short}</b><p style="color:#666;font-size:12px">${c.desc}</p><p style="margin-top:10px;font-size:12px">LIVE STREAM - ${c.name}</p></div></div><h3 style="margin-top:12px">${c.name} - Live</h3><p style="color:#aaa;font-size:12px">Watch live TV on M J STREAMS. Free with any plan.</p><button type="button" class="btn btn-red" style="margin-top:12px" onclick="document.getElementById('tvDialog').close();showPage('subscribe')">SUBSCRIBE to watch Live TV</button>`;document.getElementById("tvDialog").showModal()}
-function startDownloadBase(id){let m=movies.find(x=>x.id===id);if(!m)return;if(!m.free){if(!currentUser){openCreateAccount(id);return}if(!paidPlan){openMovie(id);toast("Subscribe first to download this premium movie.");return}}let url=m.downloadUrl||m.download||m.videoUrl||m.video||"";if(!url){toast("The authorised download file for this movie has not been connected yet.");return}let driveId=googleDriveFileId(url);if(driveId)url="https://drive.google.com/uc?export=download&id="+encodeURIComponent(driveId);let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.download="";document.body.appendChild(a);a.click();a.remove()}
+function startDownloadBase(id){let m=movies.find(x=>x.id===id);if(!m)return;if(!m.free){if(!currentUser){openCreateAccount(id);return}if(!paidPlan){openMovie(id);toast("Subscribe first to download this premium movie.");return}}let url=m.downloadUrl||m.download||getMovieStreamSource(m)||"";if(!url){toast("The authorised download file for this movie has not been connected yet.");return}let driveId=googleDriveFileId(url);if(driveId)url="https://drive.google.com/uc?export=download&id="+encodeURIComponent(driveId);let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.download="";document.body.appendChild(a);a.click();a.remove()}
 function openAccountHub(){if(currentUser){showPage("profile");return}openSignIn();}
 function openSignIn(movieId){if(movieId!==undefined&&movieId!==null)authReturnMovieId=movieId;setAccountMode("login");document.getElementById("accountMessage").textContent="";if(currentUser){if(authReturnMovieId!==null){let id=authReturnMovieId;authReturnMovieId=null;openMovie(id)}else showPage("profile")}else showPage("account")}
 function openCreateAccount(movieId){if(movieId!==undefined&&movieId!==null)authReturnMovieId=movieId;setAccountMode("register");document.getElementById("accountMessage").textContent="";showPage("account")}
@@ -759,7 +917,7 @@ function deleteAdminMovie(id){if(!requireAdmin())return;let m=movies.find(x=>x.i
 function showAdminPreview(m){document.getElementById("adminMoviePreview").innerHTML=`<div class="grid" style="grid-template-columns:minmax(0,180px)">${cardHTML(m,0)}</div><h3 style="margin-top:14px">Trailer Preview</h3><div class="trailer-frame">${trailerMarkup(m,false)}</div>`}
 function copyAdminMoviesCode(){if(!requireAdmin())return;let data=movies.filter(m=>m.adminAdded).map(m=>({...m}));let code="// Paste this after the const movies=[] declaration in index.html\nconst ADMIN_ADDED_MOVIES = "+JSON.stringify(data,null,2)+";\nmovies.push(...ADMIN_ADDED_MOVIES);";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>toast("Admin movies code copied for GitHub."),()=>fallbackCopy(code))}else fallbackCopy(code)}
 function fallbackCopy(text){let t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Admin movies code copied for GitHub.")}catch(e){toast("Could not copy code. Try again.")}t.remove()}
-document.getElementById("genreFilters").addEventListener("click",e=>{let b=e.target.closest("[data-genre]");if(!b)return;activeGenre=b.dataset.genre;document.querySelectorAll("#genreFilters .chip").forEach(x=>x.classList.toggle("active",x===b));renderAll()});
+document.getElementById("genreFilters").addEventListener("click",e=>{let b=e.target.closest("[data-genre]");if(!b)return;filterByGenre(b.dataset.genre,b)});
 let activeMediaType="all";
 document.getElementById("year").textContent=new Date().getFullYear();movies.forEach(m=>{if(!m.trailerUrl)m.trailerUrl=""});renderAll();setFeatured(0);updateAccountUI();
 
@@ -885,14 +1043,30 @@ function startDownload(id){let m=movies.find(x=>x.id===id);if(m&&m.type==='Serie
 
 function renderAdminMovies(){if(!requireAdmin())return;let list=movies.filter(m=>m.adminAdded&&m.type!=='Series');let el=document.getElementById('adminMoviesList');if(el)el.innerHTML=list.length?list.map(m=>`<div class="admin-movie-row"><div><b>${escapeHTML(m.title)}</b><small>${escapeHTML(m.vj)} • ${escapeHTML(m.genre)} • ${m.trailerUrl?'Trailer added':'Trailer Coming Soon'}</small></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="editAdminMovie(${m.id})">EDIT</button><button type="button" class="btn btn-red" onclick="deleteAdminMovie(${m.id})">DELETE</button></div></div>`).join(''):'<p style="color:#999;font-size:12px">No movies added yet.</p>';renderAdminSeries()}
 function deleteAdminMovie(id){if(!requireAdmin())return;let m=movies.find(x=>x.id===id&&x.adminAdded);if(!m)return;adminDeleteConfirm('movie '+m.title,()=>{let i=movies.findIndex(x=>x.id===id);if(i>=0)movies.splice(i,1);persistAdminMovies();renderAll();renderAdminMovies();document.getElementById('adminMoviePreview').innerHTML='<p style="color:#999;font-size:12px">Movie deleted.</p>'})}
-function renderAll(){renderAllBase();let series=movies.filter(m=>m.type==='Series');let row=document.getElementById('homeSeriesRow');if(row)row.innerHTML=series.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series added yet'));let grid=document.getElementById('seriesGrid');if(grid)grid.innerHTML=series.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series added yet'));}
 
 function stopAdminPreviewMedia(){let root=document.getElementById('adminMoviePreview');if(!root)return;root.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});root.querySelectorAll('iframe').forEach(f=>{try{f.src='about:blank'}catch(e){}})}
 function lockAdmin(){stopAdminPreviewMedia();lockAdminBase()}
 function showPage(p,fromBack){if((currentPage==='admin'||currentPage==='admin-login')&&p!=='admin'&&p!=='admin-login')stopAdminPreviewMedia();return showPageBase(p,fromBack)}
 (function addHomeMediaFilters(){let hero=document.querySelector('#page-home .hero');if(!hero)return;let bar=document.createElement('div');bar.className='filter-bar';bar.style.cssText='padding:12px 4% 0;display:flex;gap:8px;flex-wrap:wrap';bar.innerHTML='<button type="button" class="chip active" onclick="setHomeMediaType(\'all\',this)">All</button><button type="button" class="chip" onclick="setHomeMediaType(\'Movie\',this)">Movies</button><button type="button" class="chip" onclick="setHomeMediaType(\'Series\',this)">Series</button>';hero.insertAdjacentElement('afterend',bar)})();
 function setHomeMediaType(type,btn){activeMediaType=type;document.querySelectorAll('#page-home .filter-bar .chip').forEach(x=>x.classList.toggle('active',x===btn));renderAll()}
-function renderAll(){renderAllBase();let allSeries=movies.filter(m=>m.type==='Series'&&(activeMediaType==='all'||activeMediaType==='Series')&&(activeGenre==='All'||m.genre===activeGenre)&&(activeVJ==='All'||m.vj===activeVJ));let homeRow=document.getElementById('homeSeriesRow');if(homeRow)homeRow.innerHTML=allSeries.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series match this filter yet'));let grid=document.getElementById('seriesGrid');if(grid)grid.innerHTML=allSeries.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series added yet'));let free=document.getElementById('freeRow');if(free&&activeMediaType==='Series')free.innerHTML=allSeries.filter(x=>x.free).map((m,i)=>cardHTML(m,i)).join('')||emptyBlock('No free series yet');let allGrid=document.getElementById('allMoviesGrid');if(allGrid&&activeMediaType!=='Movie')allGrid.innerHTML=movies.filter(m=>(activeMediaType==='all'||m.type===activeMediaType)&&(m.type==='Movie'||m.type==='Series')).slice(0,8).map((m,i)=>cardHTML(m,i)).join('')||emptyBlock();document.querySelectorAll('#page-home .section').forEach(sec=>{let hasSeries=!!sec.querySelector('#homeSeriesRow');if(activeMediaType==='Series')sec.style.display=hasSeries?'':'none';else if(activeMediaType==='Movie')sec.style.display=hasSeries?'none':'';else sec.style.display=''});}
+function renderAll(){
+  renderAllBase();
+  const targetGenre = String(activeGenre || "All").trim().toLowerCase();
+  const targetVJ = String(activeVJ || "All").trim().toLowerCase();
+  let allSeries=movies.filter(m=>{
+    if(!m || m.type!=='Series') return false;
+    if(activeMediaType!=='all' && activeMediaType!=='Series') return false;
+    const gOk = targetGenre==='all' || String(m.genre||'').trim().toLowerCase()===targetGenre;
+    const vOk = targetVJ==='all' || String(m.vj||'').trim().toLowerCase()===targetVJ;
+    return gOk && vOk;
+  });
+  let homeRow=document.getElementById('homeSeriesRow');if(homeRow)homeRow.innerHTML=allSeries.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series match this filter yet'));
+  let grid=document.getElementById('seriesGrid');if(grid)grid.innerHTML=allSeries.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series added yet'));
+  let free=document.getElementById('freeRow');if(free&&activeMediaType==='Series')free.innerHTML=allSeries.filter(x=>x.free).map((m,i)=>cardHTML(m,i)).join('')||emptyBlock('No free series yet');
+  let allGrid=document.getElementById('allMoviesGrid');if(allGrid&&activeMediaType!=='Movie')allGrid.innerHTML=movies.filter(m=>(activeMediaType==='all'||m.type===activeMediaType)&&(m.type==='Movie'||m.type==='Series')).slice(0,8).map((m,i)=>cardHTML(m,i)).join('')||emptyBlock();
+  document.querySelectorAll('#page-home .section').forEach(sec=>{let hasSeries=!!sec.querySelector('#homeSeriesRow');if(activeMediaType==='Series')sec.style.display=hasSeries?'':'none';else if(activeMediaType==='Movie')sec.style.display=hasSeries?'none':'';else sec.style.display=''});
+  syncFilterChipStates();
+}
 
 if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 </script>
@@ -983,232 +1157,326 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
  const panels=Array.from(admin.querySelectorAll(':scope > .admin-panel'));
  const movieFormPanel=panels[0], movieListPanel=panels[1], seriesPanel=$('#seriesAdminPanel'), livePanel=$('#liveAdminPanel');
  if(!movieFormPanel||!movieListPanel||!seriesPanel)return;
- const moviePreview=seriesPanel.querySelector(':scope > .admin-panel:last-child');
- const page=(id,title)=>{let el=document.createElement('section');el.className='admin-tab-page';el.id=id;el.innerHTML=title?`<div class="admin-panel"><h2>${title}</h2></div>`:'';return el};
- const dash=page('adminTabDashboard'), moviesPage=page('adminTabMovies'), seriesPage=page('adminTabSeries'), livePage=page('adminTabLive'), bannerPage=page('adminTabBanner'), settingsPage=page('adminTabSettings');
- const tabs=document.createElement('nav');tabs.className='admin-tabs';tabs.setAttribute('aria-label','Admin sections');
- const tabDefs=[['dashboard','DASHBOARD',dash],['movies','MOVIES',moviesPage],['series','SERIES',seriesPage],['live','LIVE TV CHANNELS',livePage],['banner','HOME BANNER',bannerPage],['settings','SETTINGS',settingsPage]];
- tabs.innerHTML=tabDefs.map(([id,label])=>`<button type="button" data-admin-tab="${id}" onclick="switchMJAdminTab('${id}')">${label}</button>`).join('');
- const header=admin.firstElementChild;header.insertAdjacentElement('afterend',tabs);
- [dash,moviesPage,seriesPage,livePage,bannerPage,settingsPage].forEach(x=>tabs.insertAdjacentElement('afterend',x));
- moviesPage.append(movieFormPanel,movieListPanel); if(moviePreview)moviesPage.append(moviePreview);
- seriesPage.append(seriesPanel); if(livePanel)livePage.append(livePanel);
- dash.innerHTML=`<div class="admin-panel"><h2>CONTENT OVERVIEW</h2><div class="admin-stat-grid"><div class="admin-stat"><b id="mjStatMovies">0</b><span>Total Movies</span></div><div class="admin-stat"><b id="mjStatSeries">0</b><span>Total Series</span></div><div class="admin-stat"><b id="mjStatLive">0</b><span>Total Live TV Channels</span></div><div class="admin-stat"><b id="mjStatUsers">0</b><span>Total Users</span></div></div></div><div class="admin-panel"><h3>QUICK ACTIONS</h3><div class="admin-actions"><button type="button" class="btn btn-red" onclick="switchMJAdminTab('movies')">+ ADD MOVIE</button><button type="button" class="btn btn-green" onclick="switchMJAdminTab('series')">+ ADD SERIES</button><button type="button" class="btn" onclick="switchMJAdminTab('live')">MANAGE LIVE TV</button></div></div>`;
- window.updateMJAdminStats=function(){let m=typeof movies!=='undefined'&&Array.isArray(movies)?movies:[];let ch=typeof channels!=='undefined'&&Array.isArray(channels)?channels:[];let users=[];try{users=JSON.parse(localStorage.getItem('mj_users')||'[]')}catch(e){};let put=(id,n)=>{let e=document.getElementById(id);if(e)e.textContent=n};put('mjStatMovies',m.filter(x=>x.type!=='Series').length);put('mjStatSeries',m.filter(x=>x.type==='Series').length);put('mjStatLive',ch.length);put('mjStatUsers',users.length)};
- window.switchMJAdminTab=function(which){if(!window.requireAdmin||!requireAdmin())return;tabDefs.forEach(([id,,el])=>{el.classList.toggle('active',id===which);let b=tabs.querySelector(`[data-admin-tab="${id}"]`);if(b)b.classList.toggle('active',id===which)});if(which==='dashboard')updateMJAdminStats();if(which==='live'&&window.renderAdminChannels)renderAdminChannels();window.scrollTo({top:0,behavior:'smooth'})};
- const oldLogin=window.adminLogin; if(oldLogin){window.adminLogin=function(e){let r=oldLogin(e);setTimeout(()=>{if(window.currentPage==='admin'||document.getElementById('page-admin').classList.contains('active'))switchMJAdminTab('dashboard')},0);return r}}
- window.renderAdminMovies=function(){if(!requireAdmin())return;let list=movies.filter(m=>m.adminAdded&&m.type!=='Series'),el=$('#adminMoviesList');if(el)el.innerHTML=list.length?list.map(m=>`<div class="admin-movie-row"><div class="admin-list-main">${m.posterUrl?`<img class="admin-list-poster" src="${escapeHTML(m.posterUrl)}" alt="">`:'<div class="admin-list-poster"></div>'}<div><b>${escapeHTML(m.title)}</b><small>${escapeHTML(m.vj||'')} • ${escapeHTML(m.genre||'')} • ${escapeHTML(m.year||'')}</small></div></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="switchMJAdminTab('movies');editAdminMovie(${m.id})">EDIT</button><button type="button" class="btn btn-red" onclick="deleteAdminMovie(${m.id})">DELETE</button></div></div>`).join(''):'<p style="color:#999;font-size:12px">No movies added yet.</p>';window.renderAdminSeries&&renderAdminSeries();updateMJAdminStats()};
- window.renderAdminSeries=function(){let list=movies.filter(m=>m.adminAdded&&m.type==='Series'),el=$('#adminSeriesList');if(!el)return;el.innerHTML=list.length?list.map(s=>{let seasons=s.seasons||[],eps=seasons.reduce((n,x)=>n+(x.episodes||[]).length,0);return `<div class="admin-movie-row"><div class="admin-list-main">${s.posterUrl?`<img class="admin-list-poster" src="${escapeHTML(s.posterUrl)}" alt="">`:'<div class="admin-list-poster"></div>'}<div><b>${escapeHTML(s.title)}</b><small>${escapeHTML(s.vj||'')} • ${escapeHTML(s.genre||'')} • ${seasons.length} Seasons • ${eps} Episodes</small></div></div><div class="admin-actions"><button type="button" class="btn" onclick="switchMJAdminTab('series');editAdminSeries(${s.id})" style="border:1px solid #444">EDIT</button><button type="button" class="btn btn-red" onclick="deleteAdminSeries(${s.id})">DELETE</button></div></div>`}).join(''):'<p style="color:#999;font-size:12px">No series added yet.</p>';updateMJAdminStats()};
- const oldEditMovie=window.editAdminMovie;window.editAdminMovie=function(id){switchMJAdminTab('movies');oldEditMovie(id)};
- const oldEditSeries=window.editAdminSeries;window.editAdminSeries=function(id){switchMJAdminTab('series');oldEditSeries(id)};
- bannerPage.innerHTML=`<div class="admin-panel"><h2>HOME WELCOME BANNER</h2><p style="color:#999;font-size:12px;margin-bottom:14px">Paste a direct image URL or upload an image. It appears behind the Welcome hero with a dark gradient.</p><div class="admin-field full"><label>Banner Image URL</label><input id="mjBannerUrl" type="url" placeholder="https://example.com/banner.jpg"></div><div class="admin-field full" style="margin-top:12px"><label>Upload Banner from phone</label><input id="mjBannerFile" type="file" accept="image/*"></div><div class="admin-banner-preview" id="mjBannerPreview">Banner preview</div><div class="admin-actions"><button type="button" class="btn btn-green" onclick="saveMJBanner()">SAVE BANNER</button><button type="button" class="btn btn-red" onclick="removeMJBanner()">REMOVE BANNER</button></div><p id="mjBannerMsg" class="form-note"></p></div>`;
- settingsPage.innerHTML=`<div class="admin-panel"><h2>SUBSCRIPTION PRICES</h2><div class="admin-setting-grid"><div><label>Daily (UGX)</label><input id="mjPriceDaily" type="number" min="0" value="1000" readonly></div><div><label>Weekly (UGX)</label><input id="mjPriceWeekly" type="number" min="0" value="3000" readonly></div><div><label>Monthly (UGX)</label><input id="mjPriceMonthly" type="number" min="0" value="10000" readonly></div><div><label>Payment Methods</label><input value="MTN MoMo + Airtel Money only" readonly></div><div><label>Footer Tagline</label><input value="Translated Movies" readonly></div></div><p id="mjSettingsMsg" class="form-note">Current checkout configuration: Daily UGX 1,000 • Weekly UGX 3,000 • Monthly UGX 10,000. Payment methods: MTN MoMo and Airtel Money only. Footer tagline: Translated Movies.</p></div>`;
- window.switchMJAdminTab('dashboard');
-})();
-</script>
-
-<script>
-/* Live TV admin preview, typed links, same-page playback, and channel list controls */
-(function(){
- const $=s=>document.querySelector(s);const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const panel=$('#liveAdminPanel');if(!panel)return;
- const form=$('#liveChannelForm');if(!form)return;
- const grid=$('#liveUrl').closest('.live-admin-grid');
- if(grid){grid.innerHTML=`<div><label>Channel Name</label><input id="liveName" required placeholder="e.g. NTV Uganda"></div><div><label>Short Name</label><input id="liveShort" required placeholder="e.g. NTV"></div><div><label>Channel Type</label><select id="liveType" onchange="updateLiveTypeUI()"><option value="HLS">HLS STREAM (.m3u8)</option><option value="WEBSITE">WEBSITE (iframe)</option><option value="YOUTUBE LIVE">YOUTUBE LIVE</option></select></div><div><label>Card Text Color</label><input id="liveColor" type="color" value="#e11d48" style="height:42px"></div><div><label>Category</label><input id="liveCategory" placeholder="LIVE • News • Entertainment"></div><div style="grid-column:1/-1"><label id="liveUrlLabel">Stream URL (.m3u8)</label><input id="liveUrl" type="url" placeholder="https://example.com/live/stream.m3u8"></div><div><label>Logo URL (optional)</label><input id="liveLogo" type="url" placeholder="https://example.com/logo.png"></div><div><label>Access</label><select id="liveFree"><option value="yes">Free - Play immediately</option><option value="no">Requires Plan</option></select></div>`}
- const actions=form.querySelector('.admin-actions');
- if(actions&&!document.getElementById('livePreviewBtn')){actions.innerHTML=`<button class="btn" type="button" id="livePreviewBtn" onclick="previewLiveChannel()" style="border:1px solid #555">PREVIEW STREAM</button><button class="btn btn-green" type="submit">SAVE CHANNEL</button><button class="btn" type="button" style="border:1px solid #444" onclick="resetLiveChannelForm()">CLEAR</button>`;actions.insertAdjacentHTML('afterend','<div id="liveAdminPreview" class="admin-live-preview" style="display:none"></div>')}
- function ytEmbed(url){try{let u=new URL(url);let id='';if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else if(u.hostname.includes('youtube.com'))id=u.searchParams.get('v')||((u.pathname.match(/\/live\/([^/?]+)/)||u.pathname.match(/\/embed\/([^/?]+)/)||[])[1]||'');if(id)return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&modestbranding=1';if(/youtube\.com\/@ubctvuganda/i.test(url))return 'https://www.youtube-nocookie.com/embed/live_stream?channel=UCvTflPL_YBQdrHcKFI5xdYg&autoplay=1';if(/youtube\.com\/@[^/]+(?:\/live)?/i.test(url))return url.replace(/\/$/,'')+'/live'}catch(e){}return url}
- window.updateLiveTypeUI=function(){let t=document.getElementById('liveType').value,lbl=document.getElementById('liveUrlLabel'),inp=document.getElementById('liveUrl');if(t==='HLS'){lbl.textContent='Stream URL (.m3u8)';inp.placeholder='https://example.com/live/stream.m3u8'}else if(t==='WEBSITE'){lbl.textContent='Website URL';inp.placeholder='https://www.ntv.co.ug/live'}else{lbl.textContent='YouTube Live URL';inp.placeholder='https://www.youtube.com/watch?v=...'}};
- window.stopAdminLivePreview=function(){if(window.mjAdminHls){try{window.mjAdminHls.destroy()}catch(e){}window.mjAdminHls=null}let box=document.getElementById('liveAdminPreview');if(box){box.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});box.querySelectorAll('iframe').forEach(f=>{try{f.src='about:blank'}catch(e){}});box.innerHTML='';box.style.display='none'}};
- window.previewLiveChannel=function(){let url=document.getElementById('liveUrl').value.trim(),type=document.getElementById('liveType').value,box=document.getElementById('liveAdminPreview');stopAdminLivePreview();box.style.display='block';if(!url){box.innerHTML='<div class="admin-live-preview-msg">Stream not added yet</div>';return}if(type==='WEBSITE'||type==='YOUTUBE LIVE'){let src=type==='YOUTUBE LIVE'?ytEmbed(url):url;box.innerHTML=`<iframe src="${safe(src)}" title="Channel preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><p style="color:#999;font-size:11px;margin-top:8px">If this site blocks embedding, users can open it using the channel button.</p>`;return}box.innerHTML='<video id="mjAdminLiveVideo" playsinline autoplay controls></video>';let v=document.getElementById('mjAdminLiveVideo'),fail=()=>{box.innerHTML='<div class="admin-live-preview-msg">Stream not playing</div>'};if(window.Hls&&Hls.isSupported()){let h=new Hls();window.mjAdminHls=h;h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));h.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal)fail()})}else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.addEventListener('error',fail,{once:true})}else fail()};
- window.tvHTML=function(c){let badge=c.isFree?'<i style="display:inline-block;width:7px;height:7px;background:#e50914;border-radius:50%;margin-right:5px"></i>LIVE':'PLAN';return `<div class="tv-card" onclick="openTV(${JSON.stringify(c.name).replace(/</g,'\\u003c')})">${c.logoUrl?`<img src="${safe(c.logoUrl)}" alt="" style="max-width:72%;max-height:58%;object-fit:contain">`:`<b style="color:${safe(c.color||'#111')}">${safe(c.short||c.name)}</b>`}<span>${badge} • ${safe(c.category||c.desc||'LIVE TV')}</span></div>`};
- window.editLiveChannel=function(i){if(!requireAdmin())return;let c=channels[i];if(!c)return;document.getElementById('liveEditIndex').value=i;document.getElementById('liveName').value=c.name;document.getElementById('liveShort').value=c.short||'';document.getElementById('liveColor').value=c.color||'#e11d48';document.getElementById('liveCategory').value=c.category||c.desc||'';document.getElementById('liveUrl').value=c.streamUrl||'';document.getElementById('liveType').value=c.type||'HLS';if(document.getElementById('liveLogo'))document.getElementById('liveLogo').value=c.logoUrl||'';document.getElementById('liveFree').value=c.isFree?'yes':'no';updateLiveTypeUI();document.getElementById('liveChannelForm').scrollIntoView({behavior:'smooth'})};
- window.resetLiveChannelForm=function(){stopAdminLivePreview();form.reset();document.getElementById('liveEditIndex').value='-1';document.getElementById('liveColor').value='#e11d48';updateLiveTypeUI()};
- window.saveLiveChannel=function(e){e.preventDefault();if(!requireAdmin())return;let i=Number(document.getElementById('liveEditIndex').value),c={name:document.getElementById('liveName').value.trim(),short:document.getElementById('liveShort').value.trim(),color:document.getElementById('liveColor').value,desc:document.getElementById('liveCategory').value.trim(),category:document.getElementById('liveCategory').value.trim(),streamUrl:document.getElementById('liveUrl').value.trim(),type:document.getElementById('liveType').value,logoUrl:(document.getElementById('liveLogo')?document.getElementById('liveLogo').value.trim():''),isFree:document.getElementById('liveFree').value==='yes'};if(!c.name||!c.short)return;if(i>=0&&channels[i])channels[i]=c;else channels.push(c);localStorage.setItem('mj_live_channels_v1',JSON.stringify(channels));renderAll();renderAdminChannels();if(window.updateMJAdminStats)updateMJAdminStats();resetLiveChannelForm();toast('Live TV channel saved.')};
- window.renderAdminChannels=function(){let el=document.getElementById('liveAdminList');if(!el)return;el.innerHTML=channels.map((c,i)=>`<div class="live-admin-row"><div class="admin-list-main">${c.logoUrl?`<img src="${safe(c.logoUrl)}" alt="" style="width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:4px">`:''}<div><b style="color:${safe(c.color)}">${safe(c.name)}</b><small>${safe(c.type||'HLS')} • ${safe(c.category||c.desc||'LIVE TV')} • ${c.streamUrl?'Stream URL added':'Stream not added yet'} • ${c.isFree?'FREE':'REQUIRES PLAN'}${c.playlistSource==='iptv-org'?' • IPTV-ORG':''}</small></div></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="switchMJAdminTab('live');editLiveChannel(${i})">EDIT</button><button type="button" class="btn btn-red" onclick="deleteLiveChannel(${i})">DELETE</button></div></div>`).join('')||'<p style="color:#999">No channels added.</p>';if(window.updateMJAdminStats)updateMJAdminStats()};
- const oldLock=window.lockAdmin;window.lockAdmin=function(){stopAdminLivePreview();if(oldLock)oldLock()};
- updateLiveTypeUI();
-})();
-</script>
-
-<script>
-/* Home banner editor, single-click movie/series save, and featured banner carousel */
-(function(){
+ const seriesListPanel=seriesPanel.nextElementSibling, previewPanel=panels[panels.length-1];
+ const header=admin.firstElementChild;
+ const tabs=document.createElement('nav'); tabs.className='admin-tabs'; tabs.setAttribute('aria-label','Admin sections');
+ [['dashboard','DASHBOARD'],['movies','MOVIES'],['series','SERIES'],['livetv','LIVE TV CHANNELS'],['banner','HOME BANNER'],['settings','SETTINGS']].forEach(([id,label],i)=>{
+  const b=document.createElement('button'); b.type='button'; b.dataset.adminTab=id; b.textContent=label; if(i===0)b.classList.add('active'); b.onclick=()=>openAdminTab(id); tabs.appendChild(b);
+ });
+ header.insertAdjacentElement('afterend',tabs);
+ const makePage=id=>{const d=document.createElement('div'); d.className='admin-tab-page'; d.id='admin-tab-'+id; admin.appendChild(d); return d};
+ const dashPage=makePage('dashboard'), movPage=makePage('movies'), serPage=makePage('series'), tvPage=makePage('livetv'), banPage=makePage('banner'), setPage=makePage('settings');
+ dashPage.classList.add('active');
+ dashPage.innerHTML=`<section class="admin-panel"><h2>ADMIN DASHBOARD</h2><div class="admin-stat-grid" id="adminStatGrid"></div><div class="admin-actions" style="margin-top:16px"><button type="button" class="btn btn-red" onclick="openAdminTab('movies');if(typeof resetAdminForm==='function')resetAdminForm()">+ ADD MOVIE</button><button type="button" class="btn btn-red" onclick="openAdminTab('series');if(typeof resetSeriesForm==='function')resetSeriesForm()">+ ADD SERIES</button><button type="button" class="btn btn-green" onclick="openAdminTab('livetv');if(typeof resetLiveChannelForm==='function')resetLiveChannelForm()">+ ADD LIVE TV CHANNEL</button><button type="button" class="btn" style="border:1px solid #444" onclick="openAdminTab('banner')">UPDATE HOME BANNER</button></div></section>`;
+ movPage.append(movieFormPanel, movieListPanel, previewPanel);
+ serPage.append(seriesPanel, seriesListPanel);
+ if(livePanel){tvPage.append(livePanel); const box=document.createElement('div'); box.className='admin-live-preview'; box.id='adminLivePreview'; box.innerHTML='<div class="admin-live-preview-msg">Select TEST STREAM on any channel to preview it here.</div>'; livePanel.appendChild(box)}
  const BANNER_KEY='mj_streams_home_banner_v1';
- function readBanner(){try{return localStorage.getItem(BANNER_KEY)||''}catch(e){return ''}}
- window.applyMJHomeBanner=function(){
-  const hero=document.querySelector('#page-home .hero');if(!hero)return;
-  const img=readBanner();
-  if(img){
-   hero.style.backgroundImage=`url("${img.replace(/"/g,'\\"')}")`;
-   hero.style.backgroundSize='cover';
-   hero.style.backgroundPosition='center';
-  }else{
-   hero.style.backgroundImage='';
-   hero.style.backgroundSize='';
-   hero.style.backgroundPosition='';
-  }
- };
- window.updateMJBannerPreview=function(src){let p=document.getElementById('mjBannerPreview');if(!p)return;if(src){p.style.backgroundImage=`url("${src.replace(/"/g,'\\"')}")`;p.textContent=''}else{p.style.backgroundImage='';p.textContent='Banner preview'}};
- window.saveMJBanner=function(){if(!requireAdmin())return;let url=(document.getElementById('mjBannerUrl')?.value||'').trim(),file=document.getElementById('mjBannerFile')?.files?.[0],msg=document.getElementById('mjBannerMsg');const store=data=>{try{localStorage.setItem(BANNER_KEY,data);applyMJHomeBanner();updateMJBannerPreview(data);if(msg)msg.textContent='Banner saved and active on Home.';toast('Home banner updated.')}catch(e){if(msg)msg.textContent='Banner image is too large for browser storage. Use a smaller image or URL.'}};if(file){let r=new FileReader();r.onload=()=>store(r.result);r.readAsDataURL(file);return}if(url){store(url);return}if(msg)msg.textContent='Enter a banner URL or upload an image.'};
- window.removeMJBanner=function(){if(!requireAdmin())return;try{localStorage.removeItem(BANNER_KEY)}catch(e){}let u=document.getElementById('mjBannerUrl'),f=document.getElementById('mjBannerFile'),msg=document.getElementById('mjBannerMsg');if(u)u.value='';if(f)f.value='';updateMJBannerPreview('');applyMJHomeBanner();if(msg)msg.textContent='Banner removed.';toast('Home banner removed.')};
- document.addEventListener('change',e=>{if(e.target&&e.target.id==='mjBannerFile'&&e.target.files[0]){let u=URL.createObjectURL(e.target.files[0]);updateMJBannerPreview(u)}});
- document.addEventListener('input',e=>{if(e.target&&e.target.id==='mjBannerUrl')updateMJBannerPreview(e.target.value.trim())});
-
- window.submitAdminMovieUpload=function(){
-  let btn=document.getElementById('adminSaveButton');if(btn)btn.disabled=true;
-  try{saveAdminMovie({preventDefault(){}})}finally{setTimeout(()=>{if(btn)btn.disabled=false},350)}
- };
- const movieForm=document.getElementById('adminMovieForm');
- if(movieForm){
-  movieForm.setAttribute('onsubmit','event.preventDefault();submitAdminMovieUpload();return false');
-  movieForm.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='submit'){e.preventDefault();submitAdminMovieUpload()}});
- }
-
- function featuredCandidates(){
-  let featured=movies.filter(m=>m&&m.showInFeatured);
-  return featured.length?featured:movies.filter(Boolean);
- }
- window.setFeatured=function(i){
-  let list=featuredCandidates();
-  let badge=document.querySelector('#page-home .featured-badge'),title=document.getElementById('featuredTitle'),vj=document.getElementById('featuredVJ'),year=document.getElementById('featuredYear'),genre=document.getElementById('featuredGenre'),rate=document.getElementById('featuredRating'),desc=document.getElementById('featuredDesc'),play=document.getElementById('heroPlayBtn'),dots=document.getElementById('heroDots');
-  if(!list.length){
-   featuredIdx=0;if(badge)badge.textContent='WELCOME';title.textContent='YOUR MOVIE LIBRARY IS GETTING READY';vj.textContent='M J STREAMS';year.textContent='';genre.textContent='';rate.textContent='';desc.textContent='Your real movies will appear here once they are connected to M J STREAMS.';if(play)play.style.display='none';if(dots)dots.style.display='none';applyMJHomeBanner();return;
-  }
-  featuredIdx=((i%list.length)+list.length)%list.length;
-  let m=list[featuredIdx];
-  if(badge)badge.textContent=m.type==='Series'?'FEATURED SERIES':'FEATURED';
-  title.textContent=m.title;
-  vj.textContent=m.translated?(m.vj||'M J STREAMS'):'Original Audio';
-  year.textContent=m.year||'';
-  genre.textContent=m.genre||'';
-  rate.textContent=m.rating||'';
-  desc.textContent=m.desc||'Watch now on M J STREAMS.';
-  const hero=document.querySelector('#page-home .hero');
-  if(hero&&m.posterUrl&&!readBanner()){
-    hero.style.backgroundImage=`url("${m.posterUrl.replace(/"/g,'\\"')}")`;
-  }
-  if(play){play.style.display='';play.onclick=()=>openMovie(m.id)}
-  if(dots){dots.style.display=list.length>1?'flex':'none';dots.innerHTML=list.map((_,idx)=>`<button type="button" class="${idx===featuredIdx?'on':''}" onclick="setFeatured(${idx})"></button>`).join('')}
- };
- window.watchFeatured=function(){let list=featuredCandidates(),m=list[featuredIdx]||list[0];if(m)openMovie(m.id);else toast('Your movies will be available here soon.')};
- const oldRender=window.renderAll;
- window.renderAll=function(){if(oldRender)oldRender();setFeatured(featuredIdx);applyMJHomeBanner()};
- applyMJHomeBanner();updateMJBannerPreview(readBanner());setFeatured(0);
+ banPage.innerHTML=`<section class="admin-panel"><h2>HOME HERO BANNER</h2><p style="color:#999;font-size:12px;margin-bottom:12px">Upload an image from your phone or paste a direct banner image URL. If cleared, the Home hero uses your featured movie or series.</p><div class="admin-field"><label for="adminBannerUrl">Banner Image URL</label><input id="adminBannerUrl" type="url" placeholder="https://..."></div><div class="admin-field" style="margin-top:10px"><label for="adminBannerFile">Or Upload Banner Image from Phone</label><input id="adminBannerFile" type="file" accept="image/*"></div><div class="admin-banner-preview" id="adminBannerPreview">No custom banner image set</div><div class="admin-actions"><button type="button" class="btn btn-green" onclick="saveAdminBanner()">SAVE BANNER</button><button type="button" class="btn" style="border:1px solid #444" onclick="clearAdminBanner()">REMOVE CUSTOM BANNER</button></div></section>`;
+ const SETTINGS_KEY='mj_streams_site_settings_v1';
+ setPage.innerHTML=`<section class="admin-panel"><h2>SITE SETTINGS</h2><div class="admin-setting-grid"><div><label for="setSiteName">Site Name</label><input id="setSiteName" value="M J STREAMS"></div><div><label for="setWhatsapp">WhatsApp Support Number</label><input id="setWhatsapp" value="+256 744 512 203"></div><div><label for="setDefaultAccess">Default Movie Access</label><select id="setDefaultAccess"><option value="paid">Paid</option><option value="free">Free</option></select></div></div><div class="admin-actions"><button type="button" class="btn btn-green" onclick="saveSiteSettings()">SAVE SETTINGS</button><button type="button" class="btn" style="border:1px solid #444" onclick="copyAdminMoviesCode()">COPY BACKUP CODE FOR GITHUB</button></div><p class="form-note" id="settingsMsg"></p></section>`;
+ function stopAdminLivePreview(){const b=$('#adminLivePreview'); if(!b)return; b.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}}); b.querySelectorAll('iframe').forEach(f=>{try{f.src='about:blank'}catch(e){}}); b.innerHTML='<div class="admin-live-preview-msg">Select TEST STREAM on any channel to preview it here.</div>'}
+ window.openAdminTab=function(id){if(id!=='livetv')stopAdminLivePreview(); $$('#page-admin .admin-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.adminTab===id)); $$('#page-admin .admin-tab-page').forEach(p=>p.classList.toggle('active',p.id==='admin-tab-'+id)); updateDashboardStats(); loadBannerForm(); loadSiteSettings()};
+ function updateDashboardStats(){const g=$('#adminStatGrid'); if(!g)return; const mv=movies.filter(m=>m.type!=='Series').length, sr=movies.filter(m=>m.type==='Series').length, ep=movies.filter(m=>m.type==='Series').reduce((n,s)=>n+(s.seasons||[]).reduce((k,a)=>k+(a.episodes||[]).length,0),0), tv=channels.length; g.innerHTML=`<div class="admin-stat"><b>${mv}</b><span>Total Movies</span></div><div class="admin-stat"><b>${sr}</b><span>Total Series</span></div><div class="admin-stat"><b>${ep}</b><span>Total Episodes</span></div><div class="admin-stat"><b>${tv}</b><span>Live TV Channels</span></div>`}
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const thumb=url=>url?`<img class="admin-list-poster" src="${safe(url)}" alt="">`:'<div class="admin-list-poster" style="display:grid;place-items:center;font-size:10px;color:#888">POSTER</div>';
+ window.renderAdminMovies=function(){if(typeof requireAdmin==='function'&&!requireAdmin())return; const list=movies.filter(m=>m.adminAdded&&m.type!=='Series'), el=$('#adminMoviesList'); if(el)el.innerHTML=list.length?list.map(m=>`<div class="admin-movie-row"><div class="admin-list-main">${thumb(m.posterUrl)}<div><b>${safe(m.title)}</b><small>${safe(m.vj)} • ${safe(m.genre)} • ${safe(m.year||'')}</small></div></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="editAdminMovie(${m.id})">EDIT</button><button type="button" class="btn btn-red" onclick="deleteAdminMovie(${m.id})">DELETE</button></div></div>`).join(''):'<p style="color:#999;font-size:12px">No movies added yet.</p>'; if(typeof renderAdminSeries==='function')renderAdminSeries(); updateDashboardStats()};
+ window.renderAdminSeries=function(){const list=movies.filter(m=>m.adminAdded&&m.type==='Series'), el=$('#adminSeriesList'); if(!el)return; el.innerHTML=list.length?list.map(s=>{const eps=(s.seasons||[]).reduce((n,a)=>n+(a.episodes||[]).length,0); return `<div class="admin-movie-row"><div class="admin-list-main">${thumb(s.posterUrl)}<div><b>${safe(s.title)}</b><small>${safe(s.vj)} • ${safe(s.genre)} • ${(s.seasons||[]).length} seasons • ${eps} episodes</small></div></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="editAdminSeries(${s.id})">EDIT / EPISODES</button><button type="button" class="btn btn-red" onclick="deleteAdminSeries(${s.id})">DELETE</button></div></div>`}).join(''):'<p style="color:#999;font-size:12px">No series added yet.</p>'; updateDashboardStats()};
+ window.testLiveChannel=function(i){const c=channels[i], box=$('#adminLivePreview'); if(!c||!box)return; stopAdminLivePreview(); const url=(c.streamUrl||'').trim(); if(!url){box.innerHTML='<div class="admin-live-preview-msg">No stream URL added for '+safe(c.name)+'.</div>'; return} const type=String(c.type||'HLS').toUpperCase(); if(type==='WEBSITE'||type==='YOUTUBE LIVE'){let u=url; const m=url.match(/(?:v=|youtu\.be\/|live\/|embed\/)([^?&/]+)/); if(type==='YOUTUBE LIVE'&&m)u='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(m[1])+'?autoplay=1'; box.innerHTML=`<iframe src="${safe(u)}" title="${safe(c.name)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; return} box.innerHTML=`<video id="adminTestVideo" controls autoplay playsinline></video>`; const v=$('#adminTestVideo'); if((type==='HLS'||/\.m3u8(?:$|[?#])/i.test(url))&&window.Hls&&Hls.isSupported()){const h=new Hls(); h.loadSource(url); h.attachMedia(v); h.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}))}else{v.src=url; v.play().catch(()=>{})}};
+ window.renderAdminChannels=function(){const el=$('#liveAdminList'); if(!el)return; el.innerHTML=channels.map((c,i)=>`<div class="live-admin-row"><div><b style="color:${safe(c.color)}">${safe(c.name)}</b><small>${safe(c.category||c.desc||'LIVE TV')} • ${c.streamUrl?'Stream URL added':'No stream URL yet'} • ${safe(c.type||'HLS')}</small></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="testLiveChannel(${i})">TEST STREAM</button><button type="button" class="btn" style="border:1px solid #444" onclick="editLiveChannel(${i})">EDIT</button><button type="button" class="btn btn-red" onclick="deleteLiveChannel(${i})">DELETE</button></div></div>`).join('')||'<p style="color:#999">No channels added.</p>'; updateDashboardStats()};
+ function applyBanner(){const hero=$('#page-home .hero'); if(!hero)return; let url=''; try{url=localStorage.getItem(BANNER_KEY)||''}catch(e){} const featured=movies.find(m=>m.showInFeatured)||movies[0]; if(!url&&featured&&featured.posterUrl)url=featured.posterUrl; hero.style.backgroundImage=url?`url("${url.replace(/"/g,'\\"')}")`:''; if(featured){const idx=featuredList.findIndex(x=>x.id===featured.id); if(idx<0){featuredList.unshift({id:featured.id,title:featured.title,vj:featured.vj,year:featured.year,genre:featured.genre,rating:featured.rating,desc:featured.desc||'',art:featured.art||'MJ'})} if(typeof setFeatured==='function')setFeatured(0)}}
+ function loadBannerForm(){const prev=$('#adminBannerPreview'), inp=$('#adminBannerUrl'); if(!prev||!inp)return; let url=''; try{url=localStorage.getItem(BANNER_KEY)||''}catch(e){} inp.value=url.startsWith('data:')?'':url; prev.style.backgroundImage=url?`url("${url.replace(/"/g,'\\"')}")`:''; prev.textContent=url?'':'No custom banner image set'}
+ window.saveAdminBanner=function(){if(typeof requireAdmin==='function'&&!requireAdmin())return; const file=$('#adminBannerFile')?.files?.[0], url=($('#adminBannerUrl')?.value||'').trim(); const finish=val=>{try{localStorage.setItem(BANNER_KEY,val)}catch(e){toast('Banner image is too large for browser storage. Use an image URL.'); return} applyBanner(); loadBannerForm(); toast('Home hero banner updated.')}; if(file&&typeof compressPosterImage==='function')compressPosterImage(file,finish); else finish(url)};
+ window.clearAdminBanner=function(){if(typeof requireAdmin==='function'&&!requireAdmin())return; try{localStorage.removeItem(BANNER_KEY)}catch(e){} applyBanner(); loadBannerForm(); toast('Custom banner removed.')};
+ function loadSiteSettings(){let s={}; try{s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}')}catch(e){} if(s.siteName&&$('#setSiteName'))$('#setSiteName').value=s.siteName; if(s.whatsapp&&$('#setWhatsapp'))$('#setWhatsapp').value=s.whatsapp; if(s.defaultAccess&&$('#setDefaultAccess'))$('#setDefaultAccess').value=s.defaultAccess}
+ window.saveSiteSettings=function(){if(typeof requireAdmin==='function'&&!requireAdmin())return; const s={siteName:($('#setSiteName')?.value||'M J STREAMS').trim(),whatsapp:($('#setWhatsapp')?.value||'+256 744 512 203').trim(),defaultAccess:$('#setDefaultAccess')?.value||'paid'}; try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s))}catch(e){} if($('#admFree'))$('#admFree').value=s.defaultAccess==='free'?'true':'false'; if($('#settingsMsg'))$('#settingsMsg').textContent='Settings saved.'; toast('Settings saved.')};
+ const origShow=window.showPage; window.showPage=function(p,fromBack){if(p!=='admin')stopAdminLivePreview(); const r=origShow(p,fromBack); if(p==='admin')openAdminTab('dashboard'); if(p==='home')applyBanner(); return r};
+ const origRender=window.renderAll; window.renderAll=function(){if(typeof origRender==='function')origRender(); applyBanner()};
+ applyBanner(); updateDashboardStats(); loadSiteSettings();
 })();
 </script>
-
 <script>
-/* M J STREAMS — Admin settings defaults and mobile tab scroll fix */
+/* M J STREAMS — Admin movie upload reliability fix */
 (function(){
-  const SETTINGS_KEY = 'mj_admin_settings_v1';
-  const DEFAULTS = {
-    dailyPrice: 1000,
-    weeklyPrice: 3000,
-    monthlyPrice: 10000,
-    tagline: 'Translated Movies',
-    adminPassword: 'MJ7)'
-  };
-  function loadSettings(){
-    try{
-      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-      return { ...DEFAULTS, ...(saved && typeof saved === 'object' ? saved : {}) };
-    }catch(e){
-      return { ...DEFAULTS };
+  const form = document.getElementById('adminMovieForm');
+  const saveBtn = document.getElementById('adminSaveButton');
+  if (!form || !saveBtn) return;
+
+  function showMovieAdminMsg(text, isError) {
+    let el = document.getElementById('adminFormMessage');
+    if (!el) return;
+    el.textContent = text;
+    el.style.color = isError ? '#ff6262' : '#2ee66b';
+  }
+
+  function safeParseMovies() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(ADMIN_MOVIES_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
     }
   }
-  function saveSettings(next){
-    try{ localStorage.setItem(SETTINGS_KEY, JSON.stringify(next)); }catch(e){}
-  }
-  function applySettingsToSite(s){
-    const daily = Number(s.dailyPrice) || DEFAULTS.dailyPrice;
-    const weekly = Number(s.weeklyPrice) || DEFAULTS.weeklyPrice;
-    const monthly = Number(s.monthlyPrice) || DEFAULTS.monthlyPrice;
-    const bannerP = document.querySelector('#page-home .plans-banner p');
-    if(bannerP) bannerP.textContent = `Daily UGX ${daily.toLocaleString()} • Weekly UGX ${weekly.toLocaleString()} • Monthly UGX ${monthly.toLocaleString()}. MTN MoMo or Airtel Money.`;
-    const planPrices = document.querySelectorAll('#page-subscribe .plans .plan h3');
-    if(planPrices[0]) planPrices[0].textContent = 'UGX ' + daily.toLocaleString();
-    if(planPrices[1]) planPrices[1].textContent = 'UGX ' + weekly.toLocaleString();
-    if(planPrices[2]) planPrices[2].textContent = 'UGX ' + monthly.toLocaleString();
-    const taglineEl = document.querySelector('footer.footer p');
-    if(taglineEl && taglineEl.firstChild && taglineEl.firstChild.nodeType === 3){
-      taglineEl.firstChild.textContent = s.tagline || DEFAULTS.tagline;
-    }
-    const footerPrices = document.querySelectorAll('footer.footer p');
-    footerPrices.forEach(p => {
-      if(/MTN MoMo & Airtel Money/.test(p.textContent)){
-        p.textContent = `MTN MoMo & Airtel Money • UGX ${daily.toLocaleString()} / ${weekly.toLocaleString()} / ${monthly.toLocaleString()}`;
+
+  function trimLegacyLargeDataUrls(list) {
+    let copy = list.map(item => ({ ...item }));
+    for (let i = copy.length - 1; i >= 0; i--) {
+      if (typeof copy[i].trailerUrl === 'string' && copy[i].trailerUrl.startsWith('data:')) {
+        copy[i].trailerUrl = '';
       }
+    }
+    return copy;
+  }
+
+  window.persistAdminMovies = function() {
+    let saved = movies.filter(m => m && m.adminAdded);
+    try {
+      localStorage.setItem(ADMIN_MOVIES_KEY, JSON.stringify(saved));
+      return true;
+    } catch (err1) {
+      try {
+        const trimmed = trimLegacyLargeDataUrls(saved);
+        localStorage.setItem(ADMIN_MOVIES_KEY, JSON.stringify(trimmed));
+        trimmed.forEach(t => {
+          const live = movies.find(m => m.id === t.id);
+          if (live) live.trailerUrl = t.trailerUrl;
+        });
+        return true;
+      } catch (err2) {
+        showMovieAdminMsg('Browser storage is full. Delete an older movie or use a hosted poster/trailer URL instead of large phone uploads.', true);
+        if (typeof toast === 'function') toast('Storage full — use hosted image/video links.');
+        return false;
+      }
+    }
+  };
+
+  function resizePosterFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve('');
+      if (!/^image\//i.test(file.type)) {
+        return reject(new Error('Please select a valid image file (JPG, PNG, or WEBP).'));
+      }
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxW = 540, maxH = 810;
+          const scale = Math.min(1, maxW / img.width, maxH / img.height);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(objectUrl);
+          let dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          if (dataUrl.length > 500000) dataUrl = canvas.toDataURL('image/jpeg', 0.52);
+          resolve(dataUrl);
+        } catch (e) {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Could not process the selected poster image.'));
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('Could not open the selected poster image.'));
+      };
+      img.src = objectUrl;
     });
   }
 
-  const settingsPage = document.getElementById('adminTabSettings');
-  if(settingsPage){
-    const s = loadSettings();
-    settingsPage.innerHTML = `<div class="admin-panel">
-      <h2>SUBSCRIPTION PRICES &amp; SITE SETTINGS</h2>
-      <div class="admin-setting-grid">
-        <div><label for="mjPriceDaily">Daily (UGX)</label><input id="mjPriceDaily" type="number" min="0" value="${Number(s.dailyPrice)||1000}"></div>
-        <div><label for="mjPriceWeekly">Weekly (UGX)</label><input id="mjPriceWeekly" type="number" min="0" value="${Number(s.weeklyPrice)||3000}"></div>
-        <div><label for="mjPriceMonthly">Monthly (UGX)</label><input id="mjPriceMonthly" type="number" min="0" value="${Number(s.monthlyPrice)||10000}"></div>
-        <div><label>Payment Methods</label><input value="MTN MoMo + Airtel Money only" readonly></div>
-        <div><label for="mjFooterTagline">Footer Tagline</label><input id="mjFooterTagline" value="${String(s.tagline||'Translated Movies').replace(/"/g,'&quot;')}"></div>
-        <div><label for="mjAdminPass">Admin Password</label><input id="mjAdminPass" type="password" value="${String(s.adminPassword||'MJ7)').replace(/"/g,'&quot;')}"></div>
-      </div>
-      <div class="admin-actions">
-        <button type="button" class="btn btn-green" onclick="saveMJAdminSettings()">SAVE SETTINGS</button>
-      </div>
-      <p id="mjSettingsMsg" class="form-note">Payment methods: MTN MoMo and Airtel Money only.</p>
-    </div>`;
-  }
-
-  window.saveMJAdminSettings = function(){
-    if(typeof requireAdmin === 'function' && !requireAdmin()) return;
-    const next = {
-      dailyPrice: Math.max(0, Number(document.getElementById('mjPriceDaily')?.value) || 1000),
-      weeklyPrice: Math.max(0, Number(document.getElementById('mjPriceWeekly')?.value) || 3000),
-      monthlyPrice: Math.max(0, Number(document.getElementById('mjPriceMonthly')?.value) || 10000),
-      tagline: (document.getElementById('mjFooterTagline')?.value || 'Translated Movies').trim() || 'Translated Movies',
-      adminPassword: (document.getElementById('mjAdminPass')?.value || 'MJ7)').trim() || 'MJ7)'
-    };
-    saveSettings(next);
-    applySettingsToSite(next);
-    const msg = document.getElementById('mjSettingsMsg');
-    if(msg) msg.textContent = 'Settings saved.';
-    if(typeof toast === 'function') toast('Settings saved.');
-  };
-
-  window.adminLogin = function(e){
-    if(e && e.preventDefault) e.preventDefault();
-    const expected = loadSettings().adminPassword || 'MJ7)';
-    if(document.getElementById('adminPassword').value === expected){
-      adminUnlocked = true;
-      document.getElementById('adminLoginError').textContent = '';
-      showPage('admin');
-      renderAdminMovies();
-      renderAdminSeries();
-      if(typeof switchMJAdminTab === 'function') switchMJAdminTab('dashboard');
-    } else {
-      document.getElementById('adminLoginError').textContent = 'Wrong Password';
-      lockAdmin();
-      setTimeout(() => showPage('home'), 900);
-    }
-    return false;
-  };
-
-  if(typeof window.switchMJAdminTab === 'function'){
-    const prevSwitch = window.switchMJAdminTab;
-    window.switchMJAdminTab = function(which){
-      prevSwitch(which);
-      const tabBtn = document.querySelector(`.admin-tabs [data-admin-tab="${which}"]`);
-      if(tabBtn && tabBtn.scrollIntoView){
-        tabBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  function readSmallTrailerFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve('');
+      if (file.size > 2.5 * 1024 * 1024) {
+        return reject(new Error('Trailer file is over 2.5 MB. Paste a YouTube, Google Drive, or MP4 link instead.'));
       }
-    };
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Could not read the selected trailer video.'));
+      reader.readAsDataURL(file);
+    });
   }
 
-  applySettingsToSite(loadSettings());
+  function ensureMovieAppearsEverywhere(movie) {
+    if (!movies.some(m => m.id === movie.id)) {
+      movies.unshift(movie);
+    }
+    if (movie.showInFeatured && Array.isArray(featuredList)) {
+      const fItem = {
+        id: movie.id,
+        title: movie.title,
+        vj: movie.vj,
+        year: movie.year,
+        genre: movie.genre,
+        rating: movie.rating,
+        desc: movie.desc || '',
+        art: movie.art || 'MJ'
+      };
+      const idx = featuredList.findIndex(x => x.id === movie.id);
+      if (idx >= 0) featuredList[idx] = fItem;
+      else featuredList.unshift(fItem);
+    }
+  }
+
+  window.submitAdminMovieUpload = async function(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+
+    if (typeof adminUnlocked !== 'undefined' && !adminUnlocked) {
+      showMovieAdminMsg('Admin session locked. Please log in again.', true);
+      return false;
+    }
+
+    const title = (document.getElementById('admTitle')?.value || '').trim();
+    if (!title) {
+      showMovieAdminMsg('Please enter the Movie Title.', true);
+      document.getElementById('admTitle')?.focus();
+      return false;
+    }
+
+    const vjChoice = document.getElementById('admVJ')?.value || 'VJ Junior';
+    const customVJ = (document.getElementById('admNewVJ')?.value || '').trim();
+    const vj = vjChoice === 'Other / New VJ' ? customVJ : vjChoice;
+    if (vjChoice === 'Other / New VJ' && !vj) {
+      showMovieAdminMsg('Please type the new VJ name.', true);
+      document.getElementById('admNewVJ')?.focus();
+      return false;
+    }
+
+    const posterInput = (document.getElementById('admPoster')?.value || '').trim();
+    const posterFile = document.getElementById('admPosterFile')?.files?.[0] || null;
+    const videoLink = (document.getElementById('admVideo')?.value || '').trim();
+    const downloadInput = (document.getElementById('admDownload')?.value || '').trim();
+    const trailerInput = (document.getElementById('admTrailer')?.value || '').trim();
+    const trailerFile = document.getElementById('admTrailerFile')?.files?.[0] || null;
+
+    if (/^(https?:\/\/)?(share\.google|www\.share\.google)/i.test(videoLink)) {
+      showMovieAdminMsg('share.google links cannot be played. Paste the direct Google Drive or MP4 link instead.', true);
+      document.getElementById('admVideo')?.focus();
+      return false;
+    }
+
+    saveBtn.disabled = true;
+    const prevBtnLabel = saveBtn.textContent;
+    saveBtn.textContent = 'SAVING MOVIE...';
+    showMovieAdminMsg('Uploading and saving movie...', false);
+
+    try {
+      const uploadedPoster = await resizePosterFile(posterFile);
+      const uploadedTrailer = await readSmallTrailerFile(trailerFile);
+
+      const existing = adminEditId ? movies.find(m => m.id === adminEditId) : null;
+      const existingSnapshot = existing ? { ...existing } : null;
+
+      let posterUrl = uploadedPoster || posterInput || (existing && existing.posterUrl) || '';
+      const downloadSource = downloadInput || videoLink;
+      const downloadDriveId = typeof googleDriveFileId === 'function' ? googleDriveFileId(downloadSource) : '';
+      const finalDownloadUrl = downloadDriveId
+        ? 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(downloadDriveId)
+        : downloadSource;
+
+      let rawTrailer = uploadedTrailer || trailerInput || (existing && existing.trailerUrl) || '';
+      const trailerDriveId = typeof googleDriveFileId === 'function' ? googleDriveFileId(rawTrailer) : '';
+      if (trailerDriveId && typeof googleDrivePreview === 'function') {
+        rawTrailer = googleDrivePreview(rawTrailer);
+      }
+
+      const genreVal = document.getElementById('admGenre')?.value || 'Action';
+      const translated = vj !== 'Original' && genreVal !== 'Non Translated Movies';
+      const yearVal = Number(document.getElementById('admYear')?.value) || new Date().getFullYear();
+      const ratingVal = Number(document.getElementById('admRating')?.value) || 0;
+      const durationVal = (document.getElementById('admDuration')?.value || '').trim();
+      const sizeVal = (document.getElementById('admSize')?.value || '').trim();
+      const freeVal = (document.getElementById('admFree')?.value || 'false') === 'true';
+      const isNewVal = (document.getElementById('admNew')?.value || 'true') === 'true';
+      const descVal = (document.getElementById('admDescription')?.value || '').trim();
+      const featuredVal = !!document.getElementById('admFeatured')?.checked;
+
+      const movieObj = {
+        ...(existing || {}),
+        id: existing ? existing.id : Date.now(),
+        title,
+        vj,
+        translated,
+        genre: genreVal,
+        year: yearVal,
+        rating: ratingVal,
+        duration: durationVal,
+        size: sizeVal,
+        free: freeVal,
+        isNew: isNewVal,
+        desc: descVal,
+        art: '🎬',
+        posterUrl,
+        videoUrl: videoLink,
+        sourceUrl: videoLink,
+        downloadUrl: finalDownloadUrl,
+        downloadLink: downloadInput,
+        downloadSize: sizeVal,
+        fileSize: sizeVal,
+        durationText: durationVal,
+        videoDuration: durationVal,
+        trailerUrl: rawTrailer,
+        type: 'Movie',
+        showInFeatured: featuredVal,
+        views: existing ? (existing.views || '0') : '0',
+        adminAdded: true,
+        addedAt: existing ? (existing.addedAt || Date.now()) : Date.now()
+      };
+
+      if (existing) {
+        Object.assign(existing, movieObj);
+      } else {
+        movies.unshift(movieObj);
+      }
+
+      if (!window.persistAdminMovies()) {
+        if (existing && existingSnapshot) Object.assign(existing, existingSnapshot);
+        else if (!existing) movies.shift();
+        return false;
+      }
+
+      ensureMovieAppearsEverywhere(movieObj);
+
+      if (typeof activeMediaType !== 'undefined') activeMediaType = 'all';
+      if (typeof activeGenre !== 'undefined') activeGenre = 'All';
+      if (typeof activeVJ !== 'undefined') activeVJ = 'All';
+
+      if (typeof renderAll === 'function') renderAll();
+      if (typeof renderAdminMovies === 'function') renderAdminMovies();
+      if (typeof showAdminPreview === 'function') showAdminPreview(movieObj);
+
+      const wasEditing = !!existing;
+      if (typeof resetAdminForm === 'function') resetAdminForm();
+      showMovieAdminMsg(
+        wasEditing
+          ? `"${movieObj.title}" updated! It is live on Home & Movies.`
+          : `"${movieObj.title}" uploaded and published! It is live on Home & Movies.`,
+        false
+      );
+      if (typeof toast === 'function') {
+        toast(wasEditing ? 'Movie updated!' : 'Movie uploaded successfully!');
+      }
+      return true;
+    } catch (err) {
+      showMovieAdminMsg(err && err.message ? err.message : 'Could not save movie. Please check your inputs and try again.', true);
+      return false;
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = adminEditId ? 'SAVE CHANGES' : 'ADD MOVIE';
+    }
+  };
+
+  window.saveAdminMovie = function(e) {
+    return window.submitAdminMovieUpload(e);
+  };
+
+  const stored = safeParseMovies();
+  if (stored.length && !movies.some(m => m.adminAdded)) {
+    stored.forEach(m => movies.push({ ...m, trailerUrl: m.trailerUrl || '' }));
+    if (typeof renderAll === 'function') renderAll();
+  }
 })();
 </script>
+
 </body>
 </html>
