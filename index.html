@@ -1634,20 +1634,6 @@ function detailFacts(m){
   const desc=$('#detailDescription');
   if(desc)desc.textContent=m.desc||m.description||'Story description not added yet.';
 }
-function staticAccess(m){
-  const access=$('#detailAccess');
-  if(access)access.innerHTML='<div class="access-panel"><h3 style="color:var(--green)">READY TO WATCH</h3><p>Watch links are opened directly from MJ Streams. No account or subscription is required on this static website.</p></div>';
-  const full=$('#detailWatchFull');
-  if(full){full.textContent='▶ PLAY';full.onclick=()=>window.openFullMovie(m.id)}
-  const dl=$('#detailDownload');
-  if(dl){
-    const download=m.downloadUrl||m.downloadLink||m.download||'';
-    dl.style.display=download?'':'none';
-    dl.onclick=()=>window.startDownload(m.id);
-  }
-  const trailer=$('#detailTrailerSection')?.querySelector('h2');
-  if(trailer)trailer.textContent=m.type==='Series'?'Watch Episode':'Watch Movie';
-}
 function updateMovieSEO(m){
   if(!m)return;
   const type=m.type==='Series'?'Series':'Movie';
@@ -1703,7 +1689,7 @@ if(typeof originalOpenMovie==='function'){
     const previousPage=currentPage;
     originalOpenMovie(id,scrollTrailer);
     if(!m)return;
-    detailFacts(m);staticAccess(m);updateMovieSEO(m);
+    detailFacts(m);updateMovieSEO(m);
     const relatedHeading=$('#page-detail .section .sec-head h2');if(relatedHeading)relatedHeading.textContent=m.type==='Series'?'EPISODES':'YOU MAY ALSO LIKE';
     if(!restoringRoute){
       const url=movieUrl(m);
@@ -1773,20 +1759,9 @@ window.startDownload=function(id){
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.download='';
   document.body.appendChild(a);a.click();a.remove();
 };
-// Preserve the original navigation while preventing links to unused account/payment/admin pages.
-const originalShowPage=window.showPage;
-window.showPage=function(p,fromBack){
-  if(['account','profile','subscribe','admin','admin-login'].includes(p))p='home';
-  return typeof originalShowPage==='function'?originalShowPage(p,fromBack):undefined;
-};
-// Remove account, payment and admin entry points from this static-only edition.
-document.querySelectorAll('#signBtn,.plans-banner,.footer-contact a[href*="subscribe"],.hero-btns button[onclick*="subscribe"],#page-admin,#page-admin-login,#page-account,#page-subscribe,#page-profile').forEach(el=>el.style.display='none');
-document.querySelectorAll('#mobileNav button').forEach(btn=>{
-  if(/profile|premium/i.test(btn.textContent))btn.style.display='none';
-});
+// Original admin, account, subscription and page navigation are intentionally preserved.
 const footerContact=$('.footer-contact h4');if(footerContact)footerContact.textContent='Contact MJ Streams';
 const wa=$('.wa-float');if(wa){wa.href='https://wa.me/256744512203';wa.setAttribute('aria-label','Contact MJ Streams on WhatsApp')}
-const heroButtons=$('#page-home .hero-btns');if(heroButtons){heroButtons.querySelectorAll('button').forEach(b=>{if((b.textContent||'').toLowerCase().includes('subscribe'))b.remove()})}
 const followSearch=$('#searchInput');if(followSearch)followSearch.placeholder='Search MJ Streams: movie title or VJ name';
 const homeSections=document.querySelectorAll('#page-home .section .sec-head h2');
 homeSections.forEach(h=>{
