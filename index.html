@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M J STREAMS | Non Translated Movies</title>
+<title>M J STREAMS | Translated Movies</title>
 <link rel="icon" href="mj-icon.jpg">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
@@ -393,7 +393,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div class="admin-field full"><label><input id="admFeatured" type="checkbox" style="width:auto;margin-right:8px">Show this movie in Home Featured Banner</label></div>
 <div class="admin-field full"><label for="admTrailer">TRAILER LINK (YouTube or direct video link)</label><input id="admTrailer" type="url" placeholder="https://youtube.com/... or MP4 URL"></div>
 <div class="admin-field full"><label for="admTrailerFile">TRAILER UPLOAD (from phone)</label><input id="admTrailerFile" type="file" accept="video/*"><small style="color:#999">For reliable storage, keep uploaded clips small (up to 3 MB); larger videos should be hosted online and added as a trailer link.</small></div>
-</div><div class="admin-actions"><button class="btn btn-red" id="adminSaveButton" type="submit">ADD MOVIE</button><button class="btn" type="button" style="border:1px solid #444" onclick="resetAdminForm()">CLEAR FORM</button></div><p id="adminFormMessage" class="form-note" role="status"></p></form></section>
+</div><div class="admin-actions"><button class="btn btn-red" id="adminSaveButton" type="button" onclick="submitAdminMovieUpload()">ADD MOVIE</button><button class="btn" type="button" style="border:1px solid #444" onclick="resetAdminForm()">CLEAR FORM</button></div><p id="adminFormMessage" class="form-note" role="status"></p></form></section>
 <section class="admin-panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>Movies Added</h2><button type="button" class="btn btn-green" onclick="copyAdminMoviesCode()">COPY CODE FOR GITHUB</button></div><div id="adminMoviesList"></div></section>
 <section class="admin-panel" id="seriesAdminPanel"><h2>ADD SERIES</h2><p style="color:#999;font-size:12px;margin-bottom:12px">Create a series, then add seasons and episodes to it.</p><form id="adminSeriesForm" onsubmit="saveAdminSeries(event)"><div class="admin-form-grid">
 <div class="admin-field"><label>Series Title</label><input id="serTitle" required></div>
@@ -1115,6 +1115,20 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 })();
 </script>
 
+
+<script id="mj-movie-upload-button-fix">
+window.submitAdminMovieUpload = function () {
+  const form = document.getElementById("adminMovieForm");
+  const title = document.getElementById("admTitle");
+  const message = document.getElementById("adminFormMessage");
+  const button = document.getElementById("adminSaveButton");
+  if (!form || !title || !message || !button) return;
+  if (!title.value.trim()) { message.textContent = "Please enter the movie title before adding the movie."; title.focus(); return; }
+  if (typeof window.saveAdminMovie !== "function") { message.textContent = "The movie upload function did not load. Please refresh the page and try again."; return; }
+  try { window.saveAdminMovie({ preventDefault: function () {} }); }
+  catch (error) { console.error("Movie upload failed:", error); message.textContent = "Movie could not be saved. Please check the poster/video links and try again."; }
+};
+</script>
 </body>
 </html>
 
