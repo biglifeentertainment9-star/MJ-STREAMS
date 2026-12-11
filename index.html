@@ -309,22 +309,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div id="mobileNav" style="display:none;flex-wrap:wrap;gap:8px;padding:10px 4%;border-top:1px solid #222"><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('home')">Home</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('movies')">Movies</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('nontranslated')">Non Translated</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('trending')">Trending</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('vjs')">VJs</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('others')">Other VJs</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('livetv')">Live TV</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('genres')">Genres</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('profile')">Profile</button><button style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('subscribe')">Go Premium</button></div>
 </header>
 
-<div class="vj-strip">
-<button class="vj-chip active" onclick="clearVJFilter(this)">VJS</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Junior',this)">VJ Junior</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Emmy',this)">VJ Emmy</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Ice P',this)">VJ Ice P</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Mark',this)">VJ Mark</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Kevo',this)">VJ Kevo</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Muba',this)">VJ Muba</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Moon',this)">VJ Moon</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Nelly',this)">VJ Nelly</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Ham',this)">VJ Ham</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Uncle T',this)">VJ Uncle T</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Jingo',this)">VJ Jingo</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Ulio',this)">VJ Ulio</button>
-<button class="vj-chip" onclick="filterByVJ('VJ Heavy Q',this)">VJ Heavy Q</button>
-</div>
+<div class="vj-strip" id="vjStrip"><button class="vj-chip active" onclick="clearVJFilter(this)">VJS</button></div>
 
 <div id="page-home" class="page active">
 <section class="hero"><div class="hero-bg" id="heroBg">M J STREAMS</div><div class="hero-bg2" id="heroPoster">YOUR<br>MOVIES</div><div class="hero-content"><span class="featured-badge">WELCOME</span><h1 id="featuredTitle">YOUR MOVIE LIBRARY IS GETTING READY</h1><div class="hero-meta"><span class="vj"><span id="featuredVJ">M J STREAMS</span></span><span id="featuredYear"></span><span class="pill" id="featuredGenre"></span><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 2l2.4 4.9 5.6.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/></svg> <span id="featuredRating"></span></span></div><p class="hero-desc" id="featuredDesc">Your real movies will appear here once they are connected to M J STREAMS.</p><div class="hero-btns"><button class="btn btn-red" id="heroPlayBtn" style="display:none" onclick="watchFeatured()">▶ PLAY</button><button class="btn btn-green" onclick="showPage('subscribe')">SUBSCRIBE</button></div><div class="hero-dots" id="heroDots" style="display:none"><button class="on" onclick="setFeatured(0)"></button><button onclick="setFeatured(1)"></button><button onclick="setFeatured(2)"></button><button onclick="setFeatured(3)"></button></div></div></section>
@@ -447,9 +432,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
 <dialog id="mjInfoModal" class="dialog" style="max-width:460px"><div style="padding:22px;position:relative"><button class="close-x" style="position:absolute;right:14px;top:14px" onclick="closeMJModal()">×</button><h2 id="mjInfoTitle" style="font-size:20px;margin:0 35px 12px 0"></h2><p id="mjInfoText" style="color:#ddd;line-height:1.6;font-size:14px"></p><div class="admin-actions"><button class="btn btn-red" id="mjInfoConfirm" onclick="confirmMJModal()">Got it</button><button class="btn" id="mjInfoCancel" onclick="closeMJModal()" style="border:1px solid #555">Cancel</button></div></div></dialog>
 <script>
-const mainVJs=["VJ Junior","VJ Emmy","VJ Ice P","VJ Mark","VJ Kevo","VJ Muba","VJ Moon","VJ Nelly","VJ Ham","VJ Uncle T","VJ Jingo","VJ Ulio","VJ Heavy Q"];
-(function syncAdminVJLists(){['admVJ','serVJ'].forEach(id=>{let sel=document.getElementById(id);if(!sel)return;let current=sel.value;sel.innerHTML=mainVJs.map(v=>`<option value="${v}">${v}</option>`).join('')+'<option value="Other / New VJ">Other / New VJ</option>';if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;});})();
-function isOtherVJ(vj){return vj && !mainVJs.includes(vj)}
+const mainVJs=["VJ Junior","VJ Emmy","VJ Ice P","VJ Mark","VJ Kevo","VJ Muba","VJ Moon","VJ Nelly","VJ Ham","VJ Uncle T","VJ Jingo","VJ Ulio","VJ Heavy Q","Other / New VJ"];
+(function syncAdminVJLists(){['admVJ','serVJ'].forEach(id=>{let sel=document.getElementById(id);if(!sel)return;let current=sel.value;sel.innerHTML=mainVJs.map(v=>`<option value="${v}">${v}</option>`).join('');if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;});})();
+function isOtherVJ(vj){return vj && vj!=="Other / New VJ" && !mainVJs.includes(vj)}
 const movies=[];
 const ADMIN_MOVIES_KEY="mj_admin_movies";
 try{const savedAdminMovies=JSON.parse(localStorage.getItem(ADMIN_MOVIES_KEY)||"[]");savedAdminMovies.forEach(m=>movies.push({...m,trailerUrl:m.trailerUrl||""}));}catch(e){console.warn("Could not load saved admin movies",e)}
@@ -505,8 +490,9 @@ document.getElementById("movieCount").textContent=filteredMovies().length+" movi
 document.getElementById("trendingGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No trending movies yet"));
 document.getElementById("seriesGrid").innerHTML=movies.filter(m=>m.type==="Series").map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No series added yet"));
 document.getElementById("topGrid").innerHTML=sorted(movies).map((m,i)=>cardHTML(m,i)).join("")||(emptyBlock("No rated movies yet"));
-document.getElementById("vjGrid").innerHTML=mainVJs.map(v=>{let c=movies.filter(m=>m.vj===v).length;return `<div class="vj-card" onclick="filterByVJ('${v}')"><div class="vj-avatar">${shortName(v)}</div><strong>${v}</strong><br><small>${c} titles - Tap to view</small></div>`}).join("");
-document.getElementById("vjPills").innerHTML=mainVJs.slice(0,5).map(v=>`<button class="vj-pill" onclick="filterByVJ('${v}')">${micSVG()} ${v}</button>`).join("")+`<button class="vj-pill other" onclick="showPage('others')">${micSVG()} Other VJs</button>`;
+document.getElementById("vjGrid").innerHTML=mainVJs.slice(0,-1).map(v=>{let c=movies.filter(m=>m.vj===v).length;return `<div class="vj-card" onclick="filterByVJ('${v}')"><div class="vj-avatar">${shortName(v)}</div><strong>${v}</strong><br><small>${c} titles - Tap to view</small></div>`}).join("");
+document.getElementById("vjPills").innerHTML=mainVJs.slice(0,-1).map(v=>`<button class="vj-pill" onclick="filterByVJ('${v}')">${micSVG()} ${v}</button>`).join("")+`<button class="vj-pill other" onclick="showPage('others')">${micSVG()} Other VJs</button>`;
+document.getElementById("vjStrip").innerHTML=`<button class="vj-chip active" onclick="clearVJFilter(this)">VJS</button>`+mainVJs.slice(0,-1).map(v=>`<button class="vj-chip" onclick="filterByVJ('${v}',this)">${v}</button>`).join("");
 document.getElementById("genrePills").innerHTML=genres.map(g=>`<button class="vj-pill" onclick="filterByGenre('${g.name}')">${g.name}</button>`).join("");
 document.getElementById("genreGrid").innerHTML=genres.map(g=>`<button class="genre-tile" onclick="filterByGenre('${g.name}')"><span class="genre-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span><span><b>${g.name}</b><br><small>${g.desc}</small></span></button>`).join("");
 let list=movies.filter(m=>myList.includes(m.id));document.getElementById("myListGrid").innerHTML=list.map((m,i)=>cardHTML(m,i)).join("");document.getElementById("myListEmpty").style.display=list.length?"none":"block";
@@ -751,7 +737,7 @@ let activeMediaType='all';
 function setHomeMediaType(type,btn){activeMediaType=type;document.querySelectorAll('#page-home .filter-bar .chip').forEach(x=>x.classList.toggle('active',x===btn));renderAll()}
 function renderAll(){renderAllBase();let allSeries=movies.filter(m=>m.type==='Series'&&(activeMediaType==='all'||activeMediaType==='Series')&&(activeGenre==='All'||m.genre===activeGenre)&&(activeVJ==='All'||m.vj===activeVJ));let homeRow=document.getElementById('homeSeriesRow');if(homeRow)homeRow.innerHTML=allSeries.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series match this filter yet'));let grid=document.getElementById('seriesGrid');if(grid)grid.innerHTML=allSeries.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock('No series added yet'));let free=document.getElementById('freeRow');if(free&&activeMediaType==='Series')free.innerHTML=allSeries.filter(x=>x.free).map((m,i)=>cardHTML(m,i)).join('')||emptyBlock('No free series yet');let allGrid=document.getElementById('allMoviesGrid');if(allGrid&&activeMediaType!=='Movie')allGrid.innerHTML=movies.filter(m=>(activeMediaType==='all'||m.type===activeMediaType)&&(m.type==='Movie'||m.type==='Series')).slice(0,8).map((m,i)=>cardHTML(m,i)).join('')||emptyBlock();document.querySelectorAll('#page-home .section').forEach(sec=>{let hasSeries=!!sec.querySelector('#homeSeriesRow');if(activeMediaType==='Series')sec.style.display=hasSeries?'':'none';else if(activeMediaType==='Movie')sec.style.display=hasSeries?'none':'';else sec.style.display=''});}
 
+if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 </script>
 </body>
 </html>
-if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
