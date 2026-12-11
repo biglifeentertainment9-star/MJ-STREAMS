@@ -3,22 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MJ STREAMS - Luganda Translated Movies | VJ Junior, VJ Jingo</title>
-<meta name="description" content="Watch and Download Luganda Translated Movies - Action, Nigerian, Indian, Korean Movies Translated in Luganda">
-<meta name="keywords" content="Luganda translated movies, VJ Junior, VJ Jingo, Luganda movies, translated movies, MJ STREAMS">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<title>MJ Streams | Luganda Translated Movies &amp; Series</title>
+<meta name="description" content="Watch Luganda translated movies and series with VJ Junior, VJ Jingo and more. Browse action, Nigerian, Indian and Korean movies translated into Luganda.">
+<meta name="keywords" content="Luganda translated movies, VJ Junior, VJ Jingo, Luganda movies, translated movies, MJ Streams">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#08080a">
-<link rel="canonical" href="https://mjstreams.web.app/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MJ STREAMS">
-<meta property="og:title" content="MJ STREAMS - Luganda Translated Movies | VJ Junior, VJ Jingo">
-<meta property="og:description" content="Watch and Download Luganda Translated Movies - Action, Nigerian, Indian, Korean Movies Translated in Luganda">
-<meta property="og:url" content="https://mjstreams.web.app/">
+<meta property="og:site_name" content="MJ Streams">
+<meta property="og:title" content="MJ Streams | Luganda Translated Movies &amp; Series">
+<meta property="og:description" content="Watch Luganda translated movies and series with your favourite VJs.">
+<meta property="og:url" content="">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MJ STREAMS - Luganda Translated Movies | VJ Junior, VJ Jingo">
-<meta name="twitter:description" content="Watch and Download Luganda Translated Movies - Action, Nigerian, Indian, Korean Movies Translated in Luganda">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MJ STREAMS","url":"https://mjstreams.web.app/","description":"Watch and Download Luganda Translated Movies - Action, Nigerian, Indian, Korean Movies Translated in Luganda","inLanguage":"lg"}</script>
+<link rel="canonical" href="">
 <link rel="icon" href="mj-icon.jpg">
+
+<script id="mj-movie-library-config">
+/*
+  MJ STREAMS MOVIE LIBRARY
+  Add new movies and series ONLY in this list.
+
+  MOVIE example:
+  {
+    id: 1001,
+    title: "Movie title",
+    type: "Movie",
+    vj: "VJ Junior",
+    year: 2026,
+    age: "13+",
+    genre: "Action",
+    cover: "https://your-image-link/poster.jpg",
+    description: "Write the full movie story here.",
+    watchLinks: ["https://your-playmogo-embed-link"]
+  }
+
+  SERIES example:
+  {
+    id: 1002,
+    title: "Series title",
+    type: "Series",
+    vj: "VJ Jingo",
+    year: 2026,
+    age: "18+",
+    genre: "Drama",
+    cover: "https://your-image-link/poster.jpg",
+    description: "Write the full series story here.",
+    episodes: [
+      { number: 1, title: "Episode 1", watchUrl: "https://playmogo-episode-1" },
+      { number: 2, title: "Episode 2", watchUrl: "https://playmogo-episode-2" }
+    ]
+  }
+
+  IMPORTANT:
+  - Keep your existing cover image and Playmogo URLs exactly as supplied.
+  - For a movie, put its existing Playmogo embed URL in watchLinks.
+  - For a series, put each episode's existing Playmogo embed URL in episodes[].watchUrl.
+  - A direct download URL is optional: add downloadLink for a movie or downloadUrl per episode.
+  - Do not paste a normal Playmogo watch/embed page as a direct download link.
+*/
+const MOVIES = [
+  // Add your own movies and series below. No sample movies are inserted.
+];
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -313,14 +359,41 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .admin-poster-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .mj-live-spinner{width:34px;height:34px;border:3px solid #555;border-top-color:#e50914;border-radius:50%;animation:mjLiveSpin .8s linear infinite;margin:0 auto 12px}@keyframes mjLiveSpin{to{transform:rotate(360deg)}}.live-admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #303038;border-radius:10px;margin:8px 0;background:#15151a}.live-admin-row small{display:block;color:#999;margin-top:4px}.live-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.live-admin-grid input,.live-admin-grid select{width:100%;background:#101014;border:1px solid #333;border-radius:8px;color:#fff;padding:11px}.live-admin-grid label{font-size:11px;color:#aaa;display:block;margin-bottom:5px}@media(max-width:600px){.live-admin-grid{grid-template-columns:1fr}.live-admin-row{align-items:flex-start;flex-direction:column}}
 </style>
-<script src="api-config.js"></script>
+
+<style id="mj-streams-upgrade-styles">
+/* MJ STREAMS layout upgrade: retain the existing dark/red brand and mobile cards. */
+.mj-vj-profile{padding-top:18px}
+.mj-vj-heading{display:flex;align-items:center;gap:14px;margin:12px 0 18px}
+.mj-vj-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#292930,#111);border:2px solid var(--red);font-weight:900;font-size:19px}
+.mj-vj-heading h1{font-size:25px;line-height:1.2}
+.mj-vj-heading p{color:#aaa;font-size:12px;margin-top:4px}
+.mj-vj-grid{margin-top:16px}
+.mj-detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.mj-detail-fact{background:#19191f;border:1px solid #303039;border-radius:9px;padding:10px;min-width:0}
+.mj-detail-fact small{display:block;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em}
+.mj-detail-fact b{display:block;color:#fff;font-size:13px;overflow-wrap:anywhere}
+.movie-title.mj-seo-title{display:block;color:inherit}
+.movie-vj.mj-vj-link{display:block;color:#ddd;text-decoration:underline;text-decoration-color:#555;text-underline-offset:2px}
+#page-detail .breadcrumb button{color:#ddd}
+#page-detail .detail-box{overflow-wrap:anywhere}
+#page-vj-profile .movie-card{min-width:0}
+@media(max-width:600px){
+  .mj-vj-heading h1{font-size:20px}
+  .mj-vj-avatar{width:54px;height:54px;flex-basis:54px}
+  .mj-detail-facts{grid-template-columns:1fr 1fr}
+  #page-detail .detail-hero{grid-template-columns:110px minmax(0,1fr);gap:13px}
+  #page-detail .detail-poster{width:110px;min-height:160px}
+  #page-detail #detailTitle{font-size:22px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
 <header class="topbar"><div class="topbar-inner">
 <button type="button" class="menu-btn" onclick="toggleMenu()">☰</button>
 <a class="brand" href="/" onclick="event.preventDefault();showPage('home')"><img src="mj-icon.jpg" alt="M J STREAMS"><span class="brand-name">M J <span>STREAMS</span></span></a>
-<div class="search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg><input id="searchInput" placeholder="Search movies, VJs, genres..." onkeydown="if(event.key==='Enter')onSearch(this.value)"></div>
+<div class="search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg><input id="searchInput" placeholder="Search MJ Streams: movies or VJ names..." onkeydown="if(event.key==='Enter')onSearch(this.value)"></div>
 <button type="button" class="sign-btn account-icon-btn" id="signBtn" onclick="openAccountHub()" aria-label="Open account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.6-3.4 3.2-5.4 7.2-5.4s6.6 2 7.2 5.4"></path></svg></button>
 </div>
 <div id="mobileNav" style="display:none;flex-wrap:wrap;gap:8px;padding:10px 4%;border-top:1px solid #222"><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('home')">Home</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('movies')">Movies</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('nontranslated')">Non Translated</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('trending')">Trending</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('vjs')">VJs</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('others')">Other VJs</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('livetv')">Live TV</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('genres')">Genres</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('profile')">Profile</button><button type="button" style="background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px" onclick="showPage('subscribe')">Go Premium</button></div>
@@ -334,13 +407,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <section class="section"><div class="sec-head"><h2><span class="ico">F</span> Free Movies</h2><button type="button" class="see" onclick="showPage('movies')">See More</button></div><div class="row-track" id="freeRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">TV</span> Live TV Channels</h2><button type="button" class="see" onclick="showPage('livetv')">See More</button></div><div class="row-track" id="tvRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">N</span> NEW RELEASES</h2><button type="button" class="see" onclick="showPage('movies')">See all</button></div><div class="row-track" id="newRow"></div></section>
-<section class="section"><div class="sec-head"><h2><span class="ico">L</span> Latest On M J Streams</h2><button type="button" class="see" onclick="showPage('movies')">See all</button></div><div class="row-track" id="latestRow"></div></section>
-<section class="section"><div class="sec-head"><h2><span class="ico">TV</span> SERIES</h2><button type="button" class="see" onclick="showPage('series')">See all</button></div><div class="row-track" id="homeSeriesRow"></div></section>
+<section class="section"><div class="sec-head"><h2><span class="ico">L</span> Latest Movies</h2><button type="button" class="see" onclick="showPage('movies')">See all</button></div><div class="row-track" id="latestRow"></div></section>
+<section class="section"><div class="sec-head"><h2><span class="ico">TV</span> Latest Series</h2><button type="button" class="see" onclick="showPage('series')">See all</button></div><div class="row-track" id="homeSeriesRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">▶</span> Latest Trailers</h2><button type="button" class="see" onclick="showPage('movies')">See all</button></div><div class="row-track" id="latestTrailersRow"></div></section>
-<section class="section"><div class="sec-head"><h2><span class="ico">T</span> TOP RATED</h2><button type="button" class="see" onclick="showPage('top10')">See all</button></div><div class="row-track" id="topRatedRow"></div></section>
+<section class="section"><div class="sec-head"><h2><span class="ico">T</span> Trending</h2><button type="button" class="see" onclick="showPage('top10')">See all</button></div><div class="row-track" id="topRatedRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">A</span> Action</h2><button type="button" class="see" onclick="filterByGenre('Action')">See More</button></div><div class="row-track" id="actionRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">NT</span> NON TRANSLATED MOVIES</h2><button type="button" class="see" onclick="showPage('nontranslated')">See all</button></div><p class="sec-sub">Original audio - No VJ translation</p><div class="row-track" id="ntRow"></div></section>
-<div class="plans-banner"><h3>Unlimited Luganda movies from<br>UGX 1,000 a day</h3><p>Daily UGX 1,000 • Weekly UGX 5,000 • Monthly UGX 15,000. MTN MoMo or Airtel Money.</p><button type="button" class="plans-btn" onclick="showPage('subscribe')">See plans</button></div>
+<div class="plans-banner"><h3>Unlimited Luganda movies from<br>UGX 1,000 a day</h3><p>Daily UGX 1,000 • Weekly UGX 3,000 • Monthly UGX 10,000. MTN MoMo or Airtel Money.</p><button type="button" class="plans-btn" onclick="showPage('subscribe')">See plans</button></div>
 <section class="section"><div class="sec-head"><h2><span class="ico">V</span> Browse by VJ</h2></div><div class="vj-pills" id="vjPills"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">G</span> Browse by Genre</h2><button type="button" class="see" onclick="showPage('genres')">See all</button></div><div class="vj-pills" id="genrePills"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">A</span> ALL MOVIES</h2><span class="count" id="allCount"></span></div><p class="sec-sub">Luganda translated movies</p><div class="grid" id="allMoviesGrid"></div></section>
@@ -360,8 +433,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div id="page-search" class="page"><section class="section"><div class="sec-head"><h2 id="searchTitle">Search</h2></div><p class="sec-sub" id="searchSub"></p><div class="grid" id="searchGrid"></div><div id="searchEmpty" class="empty" style="display:none"><h3>No results found</h3><p>Try another title, genre or VJ name</p></div></section></div>
 <div id="page-subscribe" class="page"><section class="section"><p style="font-size:10px;letter-spacing:2px;color:#1db954;font-weight:800">CHOOSE YOUR PLAN • MTN MOMO OR AIRTEL MONEY</p><h2 style="font-size:28px;margin:8px 0">Subscription Plans</h2><p style="color:#aaa;font-size:13px">Trailer FREE. Full movie and Download needs a plan.</p><div class="plans">
 <div class="plan"><strong>DAILY</strong><h3>UGX 1,000</h3><p style="color:#999;font-size:11px">1 Day</p><ul><li>All Full Movies - 24 Hours</li><li>HD Quality</li><li>1 Device</li><li>Download 1 Movie</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('DAILY - UGX 1,000')">Choose Daily</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('DAILY - UGX 1,000')">Payment help</button></div>
-<div class="plan hot"><span class="plan-tag">MOST POPULAR</span><strong style="color:#ff6b72">WEEKLY</strong><h3>UGX 5,000</h3><p style="color:#999;font-size:11px">7 Days</p><ul><li>All Movies + TV Series</li><li>HD - No Ads</li><li>2 Devices</li><li>Download 5 Movies</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('WEEKLY - UGX 5,000')">Choose Weekly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('WEEKLY - UGX 5,000')">Payment help</button></div>
-<div class="plan"><strong>MONTHLY</strong><h3>UGX 15,000</h3><p style="color:#999;font-size:11px">30 Days</p><ul><li>All Movies + Series + Trending</li><li>HD - No Ads</li><li>3 Devices</li><li>Unlimited Downloads</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('MONTHLY - UGX 15,000')">Choose Monthly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('MONTHLY - UGX 15,000')">Payment help</button></div>
+<div class="plan hot"><span class="plan-tag">MOST POPULAR</span><strong style="color:#ff6b72">WEEKLY</strong><h3>UGX 3,000</h3><p style="color:#999;font-size:11px">7 Days</p><ul><li>All Movies + TV Series</li><li>HD - No Ads</li><li>2 Devices</li><li>Download 5 Movies</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('WEEKLY - UGX 3,000')">Choose Weekly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('WEEKLY - UGX 3,000')">Payment help</button></div>
+<div class="plan"><strong>MONTHLY</strong><h3>UGX 10,000</h3><p style="color:#999;font-size:11px">30 Days</p><ul><li>All Movies + Series + Trending</li><li>HD - No Ads</li><li>3 Devices</li><li>Unlimited Downloads</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('MONTHLY - UGX 10,000')">Choose Monthly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('MONTHLY - UGX 10,000')">Payment help</button></div>
 </div>
 <div class="pay-box"><div><h4>How to Pay - MTN MoMo or Airtel Money</h4><ol><li>Dial <b>*185#</b> - Send Money</li><li>Send to: <code>+256 744 512 203</code> - M J STREAMS</li><li>Tap WhatsApp, send screenshot + your plan.</li></ol><p id="paidStatus" style="margin-top:10px;font-size:12px;color:#2ee66b"></p></div><div><h4>Need Help?</h4><p style="font-size:12px;color:#bbb;line-height:1.8">WhatsApp: <b style="color:#fff">+256 744 512 203</b><br>Email: info.mjstreams@gmail.com</p><a class="btn btn-red" style="margin-top:10px" href="https://wa.me/256744512203?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20to%20subscribe" target="_blank">Chat on WhatsApp</a></div></div></section></div>
 
@@ -385,8 +458,21 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div id="page-detail" class="page"><p class="breadcrumb"><button type="button" onclick="showPage('home')">Home</button> › <b id="detailBreadcrumbVJ">Movies</b> › <b id="detailBreadcrumbTitle">Movie</b></p>
 <section class="trailer-section" id="detailTrailerSection"><h2>Watch Trailer</h2><div class="trailer-frame" id="detailTrailerPlayer"><div class="trailer-placeholder">Trailer Coming Soon</div></div><div class="trailer-actions"><button type="button" class="btn btn-red" id="detailWatchFull">Watch Full Movie</button><button type="button" class="btn btn-green" id="detailDownload">Download</button><button type="button" class="btn" style="border:1px solid #444" id="detailWatchlist">Add to Watchlist</button><button type="button" class="btn" style="border:1px solid #444" id="detailShare">Share</button><button type="button" class="btn" style="border:1px solid #444" id="detailSaveInline">+ Add to My List</button></div></section>
 <div class="detail-hero"><div class="detail-poster" id="detailPoster">M J STREAMS</div><div><h1 id="detailTitle" style="font-size:30px;line-height:1.15">Movie title</h1><div class="detail-badges" id="detailBadges"></div><p id="detailMeta" style="font-size:12px;color:#bbb;line-height:1.9"></p><div class="detail-actions"><button type="button" class="btn btn-green" id="detailSave" onclick="toggleSave(currentMovieId)">+ Add to My List</button><button type="button" class="btn" style="background:#176b9b" onclick="shareCurrentMovie()">Share</button><button type="button" class="btn" style="background:#f08a00;color:#111" onclick="openTrailer(currentMovieId)">WATCH TRAILER</button></div></div></div>
-<div class="detail-box" id="detailAccess"></div><div class="detail-box"><h3>About this movie</h3><div class="profile-line"><b>VJ / Narrator</b><span id="detailVJ"></span></div><div class="profile-line"><b>Genre</b><span id="detailGenre"></span></div><div class="profile-line"><b>Released</b><span id="detailYear"></span></div><div class="profile-line"><b>Language</b><span id="detailLanguage"></span></div><p id="detailDescription" style="margin-top:12px"></p></div>
+<div class="detail-box" id="detailAccess"></div><div class="detail-box"><h3>About this title</h3><div class="profile-line"><b>Translated by</b><a id="detailVJLink" href="#" onclick="event.preventDefault();openVJ(this.dataset.vj)" style="color:#fff;text-decoration:underline"><span id="detailVJ"></span></a></div><div class="profile-line"><b>Genre</b><span id="detailGenre"></span></div><div class="profile-line"><b>Released</b><span id="detailYear"></span></div><div class="profile-line"><b>Language</b><span id="detailLanguage"></span></div><p id="detailDescription" style="margin-top:12px"></p></div>
 <section class="section"><div class="sec-head"><h2>YOU MAY ALSO LIKE</h2></div><div class="row-track" id="relatedMovies"></div></section></div>
+
+
+<div id="page-vj-profile" class="page">
+  <section class="section mj-vj-profile">
+    <p class="breadcrumb"><button type="button" onclick="showPage('home')">Home</button> › <b>VJ Profile</b></p>
+    <div class="mj-vj-heading">
+      <div class="mj-vj-avatar" id="mjVJAvatar">VJ</div>
+      <div><h1 id="mjVJTitle">More from this VJ</h1><p id="mjVJBio">Luganda translated movies and series.</p><p id="mjVJCount" class="sec-sub"></p></div>
+    </div>
+    <button type="button" class="btn btn-red" id="mjFollowVJ" onclick="toggleFollowCurrentVJ()">＋ Follow VJ</button>
+    <div class="grid mj-vj-grid" id="mjVJMovies" style="margin-top:18px"></div>
+  </section>
+</div>
 
 <div id="page-admin-login" class="page"><div class="admin-login"><h2>Admin Login</h2><p style="color:#999;font-size:12px">Enter administrator password to continue.</p><form onsubmit="return adminLogin(event)"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password" required><p id="adminLoginError" class="admin-error" role="alert"></p><button class="btn btn-red" type="submit" style="width:100%;justify-content:center">LOGIN</button></form></div></div>
 <div id="page-admin" class="page"><main class="admin-page"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h1 style="font-size:25px">SECRET ADMIN PANEL</h1><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="adminLogout()">LOGOUT</button><button type="button" class="btn btn-green" onclick="adminBackHome()">BACK TO HOME</button></div></div>
@@ -427,9 +513,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 </div><section class="admin-panel" style="margin:14px 0;padding:14px;border:1px solid #333;border-radius:12px;background:#111"><h3 style="color:#fff;margin:0 0 6px">SEASONS &amp; EPISODES - Upload Series Parts Here</h3><p style="color:#aaa;font-size:12px;margin:0 0 12px">Add every season and episode now. They will be saved together with the series.</p><div id="seriesDraftSeasons"></div><button class="btn btn-green" type="button" onclick="draftAddSeason()">+ ADD SEASON</button></section><div class="admin-actions"><button class="btn btn-red" type="submit" id="serSaveBtn">SAVE SERIES</button><button class="btn" type="button" onclick="resetSeriesForm()" style="border:1px solid #444">CLEAR</button></div><p id="serFormMessage" class="form-note"></p></form><div id="seriesSeasonEditor" style="margin-top:18px"></div></section>
 <section class="admin-panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>My Series</h2><button type="button" class="btn btn-green" onclick="copyAdminMoviesCode()">COPY MOVIES + SERIES CODE FOR GITHUB</button></div><div id="adminSeriesList"></div></section><section class="admin-panel"><h2>Movie Preview</h2><div id="adminMoviePreview" class="admin-preview"><p style="color:#999;font-size:12px">Your added movie card and trailer preview will appear here.</p></div></section></main></div>
 <footer class="footer">
-<div><div style="display:flex;gap:12px;align-items:center"><img src="mj-icon.jpg"><div><b style="font-size:18px">M J <span style="color:#e50914">STREAMS</span></b><p style="color:#888;font-size:11px;margin-top:2px">Translated Movies<br>Watch. Enjoy. Subscribe.</p></div></div><p style="color:#888;font-size:11px;margin-top:14px;line-height:1.7">Premium Luganda translated movies and series + Non-Translated movies + Live TV.<br>Trailer free. Full movies with MTN MoMo or Airtel Money subscription.</p><p style="color:#2ee66b;font-size:11px;margin-top:10px;font-weight:700">MTN MoMo & Airtel Money • UGX 1,000 / 5,000 / 15,000</p></div>
+<div><div style="display:flex;gap:12px;align-items:center"><img src="mj-icon.jpg"><div><b style="font-size:18px">M J <span style="color:#e50914">STREAMS</span></b><p style="color:#888;font-size:11px;margin-top:2px">Luganda Translated Movies<br>Watch. Enjoy. Discover.</p></div></div><p style="color:#888;font-size:11px;margin-top:14px;line-height:1.7">Browse Luganda translated movies and series, with stories narrated by your favourite VJs.</p></div>
 <div class="footer-links"><h4>Browse</h4><button type="button" onclick="showPage('movies')">All Movies</button><button type="button" onclick="showPage('nontranslated')">Non Translated Movies</button><button type="button" onclick="showPage('series')">TV Series</button><button type="button" onclick="showPage('livetv')">Live TV Channels</button><button type="button" onclick="showPage('vjs')">Main VJs</button><button type="button" onclick="showPage('others')">Movies by other VJs</button><button type="button" onclick="showPage('genres')">Genres</button></div>
-<div class="footer-contact"><h4>Contact & Plans</h4><a href="https://wa.me/256744512203" target="_blank">WhatsApp: +256 744 512 203</a><a href="mailto:info.mjstreams@gmail.com">info.mjstreams@gmail.com</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Daily UGX 1,000 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Weekly UGX 5,000 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Monthly UGX 15,000 - Subscribe</a></div>
+<div class="footer-contact"><h4>Contact MJ Streams</h4><a href="https://wa.me/256744512203" target="_blank">WhatsApp: +256 744 512 203</a><a href="mailto:info.mjstreams@gmail.com">info.mjstreams@gmail.com</a><a href="/subscribe" onclick="event.preventDefault();showPage('home')" style="display:none">Daily UGX 1,000 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('home')" style="display:none">Weekly UGX 3,000 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('home')" style="display:none">Monthly UGX 10,000 - Subscribe</a></div>
 <p class="copy"><span>© <span id="year"></span> M J STREAMS. All rights reserved.</span><span>Uganda • Luganda Translated Entertainment</span></p>
 </footer>
 </div>
@@ -457,6 +543,30 @@ const mainVJs=["VJ Junior","VJ Emmy","VJ Ice P","VJ Mark","VJ Kevo","VJ Muba","V
 (function syncAdminVJLists(){['admVJ','serVJ'].forEach(id=>{let sel=document.getElementById(id);if(!sel)return;let current=sel.value;sel.innerHTML=mainVJs.map(v=>`<option value="${v}">${v}</option>`).join('');if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;});})();
 function isOtherVJ(vj){return vj && vj!=="Other / New VJ" && !mainVJs.includes(vj)}
 const movies=[];
+function normalizeMJLibraryItem(item,index){
+  const id=Number(item.id)||Date.now()+index;
+  const type=String(item.type||"Movie")==="Series"?"Series":"Movie";
+  const eps=Array.isArray(item.episodes)?item.episodes:[];
+  const watchLinks=Array.isArray(item.watchLinks)?item.watchLinks:(item.watchLinks?[item.watchLinks]:[]);
+  const firstWatch=watchLinks.length?(typeof watchLinks[0]==="string"?watchLinks[0]:(watchLinks[0].watchUrl||watchLinks[0].videoUrl||watchLinks[0].url||"")):"";
+  const seasons=Array.isArray(item.seasons)?item.seasons:(type==="Series"&&eps.length?[{episodes:eps.map((ep,i)=>({
+    number:Number(ep.number)||i+1,title:ep.title||("Episode "+(Number(ep.number)||i+1)),
+    duration:ep.duration||"",videoUrl:ep.watchUrl||ep.videoUrl||ep.url||"",
+    downloadUrl:ep.downloadUrl||""
+  }))}]:[]);
+  return {
+    ...item,id,type,title:item.title||"Untitled",vj:item.vj||"VJ Junior",
+    year:Number(item.year)||new Date().getFullYear(),ageRating:item.age||item.ageRating||"Not rated",
+    age:item.age||item.ageRating||"Not rated",genre:item.genre||"Action",
+    posterUrl:item.cover||item.posterUrl||"",cover:item.cover||item.posterUrl||"",
+    desc:item.description||item.desc||"",description:item.description||item.desc||"",
+    translated:item.translated!==false,episodesCount:Array.isArray(item.episodes)?item.episodes.length:(Number(item.episodes)||seasons.reduce((n,s)=>n+(s.episodes||[]).length,0)),
+    seasons,videoUrl:item.videoUrl||firstWatch,sourceUrl:item.sourceUrl||item.videoUrl||firstWatch,
+    downloadUrl:item.downloadLink||item.downloadUrl||"",
+    trailerUrl:item.trailerUrl||"",rating:Number(item.rating)||0,free:item.free!==false
+  };
+}
+(MOVIES||[]).forEach((item,index)=>movies.push(normalizeMJLibraryItem(item,index)));
 const ADMIN_MOVIES_KEY="mj_admin_movies";
 try{const savedAdminMovies=JSON.parse(localStorage.getItem(ADMIN_MOVIES_KEY)||"[]");savedAdminMovies.forEach(m=>movies.push({...m,trailerUrl:m.trailerUrl||""}));}catch(e){console.warn("Could not load saved admin movies",e)}
 movies.forEach(m=>{if(!Object.prototype.hasOwnProperty.call(m,"trailerUrl"))m.trailerUrl="";if(m.genre===("Translated"+" Movies"))m.genre="Non Translated Movies"});try{localStorage.setItem(ADMIN_MOVIES_KEY,JSON.stringify(movies.filter(m=>m.adminAdded)))}catch(e){}
@@ -465,6 +575,7 @@ const genres=[{name:"Action",desc:"Fast-paced hits"},{name:"Comedy",desc:"Laugh 
 
 let activeGenre="All",activeVJ="All",activeSort="popular",myList=[],currentPage="home",featuredIdx=0,paidPlan="",userName=localStorage.getItem("mj_name")||"",otherQuery="",currentUser=JSON.parse(localStorage.getItem("mj_user")||"null"),accountMode="login",currentMovieId=null,authReturnMovieId=null,viewHistory=[];
 const featuredList=[];
+featuredList.push(...movies.filter(m=>m.translated!==false).slice(0,4));
 function shortName(n){return n.replace("VJ ","").slice(0,2).toUpperCase()}
 function isSaved(id){return myList.includes(id)}
 function toggleSave(id,ev){if(ev)ev.stopPropagation();myList=isSaved(id)?myList.filter(x=>x!==id):[...myList,id];localStorage.setItem("mj_mylist",JSON.stringify(myList));renderAll()}
@@ -523,9 +634,9 @@ setInterval(()=>{if(featuredList.length&&document.getElementById("page-home").cl
 let adminUnlocked=false,adminEntryAllowed=false;
 function stopInlineMovie(){clearTimeout(mjInlineHideTimer);if(mjInlineVideo)clearTimeout(mjInlineVideo._mjDriveTimer);mjInlineVideo=null;let box=document.getElementById("detailTrailerPlayer");if(!box)return;box.querySelectorAll("video").forEach(v=>{try{v.pause();v.removeAttribute("src");v.load()}catch(e){}});box.querySelectorAll("iframe").forEach(f=>{try{f.src="about:blank"}catch(e){}})}
 function lockAdminBase(){adminUnlocked=false;adminEntryAllowed=false;try{localStorage.removeItem("mj_admin_logged_in")}catch(e){}}
-function showPageBase(p,fromBack){if(p!=="detail")setMJPageSEO(null);if((p==="admin-login"&&!adminEntryAllowed)||(p==="admin"&&!adminUnlocked)){p="home"}if(p!=="detail")stopInlineMovie();if((currentPage==="admin"||currentPage==="admin-login")&&p!=="admin"&&p!=="admin-login")lockAdmin();if(p==="admin-login")adminEntryAllowed=false;if(!fromBack&&p!==currentPage&&p!=="admin"&&p!=="admin-login")history.pushState({page:p},"","#"+p);currentPage=p;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));let el=document.getElementById("page-"+p);if(el)el.classList.add("active");document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("mobileNav").style.display="none";if(p==="profile")updateAccountUI();window.scrollTo(0,0)}
+function showPageBase(p,fromBack){if((p==="admin-login"&&!adminEntryAllowed)||(p==="admin"&&!adminUnlocked)){p="home"}if(p!=="detail")stopInlineMovie();if((currentPage==="admin"||currentPage==="admin-login")&&p!=="admin"&&p!=="admin-login")lockAdmin();if(p==="admin-login")adminEntryAllowed=false;if(!fromBack&&p!==currentPage&&p!=="admin"&&p!=="admin-login")history.pushState({page:p},"","#"+p);currentPage=p;document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));let el=document.getElementById("page-"+p);if(el)el.classList.add("active");document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("mobileNav").style.display="none";if(p==="profile")updateAccountUI();window.scrollTo(0,0)}
 window.addEventListener("popstate",e=>{let p=(e.state&&e.state.page)||location.hash.replace("#","")||"home";showPage(p,true)});
-if(location.hash){showPage(location.hash.replace("#",""),true)}else{history.replaceState({page:"home"},"","#home")}
+if(location.hash){showPage(location.hash.replace("#",""),true)}else if(!location.search){history.replaceState({page:"home"},"","#home")}else{history.replaceState({page:"home"},"",location.pathname+location.search)}
 function clearVJFilter(btn){activeVJ="All";document.querySelectorAll(".vj-chip").forEach(c=>c.classList.remove("active"));btn.classList.add("active");renderAll();showPage("movies")}
 function filterByVJ(v,btn){activeVJ=v;if(btn){document.querySelectorAll(".vj-chip").forEach(c=>c.classList.remove("active"));btn.classList.add("active")}renderAll();showPage("movies")}
 function filterByGenre(g){activeGenre=g;document.querySelectorAll("#genreFilters .chip").forEach(c=>c.classList.toggle("active",c.dataset.genre===g));renderAll();showPage("movies")}
@@ -637,15 +748,7 @@ function inlinePlayerSettings(){let p=document.getElementById("mjInlineSettings"
 function inlinePlayerCC(){let v=mjInlineVideo;if(!v||!v.textTracks||!v.textTracks.length)return;let tracks=Array.from(v.textTracks),enabled=tracks.some(t=>t.mode==="showing");tracks.forEach(t=>t.mode=enabled?"disabled":"showing");let b=document.getElementById("mjInlineCC");if(b)b.style.color=enabled?"#fff":"#1db954"}
 function inlinePlayerFullscreen(){let stage=document.querySelector("#detailTrailerPlayer .trailer-frame")||document.getElementById("detailTrailerPlayer"),fn=stage&&(stage.requestFullscreen||stage.webkitRequestFullscreen);if(fn)fn.call(stage);else toast("Fullscreen is not supported by this browser.")}
 
-function setMJPageSEO(movie){
- const title=movie?`${String(movie.title||'').trim()} - Luganda Translated - ${String(movie.vj||'').trim()} | MJ STREAMS`:'MJ STREAMS - Luganda Translated Movies | VJ Junior, VJ Jingo';
- const description=movie?`${String(movie.title||'').trim()} - Luganda Translated by ${String(movie.vj||'').trim()}. Watch and Download Luganda Translated Movies on MJ STREAMS.`:'Watch and Download Luganda Translated Movies - Action, Nigerian, Indian, Korean Movies Translated in Luganda';
- document.title=title;
- const set=(selector,value)=>{let el=document.querySelector(selector);if(el)el.setAttribute('content',value)};
- set('meta[name="description"]',description);set('meta[property="og:title"]',title);set('meta[property="og:description"]',description);set('meta[name="twitter:title"]',title);set('meta[name="twitter:description"]',description);
- const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href='https://mjstreams.web.app/';
-}
-function openMovieBase(id,scrollTrailer=false){let m=movies.find(x=>x.id===id);if(!m)return;setMJPageSEO(m);stopInlineMovie();currentMovieId=id;viewHistory=[id,...viewHistory.filter(x=>x!==id)].slice(0,30);localStorage.setItem("mj_history",JSON.stringify(viewHistory));document.getElementById("detailBreadcrumbVJ").textContent=m.translated?(m.vj||"Other VJ"):"Non-Translated";document.getElementById("detailBreadcrumbTitle").textContent=m.title;document.getElementById("detailTitle").textContent=m.title;document.getElementById("detailPoster").innerHTML=m.posterUrl?`<img src="${escapeHTML(m.posterUrl)}" alt="${escapeHTML(m.title)} poster">`:escapeHTML(m.art||m.title);document.getElementById("detailBadges").innerHTML=`<span>${escapeHTML(m.translated?(m.vj||"Translated"):"Original Audio")}</span><span>${escapeHTML(m.genre)}</span><span>${escapeHTML(m.year)}</span><span>★ ${escapeHTML(m.rating)}</span>${m.isNew?'<span>NEW</span>':''}`;document.getElementById("detailMeta").textContent=`Date: ${m.year} • Duration: ${m.duration||m.durationText||m.videoDuration||"Not supplied"} • Download size: ${m.size||m.downloadSize||m.fileSize||"Not supplied"} • Views: ${m.views||"—"}`;document.getElementById("detailSave").textContent=isSaved(id)?"✓ In My List":"+ Add to My List";document.getElementById("detailVJ").textContent=m.translated?(m.vj||"Other VJ"):"None - Original audio";document.getElementById("detailGenre").textContent=m.genre;document.getElementById("detailYear").textContent=m.year;document.getElementById("detailLanguage").textContent=m.translated?"Luganda (translated)":"Original audio";document.getElementById("detailDescription").textContent=m.desc||"Movie description coming soon.";renderInlineMovie(id,"trailer");document.getElementById("detailWatchFull").onclick=()=>openFullMovie(id);document.getElementById("detailDownload").onclick=()=>startDownload(id);let access=document.getElementById("detailAccess");if(m.free){access.innerHTML=`<div class="access-panel"><h3 style="color:var(--green)">FREE MOVIE</h3><p>This movie is free for everyone. No account or subscription is required.</p></div>`}else if(!currentUser){access.innerHTML=`<div class="access-panel"><h3>Premium movie - subscription required</h3><p>Sign in or create an account, then choose a subscription to watch or download the full movie. The trailer above is free.</p><div class="access-actions"><button type="button" class="btn btn-green" onclick="openCreateAccount(${id})">Create Free Account</button><button type="button" class="btn" style="border:1px solid #45454d;background:#202026" onclick="openSignIn(${id})">Sign In</button></div></div>`}else if(!paidPlan){access.innerHTML=`<div class="access-panel"><h3>Subscribe to watch this premium movie</h3><p>The trailer is free. Choose a plan to watch or download the full movie.</p><div class="plans"><div class="plan"><b>DAILY</b><h3>UGX 1,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('DAILY')">Choose</button></div><div class="plan"><b>WEEKLY</b><h3>UGX 5,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('WEEKLY')">Choose</button></div><div class="plan"><b>MONTHLY</b><h3>UGX 15,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('MONTHLY')">Choose</button></div></div></div>`}else{access.innerHTML=`<div class="access-panel"><h3 style="color:var(--green)">You are subscribed</h3><p>Your plan: ${paidPlan}. Enjoy your premium movie.</p></div>`}let related=movies.filter(x=>x.id!==id&&(x.genre===m.genre||(m.vj&&x.vj===m.vj))).slice(0,10);document.getElementById("relatedMovies").innerHTML=related.map((x,i)=>cardHTML(x,i)).join("");showPage("detail");if(scrollTrailer)setTimeout(()=>document.getElementById("detailTrailerSection").scrollIntoView({behavior:"smooth",block:"start"}),80)}
+function openMovieBase(id,scrollTrailer=false){let m=movies.find(x=>x.id===id);if(!m)return;stopInlineMovie();currentMovieId=id;viewHistory=[id,...viewHistory.filter(x=>x!==id)].slice(0,30);localStorage.setItem("mj_history",JSON.stringify(viewHistory));document.getElementById("detailBreadcrumbVJ").textContent=m.translated?(m.vj||"Other VJ"):"Non-Translated";document.getElementById("detailBreadcrumbTitle").textContent=m.title;document.getElementById("detailTitle").textContent=m.title;document.getElementById("detailPoster").innerHTML=m.posterUrl?`<img src="${escapeHTML(m.posterUrl)}" alt="${escapeHTML(m.title)} poster">`:escapeHTML(m.art||m.title);document.getElementById("detailBadges").innerHTML=`<span>${escapeHTML(m.translated?(m.vj||"Translated"):"Original Audio")}</span><span>${escapeHTML(m.genre)}</span><span>${escapeHTML(m.year)}</span><span>★ ${escapeHTML(m.rating)}</span>${m.isNew?'<span>NEW</span>':''}`;document.getElementById("detailMeta").textContent=`Date: ${m.year} • Duration: ${m.duration||m.durationText||m.videoDuration||"Not supplied"} • Download size: ${m.size||m.downloadSize||m.fileSize||"Not supplied"} • Views: ${m.views||"—"}`;document.getElementById("detailSave").textContent=isSaved(id)?"✓ In My List":"+ Add to My List";document.getElementById("detailVJ").textContent=m.translated?(m.vj||"Other VJ"):"None - Original audio";document.getElementById("detailGenre").textContent=m.genre;document.getElementById("detailYear").textContent=m.year;document.getElementById("detailLanguage").textContent=m.translated?"Luganda (translated)":"Original audio";document.getElementById("detailDescription").textContent=m.desc||"Movie description coming soon.";renderInlineMovie(id,"trailer");document.getElementById("detailWatchFull").onclick=()=>openFullMovie(id);document.getElementById("detailDownload").onclick=()=>startDownload(id);let access=document.getElementById("detailAccess");if(m.free){access.innerHTML=`<div class="access-panel"><h3 style="color:var(--green)">FREE MOVIE</h3><p>This movie is free for everyone. No account or subscription is required.</p></div>`}else if(!currentUser){access.innerHTML=`<div class="access-panel"><h3>Premium movie - subscription required</h3><p>Sign in or create an account, then choose a subscription to watch or download the full movie. The trailer above is free.</p><div class="access-actions"><button type="button" class="btn btn-green" onclick="openCreateAccount(${id})">Create Free Account</button><button type="button" class="btn" style="border:1px solid #45454d;background:#202026" onclick="openSignIn(${id})">Sign In</button></div></div>`}else if(!paidPlan){access.innerHTML=`<div class="access-panel"><h3>Subscribe to watch this premium movie</h3><p>The trailer is free. Choose a plan to watch or download the full movie.</p><div class="plans"><div class="plan"><b>DAILY</b><h3>UGX 1,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('DAILY')">Choose</button></div><div class="plan"><b>WEEKLY</b><h3>UGX 3,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('WEEKLY')">Choose</button></div><div class="plan"><b>MONTHLY</b><h3>UGX 10,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('MONTHLY')">Choose</button></div></div></div>`}else{access.innerHTML=`<div class="access-panel"><h3 style="color:var(--green)">You are subscribed</h3><p>Your plan: ${paidPlan}. Enjoy your premium movie.</p></div>`}let related=movies.filter(x=>x.id!==id&&(x.genre===m.genre||(m.vj&&x.vj===m.vj))).slice(0,10);document.getElementById("relatedMovies").innerHTML=related.map((x,i)=>cardHTML(x,i)).join("");showPage("detail");if(scrollTrailer)setTimeout(()=>document.getElementById("detailTrailerSection").scrollIntoView({behavior:"smooth",block:"start"}),80)}
 function openTrailer(id){if(currentMovieId!==id)openMovie(id);renderInlineMovie(id,"trailer");document.getElementById("detailTrailerSection").scrollIntoView({behavior:"smooth",block:"start"})}
 function openFullMovie(id){let m=movies.find(x=>x.id===id);if(!m)return;if(!m.free){if(!currentUser){openCreateAccount(id);return}if(!paidPlan){toast("Subscribe first to watch this premium movie.");return}}if(currentMovieId!==id)openMovie(id);renderInlineMovie(id,"full");}
 function stopPlayerMedia(){let root=document.getElementById("playerContent");if(!root)return;root.querySelectorAll("video").forEach(v=>{try{v.pause();v.removeAttribute("autoplay");v.removeAttribute("src");v.querySelectorAll("source").forEach(x=>x.removeAttribute("src"));v.load()}catch(e){}});root.querySelectorAll("iframe").forEach(frame=>{try{frame.src="about:blank"}catch(e){}});root.innerHTML=""}
@@ -666,8 +769,8 @@ function shareCurrentMovie(){let m=movies.find(x=>x.id===currentMovieId);if(!m)r
 let selectedPaymentMethod="MTN MoMo",selectedPlan="DAILY";
 function selectPaymentMethod(method){selectedPaymentMethod=method;document.getElementById("payMTN").classList.toggle("active",method==="MTN MoMo");document.getElementById("payAirtel").classList.toggle("active",method==="Airtel Money")}
 function choosePlan(plan){let key=String(plan).toUpperCase().includes("WEEK")?"WEEKLY":String(plan).toUpperCase().includes("MONTH")?"MONTHLY":"DAILY";beginPayment(key)}
-function beginPayment(plan){selectedPlan=plan;let amount={DAILY:"1,000",WEEKLY:"5,000",MONTHLY:"15,000"}[plan]||"1,000";document.getElementById("paymentPlanLabel").textContent=plan+" • UGX "+amount;document.getElementById("paymentPhone").value=currentUser&&currentUser.phone?currentUser.phone.replace(/^\+256/,""):"";document.getElementById("paymentMessage").textContent="";selectPaymentMethod("MTN MoMo");document.getElementById("paymentDialog").showModal()}
-function submitPaymentRequest(){let phone=document.getElementById("paymentPhone").value.replace(/\D/g,"");if(phone.startsWith("256"))phone=phone.slice(3);if(phone.length!==9){document.getElementById("paymentMessage").textContent="Enter a valid 9-digit Ugandan mobile number.";return}let amount={DAILY:"1,000",WEEKLY:"5,000",MONTHLY:"15,000"}[selectedPlan];let msg=`Hello M J STREAMS. I want the ${selectedPlan} plan (UGX ${amount}). Payment method: ${selectedPaymentMethod}. Mobile number: +256${phone}. Please send official payment instructions and confirm after verification.`;window.open("https://wa.me/256744512203?text="+encodeURIComponent(msg),"_blank");document.getElementById("paymentMessage").textContent="Your payment request is ready in WhatsApp. Your subscription will activate only after payment is verified."}
+function beginPayment(plan){selectedPlan=plan;let amount={DAILY:"1,000",WEEKLY:"3,000",MONTHLY:"10,000"}[plan]||"1,000";document.getElementById("paymentPlanLabel").textContent=plan+" • UGX "+amount;document.getElementById("paymentPhone").value=currentUser&&currentUser.phone?currentUser.phone.replace(/^\+256/,""):"";document.getElementById("paymentMessage").textContent="";selectPaymentMethod("MTN MoMo");document.getElementById("paymentDialog").showModal()}
+function submitPaymentRequest(){let phone=document.getElementById("paymentPhone").value.replace(/\D/g,"");if(phone.startsWith("256"))phone=phone.slice(3);if(phone.length!==9){document.getElementById("paymentMessage").textContent="Enter a valid 9-digit Ugandan mobile number.";return}let amount={DAILY:"1,000",WEEKLY:"3,000",MONTHLY:"10,000"}[selectedPlan];let msg=`Hello M J STREAMS. I want the ${selectedPlan} plan (UGX ${amount}). Payment method: ${selectedPaymentMethod}. Mobile number: +256${phone}. Please send official payment instructions and confirm after verification.`;window.open("https://wa.me/256744512203?text="+encodeURIComponent(msg),"_blank");document.getElementById("paymentMessage").textContent="Your payment request is ready in WhatsApp. Your subscription will activate only after payment is verified."}
 function toast(message){let t=document.getElementById("mjToast");if(!t){t=document.createElement("div");t.id="mjToast";t.style.cssText="position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:9999;background:#15151a;border:1px solid #444;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;max-width:90%;text-align:center";document.body.appendChild(t)}t.textContent=message;t.style.display="block";clearTimeout(window.mjToastTimer);window.mjToastTimer=setTimeout(()=>t.style.display="none",2600)}
 function choosePlan(plan){window.open("https://wa.me/256744512203?text="+encodeURIComponent("Hi M J STREAMS, I want to subscribe: "+plan+" - I will pay with Airtel Money. Please activate me."),"_blank")}
 function markPaid(plan){toast("Subscriptions can only be activated after payment is verified by M J STREAMS support.")}
@@ -738,7 +841,7 @@ function deleteSeriesEpisode(id,si,ei){let s=movies.find(x=>x.id===id);if(!s)ret
 function deleteAdminSeries(id){let s=movies.find(x=>x.id===id&&x.type==='Series');if(!s)return;adminDeleteConfirm('series '+s.title,()=>{let i=movies.findIndex(x=>x.id===id);if(i>=0)movies.splice(i,1);persistAdminMovies();renderAll();renderAdminSeries()})}
 function openMovie(id,scrollTrailer=false){let m=movies.find(x=>x.id===id);if(m&&m.type==='Series')return openSeries(id);return openMovieBase(id,scrollTrailer)}
 
-function openSeries(id){let s=movies.find(x=>x.id===id&&x.type==='Series');if(!s)return;setMJPageSEO(s);window.__mjOriginalOpenMovie(id);setMJPageSEO(s);document.getElementById('detailTitle').textContent=s.title;document.getElementById('detailDescription').textContent=s.desc||'Series description';document.getElementById('detailVJ').textContent=s.vj;document.getElementById('detailLanguage').textContent='TV Series • '+(s.seriesStatus||'Ongoing');let access=document.getElementById('detailAccess');access.innerHTML=`<div class="access-panel"><h3>TV SERIES • ${escapeHTML(s.seriesStatus||'Ongoing')}</h3><p>Select a season and episode below to start watching.</p></div>`;let related=document.getElementById('relatedMovies');related.innerHTML=seriesEpisodeMarkup(s,0);showPage('detail');}
+function openSeries(id){let s=movies.find(x=>x.id===id&&x.type==='Series');if(!s)return;window.__mjOriginalOpenMovie(id);document.getElementById('detailTitle').textContent=s.title;document.getElementById('detailDescription').textContent=s.desc||'Series description';document.getElementById('detailVJ').textContent=s.vj;document.getElementById('detailLanguage').textContent='TV Series • '+(s.seriesStatus||'Ongoing');let access=document.getElementById('detailAccess');access.innerHTML=`<div class="access-panel"><h3>TV SERIES • ${escapeHTML(s.seriesStatus||'Ongoing')}</h3><p>Select a season and episode below to start watching.</p></div>`;let related=document.getElementById('relatedMovies');related.innerHTML=seriesEpisodeMarkup(s,0);showPage('detail');}
 function seriesEpisodeMarkup(s,seasonIndex){let seasons=s.seasons||[];if(!seasons.length)return '<p style="color:#aaa;padding:14px">No seasons or episodes have been added yet.</p>';let sea=seasons[seasonIndex]||seasons[0];return `<div class="trailer-section"><h2>SEASONS & EPISODES</h2><div class="admin-actions">${seasons.map((x,i)=>`<button type="button" class="btn ${i===seasonIndex?'btn-red':''}" onclick="showSeriesSeason(${s.id},${i})">Season ${i+1}</button>`).join('')}</div><div style="margin-top:14px">${(sea.episodes||[]).slice().sort((a,b)=>a.number-b.number).map((ep,i)=>`<div class="admin-movie-row"><div><b>Episode ${ep.number}: ${escapeHTML(ep.title)}</b><small>${escapeHTML(ep.duration||'')}</small></div><button type="button" class="btn btn-red" onclick="playSeriesEpisode(${s.id},${seasonIndex},${i})">▶ PLAY</button></div>`).join('')||'<p style="color:#aaa">No episodes in this season yet.</p>'}</div></div>`}
 function showSeriesSeason(id,si){let s=movies.find(x=>x.id===id);if(s)document.getElementById('relatedMovies').innerHTML=seriesEpisodeMarkup(s,si)}
 function playSeriesEpisode(id,si,ei){let s=movies.find(x=>x.id===id&&x.type==='Series'),ep=s&&s.seasons[si]&&s.seasons[si].episodes[ei];if(!ep)return;mjCurrentEpisode={id,si,ei};s.videoUrl=ep.videoUrl;s.downloadUrl=ep.downloadUrl;renderInlineMovie(id,'full');let status=document.querySelector('#detailTrailerPlayer .mj-inline-status');if(status)status.textContent=`NOW PLAYING - Season ${si+1} Episode ${ep.number}`;let next=s.seasons.flatMap((sea,sidx)=>(sea.episodes||[]).map((x,eidx)=>({si:sidx,ei:eidx,ep:x})));let idx=next.findIndex(x=>x.si===si&&x.ei===ei),n=next[idx+1];if(n){let box=document.getElementById('detailTrailerPlayer');let b=document.createElement('button');b.className='btn btn-red';b.textContent='NEXT EPISODE';b.style.cssText='position:absolute;right:14px;top:52px;z-index:5';b.onclick=()=>playSeriesEpisode(id,n.si,n.ei);box.appendChild(b);let v=box.querySelector('video');if(v)v.addEventListener('ended',()=>b.click(),{once:true})}let dl=document.getElementById('detailDownload');if(dl)dl.onclick=()=>{let a=document.createElement('a');a.href=ep.downloadUrl||ep.videoUrl;a.target='_blank';a.rel='noopener';a.click()};}
@@ -774,7 +877,7 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
   window.stopLivePlayback=function(){let v=document.getElementById('liveVideo');if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v.style.display='none'}let f=document.getElementById('liveFrame');if(f)f.src='about:blank';let fw=document.getElementById('liveFrameWrap');if(fw)fw.style.display='none';if(window.mjLiveHls){try{window.mjLiveHls.destroy()}catch(e){}window.mjLiveHls=null}let load=document.getElementById('livePlayerLoading');if(load)load.style.display='';let msg=document.getElementById('livePlayerMessage');if(msg){msg.style.display='none';msg.textContent=''}let ext=document.getElementById('liveOpenExternal');if(ext)ext.style.display='none'};
   function showMessage(msg){stopLivePlayback();let l=document.getElementById('livePlayerLoading');if(l)l.style.display='none';let m=document.getElementById('livePlayerMessage');if(m){m.textContent=msg;m.style.display='block'}}
   function youtubeId(url){try{let u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||((u.pathname.match(/\/live\/([^/?]+)/)||u.pathname.match(/\/embed\/([^/?]+)/)||[])[1]||'')}catch(e){}return ''}
-  window.openTV=function(name){let c=channelByName(name);if(!c)return;window.stopLivePlayback();if(!c.isFree){if(typeof openMJModal==='function')openMJModal('Plan required','This channel needs a Plan. Choose Daily 1,000 / Weekly 5,000 / Monthly 15,000. Payment is available through MTN MoMo or Airtel Money.',()=>showPage('subscribe'),'VIEW PLANS','CANCEL');else if(typeof showPage==='function')showPage('subscribe');return}
+  window.openTV=function(name){let c=channelByName(name);if(!c)return;window.stopLivePlayback();if(!c.isFree){if(typeof openMJModal==='function')openMJModal('Plan required','This channel needs a Plan. Choose Daily 1,000 / Weekly 3,000 / Monthly 10,000. Payment is available through MTN MoMo or Airtel Money.',()=>showPage('subscribe'),'VIEW PLANS','CANCEL');else if(typeof showPage==='function')showPage('subscribe');return}
     document.getElementById('livePlayerTitle').textContent=c.name;document.getElementById('livePlayerCategory').textContent=c.category||c.desc||'LIVE TV';document.getElementById('livePlayerBadge').textContent='● LIVE';showPage('live-player');
     const url=(c.streamUrl||'').trim();if(!url){showMessage('Stream not added yet. Admin: Add Stream URL for this channel in Admin > LIVE TV CHANNELS');return}
     const type=String(c.type||'HLS').toUpperCase();const frame=document.getElementById('liveFrame');const frameWrap=document.getElementById('liveFrameWrap');
@@ -886,7 +989,7 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
  window.saveMJBanner=function(){let file=$('#mjBannerFile').files[0],url=$('#mjBannerUrl').value.trim();let save=src=>{try{localStorage.setItem(BANNER_KEY,src);applyBanner(src);bannerPreview(src);$('#mjBannerMsg').textContent='Home banner saved.'}catch(e){$('#mjBannerMsg').textContent='Image is too large for browser storage. Use a hosted image URL.'}};if(file){let img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,1600/img.width,900/img.height);c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);save(c.toDataURL('image/jpeg',.78))};img.onerror=()=>$('#mjBannerMsg').textContent='Could not read this image.';img.src=u}else if(url)save(url);else $('#mjBannerMsg').textContent='Paste an image URL or choose an image first.'};
  window.removeMJBanner=function(){localStorage.removeItem(BANNER_KEY);$('#mjBannerUrl').value='';$('#mjBannerFile').value='';applyBanner('');bannerPreview('');$('#mjBannerMsg').textContent='Home banner removed.'};
  // Settings are editable and persisted locally; current public plan values remain in sync with the stated defaults.
- settingsPage.innerHTML=`<div class="admin-panel"><h2>SUBSCRIPTION PRICES</h2><div class="admin-setting-grid"><div><label>Daily (UGX)</label><input id="mjPriceDaily" type="number" min="0" value="1000" readonly></div><div><label>Weekly (UGX)</label><input id="mjPriceWeekly" type="number" min="0" value="3000" readonly></div><div><label>Monthly (UGX)</label><input id="mjPriceMonthly" type="number" min="0" value="10000" readonly></div><div><label>Payment Methods</label><input value="MTN MoMo + Airtel Money only" readonly></div><div><label>Footer Tagline</label><input value="Translated Movies" readonly></div></div><p id="mjSettingsMsg" class="form-note">Current checkout configuration: Daily UGX 1,000 • Weekly UGX 5,000 • Monthly UGX 15,000. Payment methods: MTN MoMo and Airtel Money only. Footer tagline: Translated Movies.</p></div>`;
+ settingsPage.innerHTML=`<div class="admin-panel"><h2>SUBSCRIPTION PRICES</h2><div class="admin-setting-grid"><div><label>Daily (UGX)</label><input id="mjPriceDaily" type="number" min="0" value="1000" readonly></div><div><label>Weekly (UGX)</label><input id="mjPriceWeekly" type="number" min="0" value="3000" readonly></div><div><label>Monthly (UGX)</label><input id="mjPriceMonthly" type="number" min="0" value="10000" readonly></div><div><label>Payment Methods</label><input value="MTN MoMo + Airtel Money only" readonly></div><div><label>Footer Tagline</label><input value="Translated Movies" readonly></div></div><p id="mjSettingsMsg" class="form-note">Current checkout configuration: Daily UGX 1,000 • Weekly UGX 3,000 • Monthly UGX 10,000. Payment methods: MTN MoMo and Airtel Money only. Footer tagline: Translated Movies.</p></div>`;
  const SETTINGS_KEY='mj_streams_admin_settings_v1';try{let st=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');['Daily','Weekly','Monthly'].forEach(k=>{let e=$('#mjPrice'+k);if(e&&st[k.toLowerCase()]!=null)e.value=st[k.toLowerCase()]})}catch(e){}
  window.saveMJSettings=function(){let st={daily:Number($('#mjPriceDaily').value)||1000,weekly:Number($('#mjPriceWeekly').value)||3000,monthly:Number($('#mjPriceMonthly').value)||10000,paymentMethods:['MTN MoMo','Airtel Money'],footerTagline:'Translated Movies'};localStorage.setItem(SETTINGS_KEY,JSON.stringify(st));$('#mjSettingsMsg').textContent='Settings saved on this device. Public checkout text still uses the current site defaults until its pricing display is connected to these settings.'};
  // Wrap all old content into the six sections. Start with Dashboard, never one endless page.
@@ -915,7 +1018,7 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
  // Make the Live TV page keep its player inline above its channel cards.
  const playerPage=$('#page-live-player'),livePage=$('#page-livetv');if(playerPage&&livePage){let section=playerPage.querySelector('.section');if(section){section.id='mjInlineLivePlayerSection';section.style.display='none';livePage.insertBefore(section,livePage.firstChild);}}
  const oldStop=window.stopLivePlayback;const oldShowPage=window.showPage;window.showPage=function(p,fromBack){let sec=$('#mjInlineLivePlayerSection');if(p!=='livetv'&&sec&&sec.style.display==='block'){if(oldStop)oldStop();sec.style.display='none'}return oldShowPage(p,fromBack)};window.closeLivePlayer=function(){if(oldStop)oldStop();let sec=$('#mjInlineLivePlayerSection');if(sec)sec.style.display='none';showPage('livetv')};
- window.openTV=function(name){let c=channels.find(x=>x.name===name);if(!c)return;if(!c.isFree){openMJModal('Plan required','This channel requires a plan. Daily UGX 1,000 • Weekly UGX 5,000 • Monthly UGX 15,000. Pay with MTN MoMo or Airtel Money.',()=>showPage('subscribe'),'VIEW PLANS','CANCEL');return}if(oldStop)oldStop();let sec=$('#mjInlineLivePlayerSection');if(sec)sec.style.display='block';showPage('livetv');$('#livePlayerTitle').textContent=c.name;$('#livePlayerCategory').textContent=c.category||c.desc||'LIVE TV';$('#livePlayerBadge').textContent='● LIVE';let url=(c.streamUrl||'').trim(),type=String(c.type||'HLS').toUpperCase(),frame=$('#liveFrame'),wrap=$('#liveFrameWrap'),video=$('#liveVideo'),load=$('#livePlayerLoading'),msg=$('#livePlayerMessage');if(msg){msg.style.display='none';msg.textContent=''}if(!url){if(load)load.style.display='none';if(msg){msg.textContent='Stream not added yet. Admin: Add Stream URL in Admin > LIVE TV CHANNELS';msg.style.display='block'}sec&&sec.scrollIntoView({behavior:'smooth'});return}if(type==='YOUTUBE LIVE'||/youtube\.com|youtu\.be/i.test(url)){let id=ytId(url);let src=id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&modestbranding=1&autoplay=1':(/youtube\.com\/@ubctvuganda/i.test(url)?'https://www.youtube-nocookie.com/embed/live_stream?channel=UCvTflPL_YBQdrHcKFI5xdYg&autoplay=1&rel=0&modestbranding=1':url.replace(/\/$/,'')+'/live');frame.src=src;wrap.style.display='block';video.style.display='none';if(load)load.style.display='none'}else if(type==='WEBSITE'){frame.src=url;wrap.style.display='block';video.style.display='none';if(load)load.style.display='none';let ext=$('#liveOpenExternal');if(!ext){ext=document.createElement('a');ext.id='liveOpenExternal';ext.className='btn';ext.target='_blank';ext.rel='noopener';ext.style.cssText='display:inline-flex;margin-top:10px;border:1px solid #444';sec.querySelector('.section').appendChild(ext)}ext.href=url;ext.textContent='OPEN CHANNEL IN BROWSER ↗';ext.style.display='inline-flex'}else{wrap.style.display='none';video.style.display='block';video.src=url;video.load();if(window.Hls&&Hls.isSupported()){if(window.mjLiveHls)window.mjLiveHls.destroy();window.mjLiveHls=new Hls({enableWorker:true,lowLatencyMode:true});window.mjLiveHls.loadSource(url);window.mjLiveHls.attachMedia(video);window.mjLiveHls.on(Hls.Events.MANIFEST_PARSED,()=>{if(load)load.style.display='none';video.play().catch(()=>{})});window.mjLiveHls.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal){if(load)load.style.display='none';if(msg){msg.textContent='This channel is offline right now. Tap Refresh to try again.';msg.style.display='block'}}})}else if(video.canPlayType('application/vnd.apple.mpegurl')){video.addEventListener('loadedmetadata',()=>{if(load)load.style.display='none';video.play().catch(()=>{})},{once:true});video.addEventListener('error',()=>{if(load)load.style.display='none';if(msg){msg.textContent='This channel is offline right now. Tap Refresh to try again.';msg.style.display='block'}},{once:true})}else{if(load)load.style.display='none';if(msg){msg.textContent='This channel is offline right now. Tap Refresh to try again.';msg.style.display='block'}}}sec&&sec.scrollIntoView({behavior:'smooth',block:'start'})};
+ window.openTV=function(name){let c=channels.find(x=>x.name===name);if(!c)return;if(!c.isFree){openMJModal('Plan required','This channel requires a plan. Daily UGX 1,000 • Weekly UGX 3,000 • Monthly UGX 10,000. Pay with MTN MoMo or Airtel Money.',()=>showPage('subscribe'),'VIEW PLANS','CANCEL');return}if(oldStop)oldStop();let sec=$('#mjInlineLivePlayerSection');if(sec)sec.style.display='block';showPage('livetv');$('#livePlayerTitle').textContent=c.name;$('#livePlayerCategory').textContent=c.category||c.desc||'LIVE TV';$('#livePlayerBadge').textContent='● LIVE';let url=(c.streamUrl||'').trim(),type=String(c.type||'HLS').toUpperCase(),frame=$('#liveFrame'),wrap=$('#liveFrameWrap'),video=$('#liveVideo'),load=$('#livePlayerLoading'),msg=$('#livePlayerMessage');if(msg){msg.style.display='none';msg.textContent=''}if(!url){if(load)load.style.display='none';if(msg){msg.textContent='Stream not added yet. Admin: Add Stream URL in Admin > LIVE TV CHANNELS';msg.style.display='block'}sec&&sec.scrollIntoView({behavior:'smooth'});return}if(type==='YOUTUBE LIVE'||/youtube\.com|youtu\.be/i.test(url)){let id=ytId(url);let src=id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&modestbranding=1&autoplay=1':(/youtube\.com\/@ubctvuganda/i.test(url)?'https://www.youtube-nocookie.com/embed/live_stream?channel=UCvTflPL_YBQdrHcKFI5xdYg&autoplay=1&rel=0&modestbranding=1':url.replace(/\/$/,'')+'/live');frame.src=src;wrap.style.display='block';video.style.display='none';if(load)load.style.display='none'}else if(type==='WEBSITE'){frame.src=url;wrap.style.display='block';video.style.display='none';if(load)load.style.display='none';let ext=$('#liveOpenExternal');if(!ext){ext=document.createElement('a');ext.id='liveOpenExternal';ext.className='btn';ext.target='_blank';ext.rel='noopener';ext.style.cssText='display:inline-flex;margin-top:10px;border:1px solid #444';sec.querySelector('.section').appendChild(ext)}ext.href=url;ext.textContent='OPEN CHANNEL IN BROWSER ↗';ext.style.display='inline-flex'}else{wrap.style.display='none';video.style.display='block';video.src=url;video.load();if(window.Hls&&Hls.isSupported()){if(window.mjLiveHls)window.mjLiveHls.destroy();window.mjLiveHls=new Hls({enableWorker:true,lowLatencyMode:true});window.mjLiveHls.loadSource(url);window.mjLiveHls.attachMedia(video);window.mjLiveHls.on(Hls.Events.MANIFEST_PARSED,()=>{if(load)load.style.display='none';video.play().catch(()=>{})});window.mjLiveHls.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal){if(load)load.style.display='none';if(msg){msg.textContent='This channel is offline right now. Tap Refresh to try again.';msg.style.display='block'}}})}else if(video.canPlayType('application/vnd.apple.mpegurl')){video.addEventListener('loadedmetadata',()=>{if(load)load.style.display='none';video.play().catch(()=>{})},{once:true});video.addEventListener('error',()=>{if(load)load.style.display='none';if(msg){msg.textContent='This channel is offline right now. Tap Refresh to try again.';msg.style.display='block'}},{once:true})}else{if(load)load.style.display='none';if(msg){msg.textContent='This channel is offline right now. Tap Refresh to try again.';msg.style.display='block'}}}sec&&sec.scrollIntoView({behavior:'smooth',block:'start'})};
  // Refresh Playlist re-imports; test button and import controls remain available in Live TV tab.
 })();
 </script>
@@ -1372,56 +1475,8 @@ window.submitAdminMovieUpload = function () {
 </script>
 
 
-<script id="mj-streams-backend-bridge">
-/* MJ STREAMS backend bridge. Served as an inline script by the prepared index.html. */
-(function(){
-  const API = window.MJ_API_BASE || location.origin;
-  const key='mj_api_token_v1', adminKey='mj_admin_token_v1';
-  const getToken=()=>localStorage.getItem(key)||'';
-  const getAdmin=()=>localStorage.getItem(adminKey)||getToken();
-  async function api(path,opts={}){
-    const headers={'Content-Type':'application/json',...(opts.headers||{})};
-    const token=opts.admin?getAdmin():getToken(); if(token)headers.Authorization='Bearer '+token;
-    const r=await fetch(API+path,{...opts,headers,body:opts.body&&typeof opts.body!=='string'?JSON.stringify(opts.body):opts.body});
-    const data=await r.json().catch(()=>({})); if(!r.ok)throw new Error(data.error||'Request failed.'); return data;
-  }
-  window.MJBackend={api};
-  function setUser(data){localStorage.setItem(key,data.token);window.currentUser=data.user;try{currentUser=data.user}catch(e){};const sub=data.subscription;if(sub&&new Date(sub.expires_at)>new Date()){window.paidPlan=sub.plan;try{paidPlan=sub.plan}catch(e){}}else{window.paidPlan=null;try{paidPlan=null}catch(e){}};if(typeof updateAccountUI==='function')updateAccountUI();if(d.subscription){const exp=document.getElementById('profileExpiry'),plan=document.getElementById('profilePlan');if(exp)exp.textContent=new Date(d.subscription.expires_at).toLocaleString();if(plan)plan.textContent=d.subscription.plan+' (Watch + Download)';}}
-  window.submitAccount=async function(e){e.preventDefault();const msg=document.getElementById('accountMessage');msg.textContent='Please wait…';try{const mode=window.accountMode||(()=>{try{return accountMode}catch(e){return 'login'}})();const phone=document.getElementById('accountPhone').value.trim();const password=document.getElementById('accountPassword').value;let data;if(mode==='register'){const name=document.getElementById('accountName').value.trim();data=await api('/api/auth/register',{method:'POST',body:{name,phone,password,email:document.getElementById('accountEmail').value.trim()}})}else{data=await api('/api/auth/login',{method:'POST',body:{phone,password}})}setUser(data);msg.textContent='Welcome, '+data.user.name+'.';if(typeof showPage==='function')showPage('profile');}catch(err){msg.textContent=err.message;}};
-  window.logoutUser=function(){localStorage.removeItem(key);try{currentUser=null;paidPlan=null}catch(e){};window.currentUser=null;window.paidPlan=null;if(typeof updateAccountUI==='function')updateAccountUI();if(typeof showPage==='function')showPage('home')};
-  // Phone is the login identifier; email is optional. Remove the preview's email-required constraint.
-  const email=document.getElementById('accountEmail');if(email){email.required=false;email.placeholder='Email (optional)';}
-  const phone=document.getElementById('accountPhone');if(phone)phone.required=true;
-  const pass=document.getElementById('accountPassword');if(pass){pass.minLength=8;pass.placeholder='At least 8 characters';}
 
-  const amounts={DAILY:1000,WEEKLY:5000,MONTHLY:15000};
-  window.beginPayment=function(plan){window.selectedPlan=String(plan).toUpperCase();try{selectedPlan=window.selectedPlan}catch(e){};const p=window.selectedPlan;document.getElementById('paymentPlanLabel').textContent=p+' • UGX '+amounts[p].toLocaleString('en-US');document.getElementById('paymentPhone').value=(window.currentUser?.phone||'').replace(/^\+?256/,'').replace(/^0/,'');document.getElementById('paymentMessage').textContent='';if(!getToken()){toast('Please sign in before subscribing.');if(typeof showPage==='function')showPage('account');return;}document.getElementById('paymentDialog').showModal();};
-  window.submitPaymentRequest=async function(){const message=document.getElementById('paymentMessage');const raw=document.getElementById('paymentPhone').value;const plan=window.selectedPlan||(()=>{try{return selectedPlan}catch(e){return 'DAILY'}})();const method=(document.getElementById('payAirtel').classList.contains('active'))?'AIRTEL':'MTN';message.textContent='Connecting to Flutterwave…';try{const result=await api('/api/payments/initiate',{method:'POST',body:{plan,network:method,phone:raw}});if(result.redirect){message.textContent='Opening secure payment authorization…';location.href=result.redirect;}else{message.textContent='Payment request sent. Approve it on your phone. Waiting for confirmation…';pollPayment(result.tx_ref,message);}}catch(e){message.textContent=e.message;}};
-  async function pollPayment(ref,node){for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,5000));try{const d=await api('/api/payments/status/'+encodeURIComponent(ref));if(d.payment.status==='successful'){node.textContent='Payment confirmed. Your plan is active.';if(typeof showPage==='function')showPage('profile');return;}}catch(e){node.textContent=e.message;return;}}node.textContent='Payment is still pending. Your plan activates automatically when Flutterwave confirms it.';}
-  // Flutterwave returns transaction_id + tx_ref. Always verify server-side.
-  const qs=new URLSearchParams(location.search);if(qs.get('transaction_id')&&qs.get('tx_ref')&&getToken()){api('/api/payments/verify',{method:'POST',body:{transaction_id:qs.get('transaction_id'),tx_ref:qs.get('tx_ref')}}).then(d=>{if(d.verified){toast('Payment verified. Subscription activated.');location.replace(location.pathname+'#profile');}}).catch(e=>toast(e.message));}
 
-  // The admin phone is fixed in Render environment settings; the admin enters only the password in this legacy login screen.
-  window.adminLogin=async function(e){e.preventDefault();const err=document.getElementById('adminLoginError');try{const d=await api('/api/admin/login',{method:'POST',body:{phone:document.getElementById('adminPhone')?.value.trim(),password:document.getElementById('adminPassword').value}});localStorage.setItem(adminKey,d.token);window.adminUnlocked=true;try{adminUnlocked=true}catch(x){};err.textContent='';if(typeof showPage==='function')showPage('admin');await loadAdminData();return false;}catch(x){err.textContent=x.message;return false;}};
-  async function loadAdminData(){try{const [u,p,s]=await Promise.all([api('/api/admin/users',{admin:true}),api('/api/admin/payments',{admin:true}),api('/api/admin/settings',{admin:true})]);let host=document.getElementById('mjBackendAdminData');if(!host){host=document.createElement('section');host.id='mjBackendAdminData';host.className='admin-panel';document.querySelector('#page-admin .admin-page')?.prepend(host);}host.innerHTML='<h2>BACKEND USERS & PAYMENTS</h2><p>Registered users: '+u.users.length+' · Payments: '+p.payments.length+'</p><h3>Recent payments</h3>'+p.payments.slice(0,30).map(x=>'<div class="admin-movie-row"><div><b>'+esc(x.name)+'</b><small>'+esc(x.phone)+' · '+esc(x.plan)+' · UGX '+Number(x.amount).toLocaleString()+' · '+esc(x.status)+'</small></div></div>').join('')+'<h3>Merchant contact numbers</h3><label>Airtel Money number</label><input id="mjAirtelReceiving" class="input" value="'+esc(s.settings.airtelReceivingPhone||'')+'"><label>MTN MoMo number</label><input id="mjMtnReceiving" class="input" value="'+esc(s.settings.mtnReceivingPhone||'')+'"><button type="button" class="btn btn-red" id="mjSaveReceiving">SAVE RECEIVING DETAILS</button><p class="form-note">These are saved as contact details. Actual Flutterwave settlement destinations are configured in your Flutterwave merchant account.</p>';host.querySelectorAll('[data-activate]').forEach(b=>b.onclick=async()=>{try{await api('/api/admin/users/'+b.dataset.activate+'/subscription',{method:'POST',admin:true,body:{action:'activate',plan:'DAILY'}});toast('Daily plan activated.');loadAdminData()}catch(e){toast(e.message)}});host.querySelectorAll('[data-deactivate]').forEach(b=>b.onclick=async()=>{try{await api('/api/admin/users/'+b.dataset.deactivate+'/subscription',{method:'POST',admin:true,body:{action:'deactivate'}});toast('Subscription deactivated.');loadAdminData()}catch(e){toast(e.message)}});document.getElementById('mjSaveReceiving').onclick=async()=>{try{await api('/api/admin/settings',{method:'PUT',admin:true,body:{airtelReceivingPhone:document.getElementById('mjAirtelReceiving').value,mtnReceivingPhone:document.getElementById('mjMtnReceiving').value}});toast('Receiving details saved.');}catch(e){toast(e.message)}};}catch(e){toast('Admin data: '+e.message)}}
-  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  // Persist movies created or edited with the existing Admin form to the backend catalogue.
-  const originalSaveMovie=window.saveAdminMovie;
-  if(typeof originalSaveMovie==='function')window.saveAdminMovie=function(e){const title=document.getElementById('admTitle')?.value?.trim();const result=originalSaveMovie(e);(async()=>{try{let m=null;for(let i=0;i<12&&!m;i++){await new Promise(r=>setTimeout(r,500));m=movies.find(x=>x.adminAdded&&x.title===title)}if(m){await api('/api/admin/movies',{method:'POST',admin:true,body:m});toast('Movie saved to the online catalogue.');}}catch(err){toast('Local save succeeded, but online sync failed: '+err.message)}})();return result;};
-  const originalDeleteMovie=window.deleteAdminMovie;
-  if(typeof originalDeleteMovie==='function')window.deleteAdminMovie=function(id){const result=originalDeleteMovie(id);let checks=0;const timer=setInterval(()=>{checks++;if(!movies.some(x=>String(x.id)===String(id))){clearInterval(timer);api('/api/admin/movies/'+encodeURIComponent(id),{method:'DELETE',admin:true}).catch(e=>toast('Online delete failed: '+e.message));}else if(checks>60){clearInterval(timer);}},500);return result;};
-  // Restore the signed-in session after a page refresh.
-  async function restoreSession(){if(!getToken())return;try{const d=await api('/api/account');window.currentUser=d.user;try{currentUser=d.user;paidPlan=d.subscription&&new Date(d.subscription.expires_at)>new Date()?d.subscription.plan:null}catch(e){};if(typeof updateAccountUI==='function')updateAccountUI();if(d.subscription){const exp=document.getElementById('profileExpiry'),plan=document.getElementById('profilePlan');if(exp)exp.textContent=new Date(d.subscription.expires_at).toLocaleString();if(plan)plan.textContent=d.subscription.plan+' (Watch + Download)';}}catch(e){localStorage.removeItem(key);}}
-  // Load server-managed movie catalogue. The site's existing renderer and card styles remain in place.
-  async function loadMovies(){try{const d=await api('/api/movies');if(Array.isArray(d.movies)&&d.movies.length){for(const m of d.movies){if(!movies.some(x=>String(x.id)===String(m.id)))movies.push({...m,adminAdded:true,type:m.type||'Movie'});}if(typeof renderAll==='function')renderAll();}}catch(e){console.warn('MJ API movie catalogue:',e.message)}}
-  // Watch and download both check the server's subscription status; localStorage flags are not trusted.
-  const oldOpen=window.openFullMovie;window.openFullMovie=async function(id){const m=movies.find(x=>String(x.id)===String(id));if(m?.free)return oldOpen(id);try{const a=await api('/api/access/check');if(!a.allowed){toast('Your subscription has expired. Please subscribe to watch and download.');if(typeof showPage==='function')showPage('subscribe');return;}return oldOpen(id);}catch(e){toast(e.message);}};
-  window.startDownload=async function(id){const m=movies.find(x=>String(x.id)===String(id));if(!m){toast('Movie not found.');return;}if(m.free){toast('Free movie download is not yet connected to the secure backend.');return;}try{const r=await fetch(API+'/api/download/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+getToken()}});if(!r.ok){const x=await r.json().catch(()=>({}));throw new Error(x.error||'Download failed.')}const total=Number(r.headers.get('content-length'))||0;const reader=r.body.getReader();let received=0,chunks=[];let box=document.getElementById('mjDownloadProgress');if(!box){box=document.createElement('div');box.id='mjDownloadProgress';box.style.cssText='position:fixed;left:5%;right:5%;bottom:90px;z-index:10000;background:#151515;border:1px solid #444;border-radius:12px;padding:14px;color:white';document.body.appendChild(box);}while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);received+=value.length;const pct=total?Math.round(received/total*100):0;box.innerHTML='<b>Downloading '+esc(m.title)+'</b><div style="height:8px;background:#333;border-radius:8px;margin:9px 0"><div style="height:8px;width:'+pct+'%;background:#1db954;border-radius:8px"></div></div><small>'+pct+'% · '+(received/1048576).toFixed(1)+' MB'+(total?' / '+(total/1048576).toFixed(1)+' MB':'')+'</small>';}const blob=new Blob(chunks,{type:r.headers.get('content-type')||'application/octet-stream'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(m.title+'-'+(m.year||'')+'.mp4').replace(/[^a-z0-9._-]+/gi,'-');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);box.innerHTML='<b>Download ready.</b> Your browser should save the file now.';setTimeout(()=>box.remove(),5000);}catch(e){toast(e.message)}};
-  document.addEventListener('DOMContentLoaded',()=>{restoreSession();loadMovies()});restoreSession();loadMovies();
-})();
-
-</script>
-<script src="frontend_api.js" defer></script>
 </body>
 </html>
 
@@ -1529,4 +1584,241 @@ document.querySelectorAll('button:not([type])').forEach(b=>b.type='button');wind
 
 <script id="mj-streams-channel-field-label">
 (()=>{const type=document.getElementById('liveType'),label=document.querySelector('#liveChannelForm label[for="liveUrl"]')||document.querySelector('#liveChannelForm label:nth-of-type(6)');const sync=()=>{const t=type?.value||'HLS';const input=document.getElementById('liveUrl');if(input)input.placeholder=t==='HLS'?'Paste HLS .m3u8 link':t==='WEBSITE'?'Paste website live link':'Paste YouTube Live link';if(label)label.textContent=t==='HLS'?'HLS .m3u8 Link':t==='WEBSITE'?'Website Live Link':'YouTube Live Link'};type?.addEventListener('change',sync);sync()})();
+</script>
+
+<script id="mj-streams-static-upgrade">
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const slugify=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const safeText=value=>String(value==null?'':value);
+const movieUrl=m=>'?movie='+encodeURIComponent(slugify(m.title)+'-'+m.id);
+const vjUrl=vj=>'?vj='+encodeURIComponent(slugify(vj));
+const findMovieBySlug=slug=>movies.find(m=>slugify(m.title)+'-'+m.id===slug||slugify(m.title)===slug);
+const ensureMeta=(selector,attr,value)=>{
+  let node=document.querySelector(selector);
+  if(!node){node=document.createElement('meta');const parts=selector.match(/\[(name|property)="([^"]+)"\]/);if(parts)node.setAttribute(parts[1],parts[2]);document.head.appendChild(node)}
+  node.setAttribute('content',value);
+};
+let canonical=document.querySelector('link[rel="canonical"]');
+if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}
+const baseTitle='MJ Streams | Luganda Translated Movies & Series';
+function setSEO(title,description,url){
+  document.title=title||baseTitle;
+  ensureMeta('meta[name="description"]','content',description||'Watch Luganda translated movies and series on MJ Streams.');
+  ensureMeta('meta[property="og:title"]','content',document.title);
+  ensureMeta('meta[property="og:description"]','content',description||'Watch Luganda translated movies and series on MJ Streams.');
+  ensureMeta('meta[property="og:url"]','content',url||location.href.split('#')[0]);
+  canonical.href=url||location.href.split('#')[0];
+}
+function episodeCount(m){
+  if(Number(m.episodesCount)>0)return Number(m.episodesCount);
+  if(Array.isArray(m.seasons))return m.seasons.reduce((n,s)=>n+(s.episodes||[]).length,0);
+  return Number(m.episodes)||0;
+}
+function detailFacts(m){
+  let host=$('#detailMeta');
+  if(!host)return;
+  let facts=document.getElementById('mjDetailFacts');
+  if(!facts){facts=document.createElement('div');facts.id='mjDetailFacts';facts.className='mj-detail-facts';host.insertAdjacentElement('afterend',facts)}
+  const type=m.type==='Series'?'Series':'Movie';
+  const count=episodeCount(m);
+  const vj=m.translated===false?'Original Audio':(m.vj||'VJ not specified');
+  facts.innerHTML=[
+    ['Type',type],['Year',m.year||'Not supplied'],['Episodes',type==='Series'?(count||'Not supplied'):(count||'1')],['Age rating',m.ageRating||m.age||'Not rated']
+  ].map(([k,v])=>'<div class="mj-detail-fact"><small>'+k+'</small><b>'+String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</b></div>').join('');
+  const vjLink=$('#detailVJLink');
+  if(vjLink){vjLink.dataset.vj=m.vj||'';vjLink.href=vjUrl(m.vj||'');}
+  const language=$('#detailLanguage');
+  if(language)language.textContent=m.translated===false?'Original audio':'English to Luganda';
+  const desc=$('#detailDescription');
+  if(desc)desc.textContent=m.desc||m.description||'Story description not added yet.';
+}
+function staticAccess(m){
+  const access=$('#detailAccess');
+  if(access)access.innerHTML='<div class="access-panel"><h3 style="color:var(--green)">READY TO WATCH</h3><p>Watch links are opened directly from MJ Streams. No account or subscription is required on this static website.</p></div>';
+  const full=$('#detailWatchFull');
+  if(full){full.textContent='▶ PLAY';full.onclick=()=>window.openFullMovie(m.id)}
+  const dl=$('#detailDownload');
+  if(dl){
+    const download=m.downloadUrl||m.downloadLink||m.download||'';
+    dl.style.display=download?'':'none';
+    dl.onclick=()=>window.startDownload(m.id);
+  }
+  const trailer=$('#detailTrailerSection')?.querySelector('h2');
+  if(trailer)trailer.textContent=m.type==='Series'?'Watch Episode':'Watch Movie';
+}
+function updateMovieSEO(m){
+  if(!m)return;
+  const type=m.type==='Series'?'Series':'Movie';
+  const vj=m.translated===false?'Original Audio':(m.vj||'VJ');
+  const title=safeText(m.title)+' Luganda Translated '+type+' by '+vj+' | MJ Streams';
+  const desc=(m.desc||m.description||('Watch '+m.title+' translated into Luganda on MJ Streams.')).slice(0,300);
+  setSEO(title,desc,location.origin+location.pathname+movieUrl(m));
+}
+function updateVJSEO(vj){
+  setSEO('More from '+vj+' | Luganda Translated Movies | MJ Streams','Browse Luganda translated movies and series narrated by '+vj+' on MJ Streams.',location.origin+location.pathname+vjUrl(vj));
+}
+function followedVJs(){try{return JSON.parse(localStorage.getItem('mj_followed_vjs')||'[]')}catch(e){return []}}
+let currentVJ='';
+window.toggleFollowCurrentVJ=function(){
+  if(!currentVJ)return;
+  let list=followedVJs();
+  list=list.includes(currentVJ)?list.filter(x=>x!==currentVJ):[...list,currentVJ];
+  try{localStorage.setItem('mj_followed_vjs',JSON.stringify(list))}catch(e){}
+  updateFollowButton();
+};
+function updateFollowButton(){
+  const b=$('#mjFollowVJ');if(!b)return;
+  const yes=followedVJs().includes(currentVJ);
+  b.textContent=yes?'✓ Following VJ':'＋ Follow VJ';
+}
+function renderVJ(vj,addHistory=true){
+  currentVJ=vj;
+  const list=movies.filter(m=>m.translated!==false&&String(m.vj||'').toLowerCase()===String(vj||'').toLowerCase());
+  $('#mjVJTitle').textContent='More from '+vj;
+  $('#mjVJBio').textContent='Luganda translated movies and series by '+vj+'.';
+  $('#mjVJCount').textContent=list.length+' titles';
+  $('#mjVJAvatar').textContent=(vj.replace(/^VJ\s*/i,'').slice(0,2)||'VJ').toUpperCase();
+  $('#mjVJMovies').innerHTML=list.map((m,i)=>cardHTML(m,i)).join('')||'<div class="empty"><h3>No titles listed yet</h3><p>New movies by this VJ will appear here.</p></div>';
+  if(typeof showPage==='function')showPage('vj-profile');
+  if(addHistory){
+    const url=vjUrl(vj);
+    history.replaceState({page:'vj-profile',vj},'',url);
+  }
+  updateFollowButton();updateVJSEO(vj);
+}
+window.openVJ=function(vj){
+  if(!vj)return;
+  if(currentPage==='vj-profile')history.pushState({page:'vj-profile',vj},'',vjUrl(vj));
+  renderVJ(vj,false);
+  history.replaceState({page:'vj-profile',vj},'',vjUrl(vj));
+};
+window.__mjOriginalOpenMovie=window.openMovieBase;
+const originalOpenMovie=window.openMovie;
+let restoringRoute=false;
+if(typeof originalOpenMovie==='function'){
+  window.openMovie=function(id,scrollTrailer){
+    const m=movies.find(x=>String(x.id)===String(id));
+    const previousPage=currentPage;
+    originalOpenMovie(id,scrollTrailer);
+    if(!m)return;
+    detailFacts(m);staticAccess(m);updateMovieSEO(m);
+    const relatedHeading=$('#page-detail .section .sec-head h2');if(relatedHeading)relatedHeading.textContent=m.type==='Series'?'EPISODES':'YOU MAY ALSO LIKE';
+    if(!restoringRoute){
+      const url=movieUrl(m);
+      if(previousPage==='detail')history.pushState({page:'detail',movieId:m.id},'',url);
+      else history.replaceState({page:'detail',movieId:m.id},'',url);
+    }
+  };
+}
+// Render the full static catalogue (top MOVIES list + any legacy browser-saved titles).
+const staticRenderAll=function(){
+  if(typeof renderAllBase==='function')renderAllBase();
+  const all=movies.slice();
+  const translated=all.filter(m=>m.translated!==false&&m.genre!=='Non Translated Movies');
+  const onlyMovies=translated.filter(m=>m.type!=='Series');
+  const onlySeries=translated.filter(m=>m.type==='Series');
+  const newest=list=>list.slice().sort((a,b)=>(Number(b.addedAt)||Number(b.year)||0)-(Number(a.addedAt)||Number(a.year)||0));
+  const put=(id,list,empty)=>{const el=document.getElementById(id);if(el)el.innerHTML=list.map((m,i)=>cardHTML(m,i)).join('')||(emptyBlock?emptyBlock(empty):'<p>No titles added yet.</p>')};
+  put('latestRow',newest(onlyMovies).slice(0,12),'No movies added yet.');
+  put('newRow',newest(onlyMovies.filter(m=>m.isNew)).slice(0,12),'No new releases yet.');
+  put('homeSeriesRow',newest(onlySeries).slice(0,12),'No series added yet.');
+  put('seriesGrid',newest(onlySeries),'No series added yet.');
+  put('topRatedRow',sorted(translated).slice(0,12),'No trending titles yet.');
+  put('trendingGrid',sorted(translated),'No trending titles yet.');
+  put('allMoviesGrid',newest(onlyMovies).slice(0,12),'No translated movies added yet.');
+  const vjNames=[...new Set(translated.map(m=>m.vj).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const pills=document.getElementById('vjPills');
+  if(pills)pills.innerHTML=vjNames.map(v=>'<button type="button" class="vj-pill" onclick="openVJ('+JSON.stringify(v)+')">'+escapeHTML(v)+'</button>').join('')||'<span class="sec-sub">VJ profiles will appear when titles are added.</span>';
+  const strip=document.getElementById('vjStrip');
+  if(strip)strip.innerHTML='<button type="button" class="vj-chip active" onclick="clearVJFilter(this)">ALL VJS</button>'+vjNames.map(v=>'<button type="button" class="vj-chip" onclick="filterByVJ('+JSON.stringify(v)+',this)">'+escapeHTML(v)+'</button>').join('');
+};
+window.renderAll=staticRenderAll;
+const originalCardHTML=window.cardHTML;
+if(typeof originalCardHTML==='function'){
+  window.cardHTML=function(m,i){
+    let result=originalCardHTML(m,i);
+    const titleText=String(m.title||'');
+    const titleChunk='<div class="movie-title" title="'+escapeHTML(titleText)+'">'+escapeHTML(titleText)+'</div>';
+    const titleAnchor='<a class="movie-title mj-seo-title" href="'+movieUrl(m)+'" title="'+escapeHTML(titleText)+'" onclick="event.stopPropagation();openMovie('+JSON.stringify(m.id)+');return false">'+escapeHTML(titleText)+'</a>';
+    result=result.replace(titleChunk,titleAnchor);
+    if(m.translated!==false&&m.vj){
+      const vjChunk='<div class="movie-vj">'+micSVG()+' '+escapeHTML(m.vj)+'</div>';
+      const vjAnchor='<a class="movie-vj mj-vj-link" href="'+vjUrl(m.vj)+'" onclick="event.stopPropagation();openVJ('+JSON.stringify(m.vj)+');return false">'+micSVG()+' '+escapeHTML(m.vj)+'</a>';
+      result=result.replace(vjChunk,vjAnchor);
+    }
+    return result;
+  };
+}
+const originalOpenFullMovie=window.openFullMovie;
+window.openFullMovie=function(id){
+  const m=movies.find(x=>String(x.id)===String(id));if(!m)return;
+  if(m.type==='Series'&&mjCurrentEpisode&&String(mjCurrentEpisode.id)===String(id)){
+    const ep=m.seasons?.[mjCurrentEpisode.si]?.episodes?.[mjCurrentEpisode.ei];
+    if(ep){m.videoUrl=ep.videoUrl||ep.watchUrl||'';m.sourceUrl=m.videoUrl}
+  }
+  if(String(currentMovieId)!==String(id))window.openMovie(id);
+  renderInlineMovie(id,'full');
+};
+const originalStartDownload=window.startDownload;
+window.startDownload=function(id){
+  const m=movies.find(x=>String(x.id)===String(id));if(!m)return;
+  let url=m.downloadUrl||m.downloadLink||m.download||'';
+  if(m.type==='Series'&&mjCurrentEpisode&&String(mjCurrentEpisode.id)===String(id)){
+    const ep=m.seasons?.[mjCurrentEpisode.si]?.episodes?.[mjCurrentEpisode.ei];
+    url=ep?.downloadUrl||'';
+  }
+  if(!url){if(typeof toast==='function')toast('No direct download link has been added for this title.');return}
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.download='';
+  document.body.appendChild(a);a.click();a.remove();
+};
+// Preserve the original navigation while preventing links to unused account/payment/admin pages.
+const originalShowPage=window.showPage;
+window.showPage=function(p,fromBack){
+  if(['account','profile','subscribe','admin','admin-login'].includes(p))p='home';
+  return typeof originalShowPage==='function'?originalShowPage(p,fromBack):undefined;
+};
+// Remove account, payment and admin entry points from this static-only edition.
+document.querySelectorAll('#signBtn,.plans-banner,.footer-contact a[href*="subscribe"],.hero-btns button[onclick*="subscribe"],#page-admin,#page-admin-login,#page-account,#page-subscribe,#page-profile').forEach(el=>el.style.display='none');
+document.querySelectorAll('#mobileNav button').forEach(btn=>{
+  if(/profile|premium/i.test(btn.textContent))btn.style.display='none';
+});
+const footerContact=$('.footer-contact h4');if(footerContact)footerContact.textContent='Contact MJ Streams';
+const wa=$('.wa-float');if(wa){wa.href='https://wa.me/256744512203';wa.setAttribute('aria-label','Contact MJ Streams on WhatsApp')}
+const heroButtons=$('#page-home .hero-btns');if(heroButtons){heroButtons.querySelectorAll('button').forEach(b=>{if((b.textContent||'').toLowerCase().includes('subscribe'))b.remove()})}
+const followSearch=$('#searchInput');if(followSearch)followSearch.placeholder='Search MJ Streams: movie title or VJ name';
+const homeSections=document.querySelectorAll('#page-home .section .sec-head h2');
+homeSections.forEach(h=>{
+  if(/NEW RELEASES/i.test(h.textContent))h.innerHTML='<span class="ico">N</span> Latest Movies';
+  if(/Latest On M J Streams/i.test(h.textContent))h.innerHTML='<span class="ico">L</span> Latest Movies';
+  if(/TOP RATED/i.test(h.textContent))h.innerHTML='<span class="ico">T</span> Trending';
+  if(/^TV\s*SERIES$/i.test(h.textContent.trim()))h.innerHTML='<span class="ico">TV</span> Latest Series';
+});
+function routeFromUrl(){
+  const params=new URLSearchParams(location.search);
+  const movieSlug=params.get('movie');
+  const vjSlug=params.get('vj');
+  if(movieSlug){
+    const m=findMovieBySlug(movieSlug)||movies.find(x=>String(x.id)===movieSlug.split('-').pop());
+    if(m){restoringRoute=true;window.openMovie(m.id);restoringRoute=false;history.replaceState({page:'detail',movieId:m.id},'',movieUrl(m));return}
+  }
+  if(vjSlug){
+    const vj=movies.map(m=>m.vj).find(v=>slugify(v)===vjSlug);
+    if(vj){renderVJ(vj,false);history.replaceState({page:'vj-profile',vj},'',vjUrl(vj));return}
+  }
+  setSEO(baseTitle,'Watch Luganda translated movies and series on MJ Streams.',location.origin+location.pathname);
+}
+window.addEventListener('popstate',event=>{
+  const state=event.state||{};
+  restoringRoute=true;
+  if(state.movieId){window.openMovie(state.movieId)}
+  else if(state.vj){renderVJ(state.vj,false)}
+  else if(state.page==='home'||!location.search){setSEO(baseTitle,'Watch Luganda translated movies and series on MJ Streams.',location.origin+location.pathname)}
+  restoringRoute=false;
+});
+window.renderAll();
+routeFromUrl();
+setSEO(document.title,document.querySelector('meta[name="description"]')?.content||'',location.href.split('#')[0]);
+})();
 </script>
