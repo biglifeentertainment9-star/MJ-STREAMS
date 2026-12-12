@@ -236,175 +236,61 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .admin-poster-preview{width:min(180px,100%);aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#111;border:1px solid #333;margin-top:10px;display:grid;place-items:center;color:#888;font-size:12px;text-align:center}
 .admin-poster-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .mj-live-spinner{width:34px;height:34px;border:3px solid #555;border-top-color:#e50914;border-radius:50%;animation:mjLiveSpin .8s linear infinite;margin:0 auto 12px}@keyframes mjLiveSpin{to{transform:rotate(360deg)}}.live-admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #303038;border-radius:10px;margin:8px 0;background:#15151a}.live-admin-row small{display:block;color:#999;margin-top:4px}.live-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.live-admin-grid input,.live-admin-grid select{width:100%;background:#101014;border:1px solid #333;border-radius:8px;color:#fff;padding:11px}.live-admin-grid label{font-size:11px;color:#aaa;display:block;margin-bottom:5px}@media(max-width:600px){.live-admin-grid{grid-template-columns:1fr}.live-admin-row{align-items:flex-start;flex-direction:column}}
-
-
-/* ================================================================
-   M J STREAMS — CINEMA CLUB / EDITORIAL REDESIGN v3
-   Visual-only layer: existing HTML, IDs, inline handlers and scripts
-   are intentionally retained. Brand palette: ink, scarlet, silver.
-   ================================================================ */
-:root{
- --red:#f21d2b;--green:#f21d2b;--bg:#f3f0e9;--surface:#fffdf8;--card:#fffdf8;
- --line:#d8d2c8;--muted:#726e69;--mj-ink:#101014;--mj-paper:#f3f0e9;--mj-red:#f21d2b;
- --mj-silver:#b8bac2;--mj-soft:#e6e1d8;--mj-shadow:0 14px 36px rgba(23,18,16,.09)
-}
-html{background:var(--mj-paper);scroll-behavior:smooth}
-body{background:var(--mj-paper);color:var(--mj-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:88px}
-button,input,select,textarea{font-family:inherit}
-button{transition:transform .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f21d2b;outline-offset:3px}
-.app{max-width:1500px;background:var(--mj-paper);overflow:clip}
-/* Editorial masthead instead of the familiar black pill header */
-.topbar{position:sticky;top:0;background:rgba(243,240,233,.96);backdrop-filter:blur(18px);border-bottom:1px solid #d7d0c6;box-shadow:0 4px 20px #211a1008;color:var(--mj-ink)}
-.topbar-inner{min-height:78px;height:auto;padding:12px clamp(16px,4vw,58px);gap:16px}
-.menu-btn{width:44px;height:44px;border-radius:4px;background:var(--mj-ink);border:1px solid var(--mj-ink);color:#fff;font-size:21px}
-.menu-btn:hover{background:var(--mj-red);border-color:var(--mj-red);transform:rotate(-3deg)}
-.brand{gap:11px}
-.brand img{width:44px;height:44px;border-radius:5px;object-fit:cover;border:2px solid var(--mj-red);box-shadow:4px 4px 0 var(--mj-ink)}
-.brand-name{font-size:clamp(16px,2vw,21px);font-weight:950;letter-spacing:-.8px;text-transform:uppercase;color:var(--mj-ink)}
-.brand-name span{color:var(--mj-red)}
-.search-wrap{background:#e8e3da;border:1px solid #d7d0c6;border-radius:4px;max-width:500px;padding:12px 15px;margin-left:auto}
-.search-wrap:focus-within{border-color:var(--mj-red);background:#fffdf8;box-shadow:4px 4px 0 #f21d2b20}
-.search-wrap input{color:var(--mj-ink);font-size:13px}
-.search-wrap input::placeholder{color:#77716b}
-.sign-btn{background:var(--mj-ink);color:#fff;border:1px solid var(--mj-ink);border-radius:4px;padding:11px 17px;font-size:12px;font-weight:850}
-.sign-btn:hover{background:var(--mj-red);border-color:var(--mj-red)}
-/* VJ strip becomes a red editorial ticker */
-.vj-strip{background:var(--mj-ink);border:0;padding:11px clamp(16px,4vw,58px);gap:8px}
-.vj-chip{border-radius:3px;background:#242329;border:1px solid #414047;color:#eee9e2;padding:8px 13px;font-size:11px;letter-spacing:.2px}
-.vj-chip:hover{border-color:#fff;color:#fff}
-.vj-chip.active{background:var(--mj-red);border-color:var(--mj-red);color:#fff}
-.mj-subnav{background:#e8e3da;border-bottom:1px solid #d1c9be;padding:10px clamp(16px,4vw,58px);gap:6px}
-.mj-subnav button{border-radius:3px;border:1px solid transparent;background:transparent;color:#45413d;padding:9px 14px;font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.55px}
-.mj-subnav button:hover{background:#fffdf8;border-color:#d7d0c6}
-.mj-subnav button.active{background:var(--mj-red);border-color:var(--mj-red);color:#fff;box-shadow:3px 3px 0 var(--mj-ink)}
-.page{color:var(--mj-ink)}.page.active{animation:mjEditorialIn .32s ease both}
-@keyframes mjEditorialIn{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-/* The feature becomes a cinema-cover composition with a bold frame */
-.hero{margin:clamp(14px,2.6vw,34px) clamp(14px,3.5vw,48px) 0;min-height:clamp(430px,48vw,620px);padding:clamp(24px,5vw,72px);align-items:flex-end;border:1px solid #242126;border-radius:4px;background-color:#17151a;background-size:cover;background-position:center;box-shadow:var(--mj-shadow);isolation:isolate}
-.hero:after{content:"M J / SCREEN No. 01";position:absolute;z-index:2;right:clamp(15px,3vw,38px);top:clamp(15px,3vw,38px);writing-mode:vertical-rl;color:#fff9;font-size:9px;font-weight:900;letter-spacing:3px;border-right:2px solid var(--mj-red);padding:0 9px 0 0;pointer-events:none}
-.hero:before{background:linear-gradient(90deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.76) 40%,rgba(8,8,10,.08) 100%),linear-gradient(0deg,rgba(8,8,10,.88),transparent 64%)}
-.hero-content{max-width:700px}
-.featured-badge{border-radius:2px;background:var(--mj-red);border:0;color:white;padding:7px 12px;font-size:10px;letter-spacing:2px;box-shadow:4px 4px 0 #f3f0e9}
-.hero h1{font-size:clamp(38px,7.2vw,88px);line-height:.94;letter-spacing:-2.7px;font-weight:950;max-width:850px;text-transform:uppercase;margin:22px 0 16px;text-wrap:balance}
-.hero-meta{font-size:12px;gap:9px;color:#f1eee8;margin:14px 0}
-.hero-meta .vj{color:#ff6670;text-transform:uppercase;letter-spacing:.7px}
-.hero-meta .pill,.hero-meta .rate{border-radius:3px;background:#ffffff17;border:1px solid #ffffff50;padding:5px 9px;color:#fff}
-.hero-desc{font-size:14px;color:#e0dcd7;max-width:470px;line-height:1.8}
-.hero-btns{gap:10px;margin-top:24px}
-.btn{border-radius:3px;padding:13px 21px;font-size:12px;letter-spacing:.25px;text-transform:uppercase;box-shadow:3px 3px 0 #fff8;min-height:44px}
-.btn:hover{transform:translateY(-2px);box-shadow:5px 5px 0 #fff8}
-.btn-red{background:var(--mj-red);color:#fff}
-.btn-green{background:#f3f0e9;color:var(--mj-ink);border:1px solid #f3f0e9}
-.btn-green:hover{background:#fff}
-.hero-dots button{background:#ffffff66;border-radius:1px}.hero-dots button.on{background:var(--mj-red);border-radius:1px;width:25px}
-/* Editorial section headers and red index marks */
-.section{padding:clamp(25px,4vw,48px) clamp(16px,3.5vw,48px) 4px}
-.sec-head{margin-bottom:17px;padding-bottom:12px;border-bottom:1px solid #d7d0c6;align-items:baseline}
-.sec-head h2{font-size:clamp(18px,2.4vw,25px);font-weight:950;letter-spacing:-.8px;text-transform:uppercase;line-height:1.1}
-.sec-head h2 .ico{width:28px;height:28px;border-radius:2px;background:var(--mj-red);color:#fff;font-size:10px;box-shadow:3px 3px 0 var(--mj-ink)}
-.sec-head .see{border-radius:2px;background:transparent;border:1px solid #c9c1b6;color:var(--mj-ink);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:7px 10px}
-.sec-head .see:hover{background:var(--mj-red);border-color:var(--mj-red);color:#fff}
-.sec-head .count{border-radius:2px;background:var(--mj-ink);color:#fff;border:0}
-.sec-sub{color:#716a63;font-size:12px;line-height:1.7}
-.breadcrumb{color:#777069;padding:20px clamp(16px,3.5vw,48px) 0}.breadcrumb b{color:var(--mj-ink)}
-/* Collectible film-cover cards, not generic rounded streaming tiles */
-.row-track{gap:17px;padding:4px 2px 14px;scroll-snap-type:x proximity}
-.movie-card{flex:0 0 clamp(136px,17vw,194px);border-radius:2px;overflow:visible;scroll-snap-align:start;transition:transform .22s ease}
-.movie-card:hover{transform:translateY(-7px) rotate(-.6deg)}
-.poster{border-radius:2px;border:1px solid #c9c1b6;background:#e3ded5;box-shadow:4px 4px 0 #d4cdc2;transition:box-shadow .2s,border-color .2s,transform .2s}
-.poster img{border-radius:1px}
-.movie-card:hover .poster{border-color:var(--mj-red);box-shadow:7px 8px 0 var(--mj-red)}
-.poster-fallback{border-radius:0;background:linear-gradient(145deg,#17151a,#383137 55%,#a91620);color:#fff;font-family:Georgia,serif;font-size:19px;letter-spacing:-.3px}
-.badge-new,.badge-free{border-radius:1px;background:var(--mj-red);color:#fff;letter-spacing:1px;padding:5px 7px}
-.badge-hd{border-radius:1px;background:#f3f0e9;color:#111;border:0}
-.badge-18{border-radius:1px;border-color:var(--mj-red)}
-.badge-nt{border-radius:1px;background:#f3f0e9;color:#111}
-.movie-info{padding:10px 1px 4px}
-.movie-title{color:#17151a;font-size:13px;font-weight:900;letter-spacing:-.15px}
-.movie-vj{color:#706962;font-size:11px}
-.movie-meta{color:#817970}
-.movie-type-pill{border-radius:2px;background:#e7e1d8;border:1px solid #d4ccc0;color:#4b4540}
-.trailer-card-btn{border-radius:2px;background:transparent;border:1px solid #c8c0b5;color:#272329;text-transform:uppercase;letter-spacing:.7px}
-.trailer-card-btn:hover{background:var(--mj-red);border-color:var(--mj-red);color:white}
-.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:27px 18px}
-.grid .movie-card{border-radius:2px}
-.tv-card{border-radius:3px;border:1px solid #d1c9be;background:#18161b;color:white;box-shadow:4px 4px 0 #d4cdc2}
-.tv-card span{border-radius:2px;background:var(--mj-red)}
-.vj-pills{gap:8px}.vj-pill{border-radius:3px;background:#fffdf8;border:1px solid #d2cabf;color:#29252a;padding:10px 14px;font-size:11px}.vj-pill.other{background:#17151a;color:#fff;border-color:#17151a}.vj-pill.active{background:var(--mj-red);border-color:var(--mj-red);color:#fff}
-.plans-banner{margin:32px clamp(16px,3.5vw,48px) 4px;border:1px solid #17151a;border-radius:3px;background:var(--mj-ink);color:#fff;padding:clamp(22px,4vw,42px);box-shadow:7px 7px 0 var(--mj-red);position:relative;overflow:hidden}
-.plans-banner:after{content:"MJ+";position:absolute;right:4%;bottom:-35%;font-size:clamp(90px,15vw,190px);font-weight:950;letter-spacing:-12px;color:#ffffff08;pointer-events:none}
-.plans-banner h3{font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-1px;text-transform:uppercase;max-width:650px}.plans-banner p{color:#c8c2bc;font-size:12px;line-height:1.8}
-.plans-btn{position:relative;z-index:1;border-radius:2px;background:var(--mj-red);color:#fff;padding:13px 20px;text-transform:uppercase;letter-spacing:.8px;box-shadow:3px 3px 0 #fff}
-.filter-bar{gap:7px;margin:15px 0 20px}.chip{border-radius:3px;background:#fffdf8;border:1px solid #d5cdc2;color:#4c4641;padding:9px 13px;font-size:11px}.chip.active{background:var(--mj-red);border-color:var(--mj-red);color:#fff}
-.select{border-radius:3px;background:#fffdf8;border:1px solid #d5cdc2;color:#242126;padding:9px 12px}
-.vj-grid{gap:14px}.vj-card{background:#fffdf8;border:1px solid #d7d0c6;border-radius:3px;padding:23px 12px;box-shadow:3px 3px 0 #e1dbd2}.vj-card:hover,.vj-card.active{border-color:var(--mj-red);box-shadow:4px 4px 0 var(--mj-red)}
-.vj-avatar{border-radius:3px;background:var(--mj-ink);border:2px solid var(--mj-red);color:white}.vj-card small{color:#766f67}
-.genre-grid{gap:13px}.genre-tile{border:1px solid #d5cdc2;background:#fffdf8;border-radius:3px;color:#17151a;padding:17px;box-shadow:3px 3px 0 #e2dcd3}.genre-tile:hover{border-color:var(--mj-red);transform:translateY(-2px)}.genre-icon{border-radius:3px;background:var(--mj-ink);border:0;color:#fff}
-/* Bottom dock styled like a cinema ticket index */
-.bottom-nav{background:rgba(243,240,233,.97);backdrop-filter:blur(16px);border-top:1px solid #d1c9be;box-shadow:0 -8px 24px #17151a0c;padding:9px 4% calc(9px + env(safe-area-inset-bottom))}
-.bottom-nav button{color:#777068;font-size:10px;font-weight:800;letter-spacing:.2px}
-.bottom-nav button.active{color:var(--mj-red)}
-.bottom-nav button.active svg,.bottom-nav button.active .nav-icon{filter:drop-shadow(0 2px 0 #f21d2b22)}
-/* Detail pages use a film-review layout while keeping every original control */
-.luga-detail-top{background:#fffdf8!important;border:1px solid #d7d0c6!important;border-radius:3px!important;box-shadow:5px 5px 0 #e0d9cf!important;color:#17151a!important}
-.detail-poster{border-radius:2px!important;border:1px solid #cfc7bc!important;background:#17151a!important}
-.detail-badges span{border-radius:2px!important;background:#e9e3da!important;border:1px solid #d5cdc2!important;color:#38322f!important}
-.detail-box{background:#fffdf8!important;border:1px solid #d7d0c6!important;border-radius:3px!important;color:#17151a!important;box-shadow:3px 3px 0 #e3ddd4}
-.detail-box p{color:#625b55!important}
-.detail-actions .btn{box-shadow:none}
-/* Forms and account panels: paper surfaces, ink text, scarlet action */
-.account-wrap,.account-signin-content,.account-tabs,.admin-page,.admin-login,.admin-preview,.admin-tab-page,.admin-stat-grid>*,.admin-setting-grid>*{color:#17151a}
-.account-wrap,.account-signin-content,.admin-login,.admin-preview{background:#fffdf8!important;border:1px solid #d5cdc2!important;border-radius:3px!important;box-shadow:4px 4px 0 #e1dbd2}
-input,select,textarea{accent-color:var(--mj-red)}
-.admin-login input,.live-admin-grid input,.live-admin-grid select{background:#f3f0e9!important;border:1px solid #cfc7bc!important;border-radius:3px!important;color:#17151a!important}
-.admin-movie-row,.live-admin-row{border-color:#d7d0c6!important;background:#fffdf8!important;border-radius:3px!important;color:#17151a}
-/* Keep the player immersive and dark; this contrast is intentional */
-.player-dialog{background:#08080a;color:#fff;border-top:3px solid var(--mj-red);border-radius:4px}
-.player-shell{background:radial-gradient(ellipse at 50% 0%,#351015 0%,#0a0a0c 50%,#08080a 100%)}
-.player-stage{border-radius:3px;border-color:#49434a}
-.player-brand span{color:var(--mj-red)}
-.player-live-dot{background:var(--mj-red);box-shadow:0 0 10px #f21d2b}
-/* Menus and floating controls */
-.mj-menu{background:#fffdf8!important;border:1px solid #d5cdc2!important;box-shadow:var(--mj-shadow);color:#17151a}
-.mj-menu button{color:#17151a!important;border-bottom:1px solid #e8e2d9!important}
-.mj-menu button:hover{background:#f3f0e9!important}
-.footer{background:#e8e3da!important;border-top:1px solid #d5cdc2!important;color:#17151a!important}
-.footer a,.footer-links a{color:#4d4641!important}
-.mj-live-spinner{border-color:#d8d0c6;border-top-color:var(--mj-red)}
-#detailTrailerSection .mj-inline-status:before{background:var(--mj-red)}
-#detailTrailerSection .mj-inline-timeline{accent-color:var(--mj-red)}
-#detailTrailerSection .mj-inline-error button{background:var(--mj-red)}
-/* Small screens: art-directed stack, not a scaled desktop */
-@media(max-width:700px){
- body{padding-bottom:82px}
- .topbar-inner{min-height:65px;padding:9px 13px;gap:9px}
- .brand{gap:8px}.brand img{width:37px;height:37px;box-shadow:3px 3px 0 var(--mj-ink)}.brand-name{font-size:14px;letter-spacing:-.5px}
- .menu-btn{width:36px;height:36px;border-radius:3px;font-size:18px}
- .search-wrap{padding:10px 11px;gap:6px;min-width:30px}.search-wrap input{font-size:11px}
- .sign-btn{padding:9px 10px;border-radius:3px;font-size:11px}
- .vj-strip{padding:9px 13px}.mj-subnav{padding:8px 13px;gap:4px}.mj-subnav button{padding:8px 10px;font-size:10px}
- .hero{margin:12px 12px 0;min-height:500px;padding:23px 19px 25px;border-radius:3px;background-position:58% center}
- .hero:after{right:11px;top:12px;font-size:8px;letter-spacing:2px}
- .hero:before{background:linear-gradient(90deg,rgba(8,8,10,.83),rgba(8,8,10,.28)),linear-gradient(0deg,rgba(8,8,10,.96) 0%,rgba(8,8,10,.45) 58%,rgba(8,8,10,.12) 100%)}
- .hero h1{font-size:clamp(36px,10vw,54px);letter-spacing:-1.5px;line-height:.95;margin:18px 0 12px}
- .hero-desc{font-size:12px;max-width:330px}.hero-meta{gap:6px}.hero-btns{margin-top:19px}.btn{padding:12px 14px;font-size:11px}
- .section{padding:27px 14px 3px}.sec-head{margin-bottom:13px;padding-bottom:10px}.sec-head h2{font-size:18px;letter-spacing:-.6px}.sec-head h2 .ico{width:25px;height:25px}
- .row-track{gap:13px}.movie-card{flex-basis:clamp(126px,39vw,165px)}.poster{box-shadow:3px 3px 0 #d4cdc2}.movie-title{font-size:12px}.movie-vj{font-size:10.5px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 13px}.grid .movie-card{min-width:0}
- .plans-banner{margin:27px 14px 4px;padding:23px 18px;gap:15px;box-shadow:5px 5px 0 var(--mj-red)}.plans-banner h3{font-size:23px}.plans-btn{width:100%}
- .genre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.genre-tile{padding:12px;gap:9px}.genre-icon{width:34px;min-width:34px;height:34px}
- .bottom-nav{padding-left:2%;padding-right:2%}.bottom-nav button{font-size:9px}
- .luga-detail-top{padding:13px!important}
-}
-@media(max-width:390px){
- .topbar-inner{gap:6px}.brand-name{font-size:12px}.brand img{width:33px;height:33px}.search-wrap{padding:9px 8px}.search-wrap input{font-size:10px}
- .hero{min-height:460px}.hero h1{font-size:35px}.sec-head h2{font-size:16px}.sec-head .see{padding:6px 7px;font-size:9px}
- .movie-card{flex-basis:128px}.grid{gap:20px 10px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
 </style>
+
+<style id="mj-catalog-layout-v1">
+/* Catalog layout refresh: preserve the existing MJ STREAMS black, scarlet and silver palette. */
+.catalog-section{padding-top:24px!important;padding-left:3.3%!important;padding-right:3.3%!important}
+.catalog-heading{position:relative;margin:10px 0 22px;max-width:900px}
+.catalog-heading h1{font-size:clamp(25px,3vw,34px);font-weight:850;letter-spacing:-.7px;line-height:1.18;margin:0 0 10px;color:#fff}
+.catalog-heading p{font-size:14px;line-height:1.65;color:#a8a8b5;max-width:780px;margin:0}
+.catalog-heading .count{display:inline-flex;margin-top:12px}
+.breadcrumb{font-size:13px!important;padding:22px 3.3% 0!important;color:#9a9aa6!important}
+.breadcrumb span{cursor:pointer;color:#9a9aa6}
+.breadcrumb b{color:#d7d7df}
+#page-movies .filter-bar{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 22px;overflow:visible}
+#page-movies .filter-bar .chip{flex:0 0 auto;border-radius:9px;padding:9px 13px;font-size:12px;background:#15151d;border-color:#282834;color:#d4d4dc}
+#page-movies .filter-bar .chip.active{background:var(--red);border-color:var(--red);color:#fff}
+#page-movies .filter-bar .select{min-height:38px;border-radius:9px;padding:8px 12px}
+#page-movies .grid,#page-series .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 15px;align-items:start}
+#page-movies .movie-card,#page-series .movie-card{width:100%;min-width:0;flex:none}
+#page-movies .poster,#page-series .poster{border-radius:9px;aspect-ratio:2/3}
+#page-movies .poster img,#page-series .poster img{border-radius:8px}
+#page-movies .movie-card .movie-title,#page-series .movie-card .movie-title{font-size:14px;line-height:1.35;font-weight:750;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-movies .movie-card .movie-vj,#page-series .movie-card .movie-vj{font-size:11px;color:#9a9aa6;margin-top:3px}
+#page-movies .movie-card .movie-meta,#page-series .movie-card .movie-meta{font-size:10px;color:#9a9aa6;margin-top:4px}
+/* The catalog pages use the reference's quiet header; the full navigation remains available below. */
+body:has(#page-movies.active) .vj-strip,body:has(#page-series.active) .vj-strip,
+body:has(#page-movies.active) #mjSubnav,body:has(#page-series.active) #mjSubnav{display:none}
+body:has(#page-movies.active) .topbar,body:has(#page-series.active) .topbar{position:sticky;top:0}
+@media(max-width:900px){#page-movies .grid,#page-series .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px}}
+@media(max-width:520px){
+ .topbar-inner{height:58px;padding:0 12px;gap:8px}
+ .menu-btn{width:34px;height:34px;font-size:18px}
+ .brand{gap:7px}
+ .brand img{width:33px;height:33px}
+ .brand-name{font-size:14px;letter-spacing:-.35px;white-space:nowrap}
+ .search-wrap{flex:1;min-width:32px;max-width:none;margin-left:auto;padding:8px 9px;gap:6px}
+ .search-wrap input{font-size:11px;min-width:0}
+ .sign-btn{min-width:0;padding:8px 10px;font-size:11px}
+ .catalog-section{padding:18px 13px 26px!important}
+ .breadcrumb{padding:18px 13px 0!important;font-size:12px!important}
+ .catalog-heading{margin:6px 0 18px}
+ .catalog-heading h1{font-size:24px;letter-spacing:-.45px;margin-bottom:8px}
+ .catalog-heading p{font-size:13px;line-height:1.55}
+ #page-movies .filter-bar{gap:7px;margin:17px 0 18px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}
+ #page-movies .filter-bar::-webkit-scrollbar{display:none}
+ #page-movies .filter-bar .chip{padding:8px 11px;font-size:11px}
+ #page-movies .filter-bar .select{flex:0 0 auto;max-width:145px;font-size:11px}
+ #page-movies .grid,#page-series .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 9px}
+ #page-movies .movie-card .movie-title,#page-series .movie-card .movie-title{font-size:11.5px;line-height:1.3;margin-top:6px}
+ #page-movies .movie-card .movie-vj,#page-series .movie-card .movie-vj{font-size:10px;line-height:1.3}
+ #page-movies .movie-card .movie-meta,#page-series .movie-card .movie-meta{font-size:9px;line-height:1.3}
+ .bottom-nav{padding-left:2%;padding-right:2%}
+}
+@media(max-width:370px){.menu-btn{display:none}.brand-name{font-size:13px}.search-wrap input{font-size:10px}}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -447,9 +333,9 @@ input,select,textarea{accent-color:var(--mj-red)}
 <section class="section"><div class="sec-head"><h2><span class="ico">M</span> All Movies</h2><span class="count" id="allCount"></span></div><p class="sec-sub">Luganda translated movies</p><div class="grid" id="allMoviesGrid"></div></section>
 </div>
 
-<div id="page-movies" class="page"><section class="section"><div class="sec-head"><h2>All Movies</h2><span class="count" id="movieCount"></span></div><p class="sec-sub">Trailer free • Full movie and download with subscription</p><div class="filter-bar" id="genreFilters"><button type="button" class="chip active" data-genre="All" onclick="filterByGenre('All',this)">All</button><button type="button" class="chip" data-genre="Action" onclick="filterByGenre('Action',this)">Action</button><button type="button" class="chip" data-genre="Comedy" onclick="filterByGenre('Comedy',this)">Comedy</button><button type="button" class="chip" data-genre="Drama" onclick="filterByGenre('Drama',this)">Drama</button><button type="button" class="chip" data-genre="Romance" onclick="filterByGenre('Romance',this)">Romance</button><button type="button" class="chip" data-genre="Thriller" onclick="filterByGenre('Thriller',this)">Thriller</button><button type="button" class="chip" data-genre="Horror" onclick="filterByGenre('Horror',this)">Horror</button><button type="button" class="chip" data-genre="Adventure" onclick="filterByGenre('Adventure',this)">Adventure</button><button type="button" class="chip" data-genre="Animation" onclick="filterByGenre('Animation',this)">Animation</button><button type="button" class="chip" data-genre="Family" onclick="filterByGenre('Family',this)">Family</button><button type="button" class="chip" data-genre="Erotic" onclick="filterByGenre('Erotic',this)">Erotic 18+</button><button type="button" class="chip" data-genre="Nigerian Movies" onclick="filterByGenre('Nigerian Movies',this)">Nigerian Movies</button><button type="button" class="chip" data-genre="Sci-Fi" onclick="filterByGenre('Sci-Fi',this)">Sci-Fi</button><button type="button" class="chip" data-genre="Non Translated Movies" onclick="filterByGenre('Non Translated Movies',this)">Non Translated Movies</button><select class="select" id="sortSelect" onchange="onSort(this.value)"><option value="popular">Most Popular</option><option value="rating">Highest Rated</option><option value="newest">Newest</option><option value="az">A - Z</option></select></div><div class="grid" id="movieGrid"></div></section></div>
+<div id="page-movies" class="page"><p class="breadcrumb"><span onclick="showPage('home')" role="button" tabindex="0">Home</span> / <b>Movies</b></p><section class="section catalog-section"><div class="catalog-heading"><h1>Luganda Translated Movies</h1><p>Browse Luganda translated films on M J STREAMS. Filter by genre, VJ or release order.</p><span class="count" id="movieCount"></span></div><div class="filter-bar" id="genreFilters"><button type="button" class="chip active" data-genre="All" onclick="filterByGenre('All',this)">All</button><button type="button" class="chip" data-genre="Action" onclick="filterByGenre('Action',this)">Action</button><button type="button" class="chip" data-genre="Comedy" onclick="filterByGenre('Comedy',this)">Comedy</button><button type="button" class="chip" data-genre="Drama" onclick="filterByGenre('Drama',this)">Drama</button><button type="button" class="chip" data-genre="Romance" onclick="filterByGenre('Romance',this)">Romance</button><button type="button" class="chip" data-genre="Thriller" onclick="filterByGenre('Thriller',this)">Thriller</button><button type="button" class="chip" data-genre="Horror" onclick="filterByGenre('Horror',this)">Horror</button><button type="button" class="chip" data-genre="Adventure" onclick="filterByGenre('Adventure',this)">Adventure</button><button type="button" class="chip" data-genre="Animation" onclick="filterByGenre('Animation',this)">Animation</button><button type="button" class="chip" data-genre="Family" onclick="filterByGenre('Family',this)">Family</button><button type="button" class="chip" data-genre="Erotic" onclick="filterByGenre('Erotic',this)">Erotic 18+</button><button type="button" class="chip" data-genre="Nigerian Movies" onclick="filterByGenre('Nigerian Movies',this)">Nigerian Movies</button><button type="button" class="chip" data-genre="Sci-Fi" onclick="filterByGenre('Sci-Fi',this)">Sci-Fi</button><button type="button" class="chip" data-genre="Non Translated Movies" onclick="filterByGenre('Non Translated Movies',this)">Non Translated Movies</button><select class="select" id="sortSelect" onchange="onSort(this.value)"><option value="popular">Most Popular</option><option value="rating">Highest Rated</option><option value="newest">Newest</option><option value="az">A - Z</option></select></div><div class="grid" id="movieGrid"></div></section></div>
 <div id="page-nontranslated" class="page"><section class="section"><div class="sec-head"><h2>Non Translated Movies</h2><span class="count" id="ntCount"></span></div><p class="sec-sub">Original audio - No Luganda VJ</p><div class="grid" id="ntGrid"></div></section></div>
-<div id="page-series" class="page"><section class="section"><div class="sec-head"><h2>TV Series</h2></div><div class="grid" id="seriesGrid"></div></section></div>
+<div id="page-series" class="page"><p class="breadcrumb"><span onclick="showPage('home')" role="button" tabindex="0">Home</span> / <b>Series</b></p><section class="section catalog-section"><div class="catalog-heading"><h1>Luganda Translated Series</h1><p>Discover translated series on M J STREAMS, with episodes and updates in one place.</p></div><div class="grid" id="seriesGrid"></div></section></div>
 <div id="page-trending" class="page"><section class="section"><div class="sec-head"><h2>Trending Now</h2></div><div class="grid" id="trendingGrid"></div></section></div>
 <div id="page-top10" class="page"><section class="section"><div class="sec-head"><h2>Top Rated</h2></div><div class="grid" id="topGrid"></div></section></div>
 <div id="page-vjs" class="page"><section class="section"><div class="sec-head"><h2>Browse by VJ</h2></div><div class="vj-grid" id="vjGrid"></div><div style="margin-top:14px"><button type="button" class="vj-pill other" onclick="showPage('others')" style="padding:14px 22px;font-size:14px">Other VJs - View Movies by other VJs</button></div></section></div>
@@ -1851,47 +1737,5 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
  applyPlans();
 })();
 </script>
-
-<style id="mj-signature-palette-v4">
-/* M J STREAMS Signature: logo-matched black, scarlet and silver. Layout and application logic remain intact. */
-:root{--red:#ff1724;--green:#ff1724;--bg:#08080a;--surface:#141418;--card:#141418;--line:#29292f;--muted:#a5a5ad;--mj-ink:#f0f0f3;--mj-paper:#08080a;--mj-red:#ff1724;--mj-silver:#c8cbd3;--mj-soft:#17171c;--mj-shadow:0 18px 48px rgba(0,0,0,.42)}
-html,body,.app{background:#08080a!important;color:#f0f0f3!important}
-.topbar{background:rgba(8,8,10,.96)!important;color:#f0f0f3!important;border-bottom:1px solid #29292f!important;box-shadow:0 8px 30px #0008!important}
-.brand-name{color:#f0f0f3!important}.brand-name span{color:#ff1724!important}
-.menu-btn{background:#17171c!important;border:1px solid #38383f!important;color:#f4f4f6!important;box-shadow:0 0 0 1px #ff17241a}
-.menu-btn:hover,.sign-btn:hover{background:#ff1724!important;border-color:#ff1724!important}
-.search-wrap{background:#151519!important;border:1px solid #303038!important;border-radius:999px!important}
-.search-wrap:focus-within{background:#101014!important;border-color:#ff1724!important;box-shadow:0 0 0 3px #ff17241c!important}
-.search-wrap input{color:#f4f4f6!important}.search-wrap input::placeholder{color:#92929d!important}
-.sign-btn{background:#ff1724!important;border:1px solid #ff1724!important;color:#fff!important;border-radius:999px!important}
-.vj-strip{background:#0c0c0f!important;border-top:1px solid #222229!important;border-bottom:1px solid #222229!important}
-.vj-chip{background:#17171c!important;border:1px solid #303038!important;color:#dedee4!important;border-radius:999px!important}
-.vj-chip.active,.mj-subnav button.active{background:#ff1724!important;border-color:#ff1724!important;color:#fff!important;box-shadow:0 5px 18px #ff172433!important}
-.mj-subnav{background:#101014!important;border-color:#29292f!important}
-.mj-subnav button{color:#c6c6ce!important;border-radius:999px!important}.mj-subnav button:hover{background:#202026!important;border-color:#3b3b44!important;color:#fff!important}
-.page{color:#f0f0f3!important}
-.hero{border:1px solid #323239!important;border-radius:18px!important;background-color:#121216!important;box-shadow:0 20px 55px #0009,0 0 0 1px #ff17240a!important}
-.hero:after{color:#ffffffa8!important;border-color:#ff1724!important}.hero:before{background:linear-gradient(90deg,rgba(5,5,7,.97) 0%,rgba(5,5,7,.79) 43%,rgba(5,5,7,.08) 100%),linear-gradient(0deg,rgba(5,5,7,.9),transparent 68%)!important}
-.featured-badge{border-radius:999px!important;background:#ff1724!important;box-shadow:0 0 22px #ff172433!important}
-.hero h1{color:#fff!important;text-shadow:0 3px 24px #0008!important}.hero-meta,.hero-desc{color:#d0d0d7!important}.hero-meta .vj{color:#ff5b65!important}
-.hero-meta .pill,.hero-meta .rate{background:#17171ccc!important;border:1px solid #ffffff24!important;color:#f1f1f5!important;border-radius:999px!important}
-.btn{border-radius:999px!important;box-shadow:none!important}.btn:hover{box-shadow:0 8px 24px #0005!important;transform:translateY(-2px)}
-.btn-red{background:#ff1724!important;color:#fff!important}.btn-green{background:#ff1724!important;color:#fff!important;border:1px solid #ff1724!important}.btn-green:hover{background:#d90c18!important}
-.hero-dots button{background:#ffffff55!important;border-radius:99px!important}.hero-dots button.on{background:#ff1724!important;border-radius:99px!important}
-.section{color:#f0f0f3!important}.sec-head{border-color:#2b2b32!important}.sec-head h2{color:#f5f5f7!important}.sec-head h2 .ico{background:#ff1724!important;box-shadow:0 0 0 3px #ff17241b!important;border-radius:8px!important}.sec-head .see{border-radius:999px!important;background:#151519!important;border-color:#35353d!important;color:#e9e9ee!important}.sec-head .see:hover{background:#ff1724!important;border-color:#ff1724!important;color:#fff!important}.sec-head .count{background:#ff1724!important;color:#fff!important}.sec-sub,.breadcrumb{color:#a5a5ae!important}.breadcrumb b{color:#f2f2f5!important}
-.row-track{gap:14px!important}.movie-card{border-radius:12px!important;overflow:hidden!important;background:#111115!important;border:1px solid #25252c!important;padding:0 0 10px!important;box-shadow:0 8px 24px #0003!important}.movie-card:hover{transform:translateY(-5px)!important;border-color:#ff1724!important;box-shadow:0 12px 30px #0007,0 0 0 1px #ff172433!important}
-.poster{border-radius:10px!important;border:1px solid #303038!important;background:#17171c!important;box-shadow:none!important;overflow:hidden!important}.poster img{border-radius:9px!important}.movie-card:hover .poster{border-color:#ff1724!important;box-shadow:none!important}.poster-fallback{background:linear-gradient(145deg,#09090b,#26262d 60%,#7d1019)!important;color:#f3f3f6!important}
-.badge-new,.badge-free{background:#ff1724!important;color:#fff!important;border-radius:6px!important}.badge-hd,.badge-nt{background:#d8d9df!important;color:#111!important;border-radius:6px!important}.badge-18{border-color:#ff1724!important}
-.movie-info{padding:10px 10px 4px!important}.movie-title{color:#f4f4f7!important}.movie-vj,.movie-meta{color:#a3a3ad!important}.movie-type-pill{background:#1c1c22!important;border:1px solid #34343c!important;color:#dedee5!important;border-radius:999px!important}.trailer-card-btn{border-radius:999px!important;background:#17171c!important;border:1px solid #393941!important;color:#e8e8ed!important}.trailer-card-btn:hover{background:#ff1724!important;border-color:#ff1724!important;color:#fff!important}
-footer,.footer,.site-footer{background:#0d0d10!important;color:#bdbdc6!important;border-color:#29292f!important}.footer h3,.footer h4,.site-footer h3,.site-footer h4{color:#f1f1f5!important}.footer a,.site-footer a{color:#d0d0d7!important}.footer a:hover,.site-footer a:hover{color:#ff1724!important}
-.bottom-nav,.mobile-nav,.bottom-navigation{background:rgba(10,10,12,.97)!important;border-color:#29292f!important;backdrop-filter:blur(18px)!important}.bottom-nav a,.mobile-nav a,.bottom-navigation a,.bottom-nav button,.mobile-nav button{color:#8f8f9b!important}.bottom-nav .active,.mobile-nav .active,.bottom-navigation .active{color:#ff4650!important}
-.dialog,.modal,.modal-content{background:#121216!important;color:#f0f0f4!important;border:1px solid #303038!important}.dialog input,.dialog textarea,.dialog select,.modal input,.modal textarea,.modal select{background:#09090c!important;color:#f4f4f6!important;border-color:#36363e!important}
-.plan,.mj-plan-edit,.admin-panel{background:#131317!important;color:#eeeef3!important;border-color:#303038!important}.admin-panel input,.admin-panel textarea,.admin-panel select,.mj-plan-edit input,.mj-plan-edit textarea{background:#09090c!important;color:#f4f4f6!important;border-color:#36363e!important}.admin-panel label,.mj-plan-edit label{color:#c1c1ca!important}
-.mj-menu{background:#0d0d11!important;border-color:#29292f!important}.mj-menu button{color:#f2f2f5!important;border-color:#25252c!important}.mj-menu button i{background:#1a1a21!important;color:#ff1724!important}.mj-announce{background:linear-gradient(90deg,#ff1724,#8e0710)!important}
-#mjReqDialog .req-body{background:#121216!important;color:#f0f0f4!important}#mjReqDialog label{color:#c4c4cd!important}#mjReqDialog input,#mjReqDialog textarea{background:#09090c!important;color:#fff!important;border-color:#36363e!important}
-@media(max-width:650px){.hero{margin:12px 12px 0!important;min-height:430px!important;padding:22px!important;border-radius:14px!important}.hero h1{font-size:clamp(32px,9vw,54px)!important;letter-spacing:-1.5px!important}.section{padding-left:14px!important;padding-right:14px!important}.movie-card{flex-basis:clamp(126px,39vw,164px)!important}.sec-head{gap:8px!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
-
 </body>
 </html>
