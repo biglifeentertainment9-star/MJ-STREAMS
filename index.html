@@ -490,13 +490,14 @@ body{ background:#0A0805; background-image: radial-gradient(1100px 500px at 85% 
 .wa-float{ position:fixed; right:16px; bottom:calc(88px + env(safe-area-inset-bottom)); z-index:210; width:52px; height:52px; border-radius:50%; background:#25D366; display:grid; place-items:center; box-shadow:0 12px 30px rgba(37,211,102,.45); border:2px solid rgba(255,255,255,.85); }
 @media(max-width:640px){ .hero{ min-height:520px; } .hero-content{ padding:28px 16px 32px; } }
 
+.menu-btn{display:grid;place-items:center;color:#fff}.menu-btn svg{display:block;width:22px;height:22px}
 </style>
 <base target="_blank">
 </head>
 <body>
 <div class="app">
 <header class="topbar"><div class="topbar-inner">
-<button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="Menu"></button>
+<button type="button" class="menu-btn" onclick="toggleMenu()" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
 <a class="brand" href="/" onclick="event.preventDefault();showPage('home')"><img src="mj-icon.jpg" alt="M J STREAMS"><span class="brand-name">M J <span>STREAMS</span></span></a>
 <div class="search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8c8c9e" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg><input id="searchInput" placeholder="Search Luganda movies, series, VJs..." onkeydown="if(event.key==='Enter')onSearch(this.value)"></div>
 <button type="button" class="sign-btn account-icon-btn" id="signBtn" onclick="openAccountHub()" aria-label="Open account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.6-3.4 3.2-5.4 7.2-5.4s6.6 2 7.2 5.4"></path></svg></button>
