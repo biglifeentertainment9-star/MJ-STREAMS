@@ -493,6 +493,10 @@ body{ background:#0A0805; background-image: radial-gradient(1100px 500px at 85% 
 .menu-btn{display:grid;place-items:center;color:#fff}.menu-btn svg{display:block;width:22px;height:22px}
 </style>
 <base target="_blank">
+<style id="mj-tabs-yellow">
+.bottom-nav button.active{color:#f5c518!important;background:rgba(245,197,24,.14)!important;box-shadow:inset 0 0 0 1px rgba(245,197,24,.35)!important}
+.bottom-nav button.active svg{stroke:#f5c518!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1755,10 +1759,10 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 
 <div class="bottom-nav" id="bottomNav">
   <button class="active" onclick="navGo(this,'home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Home</button>
-  <button onclick="navGo(this,'movies')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>Movies</button>
-  <button onclick="navGo(this,'series')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M7 2v4M17 2v4M10 10l5 3-5 3z"/></svg>Series</button>
-  <button onclick="navGo(this,'search')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
-  <button onclick="navGo(this,'mylist')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.8-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.8 12c-2.3 4.4-9.8 9-9.8 9z"/></svg>My List</button>
+  <button data-page="movies" onclick="navGo(this,\'movies\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg>Movies</button>
+  <button data-page="series" onclick="navGo(this,\'series\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M7 2v4M17 2v4M10 10l5 3-5 3z"/></svg>Series</button>
+  <button data-page="search" onclick="navGo(this,\'search\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
+  <button data-page="mylist" onclick="navGo(this,\'mylist\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.8-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.8 12c-2.3 4.4-9.8 9-9.8 9z"/></svg>My List</button>
 </div>
 <a class="wa-float" href="https://wa.me/256700000000?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20to%20subscribe" target="_blank" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.9 1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
 <script>
@@ -1767,5 +1771,80 @@ function renderProRows(){try{var list=(typeof movies!=='undefined'&&movies.lengt
 document.addEventListener('DOMContentLoaded',()=>{setTimeout(renderProRows,600);setTimeout(renderProRows,1800);});
 </script>
 
+
+<script>
+(function(){
+  /* --- TELEGRAM (Movies + Series) --- */
+  window.mjGetTgToken = function(){ try{return localStorage.getItem('mj_tg_bot_token')||''}catch(e){return ''} };
+  window.mjSetTgToken = function(t){ try{localStorage.setItem('mj_tg_bot_token',(t||'').trim())}catch(e){} };
+  window.mjResolveTelegram = async function(input){
+    input = String(input||'').trim(); if(!input) return '';
+    if(/^https?:\/\//i.test(input)) return input;
+    var token = window.mjGetTgToken(); if(!token) throw new Error('TOKEN_MISSING');
+    var r = await fetch('https://api.telegram.org/bot'+token+'/getFile?file_id='+encodeURIComponent(input));
+    var j = await r.json().catch(function(){return {}});
+    if(!j.ok) throw new Error('FILE_NOT_FOUND');
+    return 'https://api.telegram.org/file/bot'+token+'/'+j.result.file_path;
+  };
+  function addTokenUI(){
+    var form = document.getElementById('adminMovieForm');
+    if(!form || document.getElementById('mjTgTokenInput')) return;
+    var box = document.createElement('div'); box.className='admin-field full';
+    box.innerHTML = '<label>Telegram Bot Token</label><input id="mjTgTokenInput" placeholder="Bot Token" autocomplete="off">'
+      + '<button type="button" class="btn btn-red" id="mjSaveTgTokenBtn" style="margin-top:8px">SAVE</button> <span id="mjTgTokenMsg" style="color:#2ee66b;font-size:12px"></span>';
+    form.insertBefore(box, form.firstChild);
+    document.getElementById('mjTgTokenInput').value = window.mjGetTgToken();
+    document.getElementById('mjSaveTgTokenBtn').onclick = function(){ window.mjSetTgToken(document.getElementById('mjTgTokenInput').value); document.getElementById('mjTgTokenMsg').textContent='Saved'; };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addTokenUI); else addTokenUI();
+  setTimeout(addTokenUI, 800);
+  async function resolveIfFileId(v){ v=String(v||'').trim(); if(!v||/^https?:\/\//i.test(v)) return v; return await window.mjResolveTelegram(v); }
+  if(window.submitAdminMovieUpload && !window.__mjTgM){
+    window.__mjTgM=true; var origM=window.submitAdminMovieUpload;
+    window.submitAdminMovieUpload=async function(){
+      try{
+        var vEl=document.getElementById('admVideo'), tEl=document.getElementById('admTrailer');
+        if(vEl&&vEl.value) vEl.value=await resolveIfFileId(vEl.value);
+        if(tEl&&tEl.value){ try{ tEl.value=await resolveIfFileId(tEl.value); }catch(e){} }
+      }catch(e){ alert(e.message==='TOKEN_MISSING'?'Paste Telegram Bot Token first.':'Invalid file_id.'); return; }
+      return origM.apply(this,arguments);
+    };
+  }
+  if(window.saveAdminSeries && !window.__mjTgS){
+    window.__mjTgS=true; var origS=window.saveAdminSeries;
+    window.saveAdminSeries=async function(e){
+      try{
+        if(window.seriesDraftSeasons){ for(var si=0;si<window.seriesDraftSeasons.length;si++){ var eps=window.seriesDraftSeasons[si].episodes||[]; for(var ei=0;ei<eps.length;ei++){ if(eps[ei].videoUrl) eps[ei].videoUrl=await resolveIfFileId(eps[ei].videoUrl); } } }
+        var tr=document.getElementById('serTrailer'); if(tr&&tr.value){ try{ tr.value=await resolveIfFileId(tr.value); }catch(e){} }
+      }catch(err){ alert('Invalid file_id.'); if(e&&e.preventDefault) e.preventDefault(); return; }
+      return origS.apply(this,arguments);
+    };
+  }
+  if(window.saveSeriesEpisode && !window.__mjTgE){
+    window.__mjTgE=true; var origE=window.saveSeriesEpisode;
+    window.saveSeriesEpisode=async function(e,id,si,ei){
+      try{ var inp=document.getElementById('epVideo'); if(inp&&inp.value) inp.value=await resolveIfFileId(inp.value); }
+      catch(err){ alert('Invalid file_id.'); if(e&&e.preventDefault) e.preventDefault(); return; }
+      return origE.apply(this,arguments);
+    };
+  }
+  /* --- BOTTOM TABS: yellow highlight, sync on every page change --- */
+  var MAP={home:'home',movies:'movies',series:'series',search:'search',mylist:'mylist',livetv:'livetv',nontranslated:'movies',trending:'movies',genres:'movies',vjs:'movies',others:'movies'};
+  var lastTab='home';
+  function syncTabs(page){
+    var target=MAP[page];
+    if(page==='detail'){ target=lastTab; } else if(target){ lastTab=target; } else { target=''; }
+    document.querySelectorAll('.bottom-nav button').forEach(function(b){
+      b.classList.toggle('active', !!target && b.getAttribute('data-page')===target);
+    });
+  }
+  if(window.showPageBase && !window.__mjTabs){
+    window.__mjTabs=true; var origP=window.showPageBase;
+    window.showPageBase=function(p){ var r=origP.apply(this,arguments); try{ syncTabs(typeof p==='string'?p:(window.currentPage||'home')); }catch(e){} return r; };
+  }
+  setTimeout(function(){ try{ syncTabs(window.currentPage||'home'); }catch(e){} }, 500);
+})();
+</script>
 </body>
+
 </html>
