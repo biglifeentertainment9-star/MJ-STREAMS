@@ -246,24 +246,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div class="search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8c8c9e" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg><input id="searchInput" placeholder="Search Luganda movies, series, VJs..." onkeydown="if(event.key==='Enter')onSearch(this.value)"></div>
 <button type="button" class="sign-btn account-icon-btn" id="signBtn" onclick="openAccountHub()" aria-label="Open account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.6-3.4 3.2-5.4 7.2-5.4s6.6 2 7.2 5.4"></path></svg></button>
 </div>
-<div id="mobileNav" class="mj-menu" style="display:none;flex-direction:column">
-<button type="button" onclick="toggleMenu();showPage('subscribe')"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><span><b>Go Premium</b><small id="mjMenuPlanHint">See subscription plans</small></span></button>
-<button type="button" onclick="toggleMenu();openAccountHub()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.4 3.2-5.4 7.2-5.4s6.6 2 7.2 5.4"/></svg></i><span><b>My Account</b><small>Sign in, profile and invoices</small></span></button>
-<button type="button" onclick="toggleMenu();showPage('mylist')"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.9 3-3 5-3 3.2 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></i><span><b>My List</b><small>Movies you saved to watch later</small></span></button>
-<button type="button" id="mjMenuRequest" onclick="toggleMenu();mjOpenRequest()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><span><b>Request a Movie</b><small>Tell us what to translate next</small></span></button>
-<button type="button" onclick="toggleMenu();mjInstall()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M5 20h14"/></svg></i><span><b>Install App</b><small>Add M J STREAMS to your home screen</small></span></button>
-<button type="button" onclick="toggleMenu();mjShareSite()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-3.9M8.2 13.2l7.6 3.9"/></svg></i><span><b>Share M J STREAMS</b><small>Send the site to friends</small></span></button>
-<button type="button" onclick="toggleMenu();mjSupport()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.2 2.2 2.3 4.3 4.5 4.5l1.3-1.3-1.9-1-.8.7c-.8-.3-1.6-1.1-1.9-1.9l.7-.8-1-1.9z"/></svg></i><span><b>WhatsApp Support</b><small>Payments and help</small></span></button>
-</div>
+<div id="mobileNav" style="display:none;flex-wrap:wrap;gap:8px;padding:10px 4%;border-top:1px solid #222"><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('home')">Home</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('movies')">Movies</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('series')">Series</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('nontranslated')">Non Translated</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('trending')">Trending</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('vjs')">VJs</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('others')">Other VJs</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('livetv')">Live TV</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('genres')">Genres</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('profile')">Profile</button><button type="button" style="background:#1a1a24;padding:8px 13px;border-radius:999px;font-size:12px" onclick="showPage('subscribe')">Go Premium</button></div>
 </header>
 
 <div class="vj-strip" id="vjStrip"><button type="button" class="vj-chip active" data-vj="All" onclick="clearVJFilter(this)">All VJs</button></div>
 
-<nav class="mj-subnav" id="mjSubnav" aria-label="Browse"><button type="button" data-page="home" class="active" onclick="showPage('home')">Home</button><button type="button" data-page="movies" onclick="showPage('movies')">Movies</button><button type="button" data-page="series" onclick="showPage('series')">Series</button><button type="button" data-page="trending" onclick="showPage('trending')">Trending</button><button type="button" data-page="livetv" onclick="showPage('livetv')">Live TV</button><button type="button" data-page="vjs" onclick="showPage('vjs')">VJs</button><button type="button" data-page="genres" onclick="showPage('genres')">Genres</button><button type="button" data-page="mylist" onclick="showPage('mylist')">My List</button><button type="button" data-page="profile" onclick="showPage('profile')">Profile</button></nav>
 <div id="page-home" class="page active">
 <section class="hero"><div class="hero-bg" id="heroBg">M J STREAMS</div><div class="hero-bg2" id="heroPoster">YOUR<br>MOVIES</div><div class="hero-content"><span class="featured-badge">FEATURED</span><h1 id="featuredTitle">YOUR MOVIE LIBRARY IS GETTING READY</h1><div class="hero-meta"><span class="vj"><span id="featuredVJ">M J STREAMS</span></span><span id="featuredYear"></span><span class="pill" id="featuredGenre"></span><span class="rate"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f5c518"><path d="M12 2l2.4 4.9 5.6.8-4 4 1 5.5-5-2.6-5 2.6 1-5.5-4-4 5.6-.8z"/></svg> <span id="featuredRating"></span></span></div><p class="hero-desc" id="featuredDesc">Your real movies will appear here once they are connected to M J STREAMS.</p><div class="hero-btns"><button type="button" class="btn btn-red" id="heroPlayBtn" style="display:none" onclick="watchFeatured()">▶ Watch Now</button><button type="button" class="btn btn-green" onclick="showPage('subscribe')">Subscribe</button></div><div class="hero-dots" id="heroDots" style="display:none"><button type="button" class="on" onclick="setFeatured(0)"></button><button type="button" onclick="setFeatured(1)"></button><button type="button" onclick="setFeatured(2)"></button><button type="button" onclick="setFeatured(3)"></button></div></div></section>
 
-<div id="mjHomeDynamic"></div>
 <section class="section"><div class="sec-head"><h2><span class="ico">F</span> Free Movies</h2><button type="button" class="see" onclick="showPage('movies')">See all</button></div><div class="row-track" id="freeRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">TV</span> Live TV Channels</h2><button type="button" class="see" onclick="showPage('livetv')">See all</button></div><div class="row-track" id="tvRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">N</span> New Releases</h2><button type="button" class="see" onclick="showPage('movies')">See all</button></div><div class="row-track" id="newRow"></div></section>
@@ -320,6 +310,17 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div id="page-detail" class="page">
 <p class="breadcrumb"><button type="button" onclick="showPage('home')">Home</button> › <b id="detailBreadcrumbVJ">Movies</b> › <b id="detailBreadcrumbTitle">Movie</b></p>
 
+<section class="trailer-section" id="detailTrailerSection">
+<h2>Watch Trailer</h2>
+<div class="trailer-frame" id="detailTrailerPlayer"><div class="trailer-placeholder">Trailer Coming Soon</div></div>
+<div class="trailer-actions">
+<button type="button" class="btn btn-red" id="detailWatchFull">▶ Watch Full Movie</button>
+<button type="button" class="btn btn-green" id="detailDownload">Download</button>
+<button type="button" class="btn" id="detailWatchlist">Add to Watchlist</button>
+<button type="button" class="btn" id="detailShare">Share</button>
+<button type="button" class="btn" id="detailSaveInline">+ Add to My List</button>
+</div>
+</section>
 
 <div class="luga-detail-top">
 <div class="detail-poster" id="detailPoster">M J STREAMS</div>
@@ -336,25 +337,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 </div>
 <p id="detailMeta" style="font-size:12px;color:var(--muted)"></p>
 <div class="detail-actions">
-<button type="button" class="btn btn-red" id="detailPlayTop" onclick="mjPlayTop()">▶ Play</button>
 <button type="button" class="btn btn-green" id="detailSave" onclick="toggleSave(currentMovieId)">+ Add to My List</button>
 <button type="button" class="btn" style="background:#1b1b26;border:1px solid #323242" onclick="shareCurrentMovie()">Share</button>
-<button type="button" class="btn" style="background:#1b1b26;border:1px solid #323242" onclick="openTrailer(currentMovieId)">Trailer</button><button type="button" class="btn" style="background:#1b1b26;border:1px solid #323242" onclick="startDownload(currentMovieId)">Download</button>
+<button type="button" class="btn" style="background:#1b1b26;border:1px solid #323242" onclick="openTrailer(currentMovieId)">Watch Trailer</button>
 </div>
 </div>
 </div>
 
-<section class="trailer-section" id="detailTrailerSection">
-<h2>Watch Trailer</h2>
-<div class="trailer-frame" id="detailTrailerPlayer"><div class="trailer-placeholder">Trailer Coming Soon</div></div>
-<div class="trailer-actions">
-<button type="button" class="btn btn-red" id="detailWatchFull">▶ Watch Full Movie</button>
-<button type="button" class="btn btn-green" id="detailDownload">Download</button>
-<button type="button" class="btn" id="detailWatchlist">Add to Watchlist</button>
-<button type="button" class="btn" id="detailShare">Share</button>
-<button type="button" class="btn" id="detailSaveInline">+ Add to My List</button>
-</div>
-</section>
 <div class="detail-box" id="detailAccess"></div>
 
 <!-- Episodes container for Series -->
@@ -853,7 +842,7 @@ function openMovieBase(id,scrollTrailer=false){
   } else if(!currentUser){
     access.innerHTML=`<div class="access-panel"><h3>Premium movie - subscription required</h3><p>Sign in or create an account, then choose a subscription to watch or download the full movie. The trailer above is free.</p><div class="access-actions"><button type="button" class="btn btn-green" onclick="openCreateAccount(${id})">Create Free Account</button><button type="button" class="btn" style="border:1px solid #45454d;background:#202026" onclick="openSignIn(${id})">Sign In</button></div></div>`;
   } else if(!paidPlan){
-    access.innerHTML=`<div class="access-panel"><h3>Subscribe to watch this premium movie</h3><p>The trailer is free. Choose a plan to watch or download the full movie.</p><div class="plans">${mjPlansMini()}</div></div>`;
+    access.innerHTML=`<div class="access-panel"><h3>Subscribe to watch this premium movie</h3><p>The trailer is free. Choose a plan to watch or download the full movie.</p><div class="plans"><div class="plan"><b>DAILY</b><h3>UGX 1,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('DAILY')">Choose</button></div><div class="plan"><b>WEEKLY</b><h3>UGX 3,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('WEEKLY')">Choose</button></div><div class="plan"><b>MONTHLY</b><h3>UGX 10,000</h3><button type="button" class="btn btn-red" onclick="beginPayment('MONTHLY')">Choose</button></div></div></div>`;
   } else {
     access.innerHTML=`<div class="access-panel"><h3 style="color:var(--green)">You are subscribed</h3><p>Your plan: ${paidPlan}. Enjoy your premium movie.</p></div>`;
   }
@@ -892,8 +881,8 @@ function shareCurrentMovie(){let m=movies.find(x=>x.id===currentMovieId);if(!m)r
 let selectedPaymentMethod="MTN MoMo",selectedPlan="DAILY";
 function selectPaymentMethod(method){selectedPaymentMethod=method;document.getElementById("payMTN").classList.toggle("active",method==="MTN MoMo");document.getElementById("payAirtel").classList.toggle("active",method==="Airtel Money")}
 function choosePlan(plan){let key=String(plan).toUpperCase().includes("WEEK")?"WEEKLY":String(plan).toUpperCase().includes("MONTH")?"MONTHLY":"DAILY";beginPayment(key)}
-function beginPayment(plan){selectedPlan=plan;let amount=mjPlanAmount(plan);document.getElementById("paymentPlanLabel").textContent=plan+" • UGX "+amount;document.getElementById("paymentPhone").value=currentUser&&currentUser.phone?currentUser.phone.replace(/^\+256/,""):"";document.getElementById("paymentMessage").textContent="";selectPaymentMethod("MTN MoMo");document.getElementById("paymentDialog").showModal()}
-function submitPaymentRequest(){let phone=document.getElementById("paymentPhone").value.replace(/\D/g,"");if(phone.startsWith("256"))phone=phone.slice(3);if(phone.length!==9){document.getElementById("paymentMessage").textContent="Enter a valid 9-digit Ugandan mobile number.";return}let amount=mjPlanAmount(selectedPlan);let msg=`Hello M J STREAMS. I want the ${selectedPlan} plan (UGX ${amount}). Payment method: ${selectedPaymentMethod}. Mobile number: +256${phone}. Please send official payment instructions and confirm after verification.`;window.open("https://wa.me/256744512203?text="+encodeURIComponent(msg),"_blank");document.getElementById("paymentMessage").textContent="Your payment request is ready in WhatsApp. Your subscription will activate only after payment is verified."}
+function beginPayment(plan){selectedPlan=plan;let amount={DAILY:"1,000",WEEKLY:"3,000",MONTHLY:"10,000"}[plan]||"1,000";document.getElementById("paymentPlanLabel").textContent=plan+" • UGX "+amount;document.getElementById("paymentPhone").value=currentUser&&currentUser.phone?currentUser.phone.replace(/^\+256/,""):"";document.getElementById("paymentMessage").textContent="";selectPaymentMethod("MTN MoMo");document.getElementById("paymentDialog").showModal()}
+function submitPaymentRequest(){let phone=document.getElementById("paymentPhone").value.replace(/\D/g,"");if(phone.startsWith("256"))phone=phone.slice(3);if(phone.length!==9){document.getElementById("paymentMessage").textContent="Enter a valid 9-digit Ugandan mobile number.";return}let amount={DAILY:"1,000",WEEKLY:"3,000",MONTHLY:"10,000"}[selectedPlan];let msg=`Hello M J STREAMS. I want the ${selectedPlan} plan (UGX ${amount}). Payment method: ${selectedPaymentMethod}. Mobile number: +256${phone}. Please send official payment instructions and confirm after verification.`;window.open("https://wa.me/256744512203?text="+encodeURIComponent(msg),"_blank");document.getElementById("paymentMessage").textContent="Your payment request is ready in WhatsApp. Your subscription will activate only after payment is verified."}
 function toast(message){let t=document.getElementById("mjToast");if(!t){t=document.createElement("div");t.id="mjToast";t.style.cssText="position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:9999;background:#15151a;border:1px solid #444;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;max-width:90%;text-align:center";document.body.appendChild(t)}t.textContent=message;t.style.display="block";clearTimeout(window.mjToastTimer);window.mjToastTimer=setTimeout(()=>t.style.display="none",2600)}
 function choosePlan(plan){window.open("https://wa.me/256744512203?text="+encodeURIComponent("Hi M J STREAMS, I want to subscribe: "+plan+" - I will pay with Airtel Money. Please activate me."),"_blank")}
 function markPaid(plan){toast("Subscriptions can only be activated after payment is verified by M J STREAMS support.")}
@@ -1489,199 +1478,5 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 })();
 </script>
 
-<style id="mj-upgrade-css">
-.mj-subnav{display:flex;gap:8px;overflow-x:auto;padding:10px 4%;scrollbar-width:none;border-bottom:1px solid #20202a;background:#0d0d12}
-.mj-subnav::-webkit-scrollbar{display:none}
-.mj-subnav button{flex:0 0 auto;padding:8px 15px;border-radius:999px;border:1px solid #262633;background:#16161e;color:#d4d4dc;font-size:12px;font-weight:700}
-.mj-subnav button.active{background:#e50914;border-color:#e50914;color:#fff}
-.mj-off{display:none!important}
-.mj-prog{height:3px;background:#2a2a36;margin:0 0 6px;border-radius:2px;overflow:hidden}.mj-prog i{display:block;height:100%;background:#e50914}
-.mj-t10{position:relative;flex:0 0 auto}
-.mj-t10>b{position:absolute;left:8px;top:4px;z-index:3;font-size:44px;line-height:1;font-weight:900;color:#e50914;-webkit-text-stroke:1.5px #fff;text-shadow:0 2px 8px rgba(0,0,0,.7);pointer-events:none}
-.mj-dyn .row-track{padding-bottom:10px}
-#detailTrailerSection .trailer-actions{display:none}
-#detailPlayTop{min-width:120px;justify-content:center}
-.detail-actions .btn{flex:1 1 auto;justify-content:center}
-.luga-detail-body{min-width:0;overflow-wrap:anywhere}
-@media(max-width:640px){.luga-detail-top{grid-template-columns:1fr;gap:14px;padding:14px}.luga-detail-top .detail-poster{width:130px;margin:0 auto}.luga-credits{grid-template-columns:1fr 1fr!important}.detail-actions{display:grid;grid-template-columns:1fr 1fr}#detailPlayTop{grid-column:1/-1}}
-.mj-hs-list{max-height:220px;overflow:auto;border:1px solid #2a2a36;border-radius:10px;padding:8px;background:#0d0d12}
-.mj-hs-list label,.mj-hs-grid label{display:flex;gap:8px;align-items:center;padding:6px 4px;font-size:13px;color:#ddd}
-.mj-hs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
-</style>
-<script>
-/* M J STREAMS — Home sections, Continue Watching, Top 10, Trending, VJ rows, detail Play/Resume */
-(function(){
- const HS_KEY='mj_home_sections_v1',PR_KEY='mj_progress_v1',VW_KEY='mj_views_v1';
- const EXIST=[['free','Free Movies','Free Movies'],['live','Live TV Channels','Live TV Channels'],['newr','New Releases','New Releases'],['latest','Latest on M J STREAMS','Latest on'],['series','Translated Series','Translated Series'],['trailers','Latest Trailers','Latest Trailers'],['toprated','Top Rated','Top Rated'],['action','Action','Action'],['nt','Non Translated Movies','Non Translated'],['vj','Browse by VJ','Browse by VJ'],['genre','Browse by Genre','Browse by Genre'],['all','All Movies','All Movies']];
- const DYN=[['cont','Continue Watching'],['mylist','My List'],['top10','Top 10 on M J STREAMS'],['trending','Trending Now'],['vjrows','Rows by VJ']];
- const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
- const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
- const hs=()=>{const d=rd(HS_KEY,{})||{};return{show:d.show||{},dyn:d.dyn||{},titles:d.titles||{},vjRowsCount:d.vjRowsCount==null?3:d.vjRowsCount,top10Mode:d.top10Mode||'auto',top10Ids:d.top10Ids||[]}};
- const dynOn=(h,k)=>h.dyn[k]!==false, title=(h,k,def)=>(h.titles[k]||'').trim()||def;
- const fmt=t=>{t=Math.floor(t||0);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
- window.mjProg=()=>rd(PR_KEY,{});
- const sec=(key,ico,t,inner,see)=>`<section class="section mj-dyn" data-mj="${key}"><div class="sec-head"><h2><span class="ico">${ico}</span> ${escapeHTML(t)}</h2>${see||''}</div><div class="row-track">${inner}</div></section>`;
- const rating=m=>Number(m.rating)||0;
- function renderHome(){
-  const box=document.getElementById('mjHomeDynamic');if(!box)return;
-  const h=hs(),out=[];
-  if(dynOn(h,'cont')){
-   const pr=mjProg();
-   const list=Object.keys(pr).map(id=>({m:movies.find(x=>String(x.id)===id),p:pr[id]})).filter(x=>x.m&&x.p.t>10).sort((a,b)=>b.p.ts-a.p.ts).slice(0,10);
-   if(list.length)out.push(sec('cont','▶',title(h,'cont','Continue Watching'),list.map((x,i)=>{const pc=x.p.d>0?Math.min(100,Math.round(x.p.t/x.p.d*100)):0;return cardHTML(x.m,i).replace('onclick="openMovie('+x.m.id+')"','onclick="mjResume('+x.m.id+')"').replace('<div class="movie-info">','<div class="mj-prog"><i style="width:'+pc+'%"></i></div><div class="movie-info">')}).join('')));
-  }
-  if(dynOn(h,'mylist')){const l=movies.filter(m=>isSaved(m.id));if(l.length)out.push(sec('mylist','♥',title(h,'mylist','My List'),l.map((m,i)=>cardHTML(m,i)).join(''),`<button type="button" class="see" onclick="showPage('mylist')">See all</button>`))}
-  if(dynOn(h,'top10')&&movies.length){
-   let t=[];if(h.top10Mode==='manual')t=h.top10Ids.map(id=>movies.find(m=>m.id===id)).filter(Boolean);
-   if(!t.length)t=[...movies].sort((a,b)=>rating(b)-rating(a)).slice(0,10);
-   out.push(sec('top10','10',title(h,'top10','Top 10 on M J STREAMS'),t.slice(0,10).map((m,i)=>`<div class="mj-t10"><b>${i+1}</b>${cardHTML(m,i)}</div>`).join('')));
-  }
-  if(dynOn(h,'trending')&&movies.length){
-   const v=rd(VW_KEY,{});const t=[...movies].sort((a,b)=>(v[b.id]||0)-(v[a.id]||0)||rating(b)-rating(a)).slice(0,12);
-   out.push(sec('trending','🔥',title(h,'trending','Trending Now'),t.map((m,i)=>cardHTML(m,i)).join(''),`<button type="button" class="see" onclick="showPage('trending')">See all</button>`));
-  }
-  if(dynOn(h,'vjrows')&&h.vjRowsCount>0){
-   mainVJs.slice(0,-1).map(v=>({v,l:movies.filter(m=>m.vj===v)})).filter(x=>x.l.length).sort((a,b)=>b.l.length-a.l.length).slice(0,h.vjRowsCount).forEach(x=>out.push(sec('vj_'+x.v,'VJ','Translated by '+x.v,x.l.slice(0,12).map((m,i)=>cardHTML(m,i)).join(''),`<button type="button" class="see" onclick="filterByVJ('${escapeHTML(x.v)}')">See all</button>`)));
-  }
-  box.innerHTML=out.join('');
-  document.querySelectorAll('#page-home section.section:not(.mj-dyn)').forEach(sc=>{const h2=sc.querySelector('.sec-head h2');if(!h2)return;const tx=h2.textContent;const e=EXIST.find(x=>tx.includes(x[2]));sc.classList.toggle('mj-off',!!(e&&h.show[e[0]]===false))});
- }
- const _ra=window.renderAll;window.renderAll=function(){const r=_ra.apply(this,arguments);try{renderHome()}catch(e){console.warn(e)}return r};
- /* progress capture + resume */
- let last=0;
- document.addEventListener('timeupdate',e=>{const v=e.target;if(!v||v.id!=='mjMovieVideo'||mjInlineMode!=='full')return;const n=Date.now();if(n-last<4000)return;last=n;const m=movies.find(x=>x.id===currentMovieId);if(!m||!(v.duration>0)||v.currentTime<5)return;const pr=mjProg();
-  if(v.currentTime/v.duration>.95){delete pr[m.id]}else{const o={t:v.currentTime,d:v.duration,ts:n};if(m.type==='Series'&&mjCurrentEpisode&&mjCurrentEpisode.id===m.id){o.si=mjCurrentEpisode.si;o.ei=mjCurrentEpisode.ei}pr[m.id]=o}wr(PR_KEY,pr)},true);
- document.addEventListener('loadedmetadata',e=>{const v=e.target;if(v&&v.id==='mjMovieVideo'&&window.mjResumeFor===currentMovieId&&window.mjResumeAt>1){try{v.currentTime=Math.min(window.mjResumeAt,(v.duration||1e9)-2)}catch(_){}window.mjResumeAt=0;window.mjResumeFor=null}},true);
- window.mjResume=function(id){const m=movies.find(x=>x.id===id);if(!m)return;const p=mjProg()[id]||{};window.mjResumeFor=id;window.mjResumeAt=p.t||0;
-  if(m.type==='Series'){openMovie(id);playSeriesEpisode(id,p.si||0,p.ei||0);return}openFullMovie(id)};
- window.mjPlayTop=function(){const m=movies.find(x=>x.id===currentMovieId);if(!m)return;const p=mjProg()[m.id];if(p&&p.t>10)return mjResume(m.id);
-  if(m.type==='Series'){const si=(m.seasons||[]).findIndex(x=>(x.episodes||[]).length);if(si<0){toast('No episodes added yet');return}playSeriesEpisode(m.id,si,0);return}openFullMovie(m.id)};
- const _om=window.openMovie;window.openMovie=function(id){const v=rd(VW_KEY,{});v[id]=(v[id]||0)+1;wr(VW_KEY,v);const r=_om.apply(this,arguments);const b=document.getElementById('detailPlayTop'),p=mjProg()[id];if(b)b.textContent=p&&p.t>10?'▶ Resume '+fmt(p.t):'▶ Play';return r};
- const _sp=window.showPage;window.showPage=function(pg,fb){const r=_sp.call(this,pg,fb);document.querySelectorAll('#mjSubnav button').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));if(currentPage==='home')try{renderHome()}catch(e){}return r};
- /* ADMIN: new tab HOME SECTIONS (added only, nothing removed) */
- const tabs=document.querySelector('#page-admin .admin-tabs'),admin=document.querySelector('#page-admin .admin-page');
- if(tabs&&admin){
-  const b=document.createElement('button');b.type='button';b.dataset.adminTab='homesections';b.textContent='HOME SECTIONS';b.onclick=()=>openAdminTab('homesections');tabs.appendChild(b);
-  const pg=document.createElement('div');pg.className='admin-tab-page';pg.id='admin-tab-homesections';admin.appendChild(pg);
-  const _oat=window.openAdminTab;window.openAdminTab=function(id){const r=_oat.apply(this,arguments);if(id==='homesections')form();return r};
-  function form(){const h=hs();const chk=(id,on,l)=>`<label><input type="checkbox" id="${id}" ${on?'checked':''}> ${l}</label>`;
-   pg.innerHTML=`<section class="admin-panel"><h2>HOME SECTIONS</h2><p style="color:#999;font-size:12px;margin-bottom:12px">Choose which sections show on Home, rename the new ones, and control the Top 10 list.</p>
-   <h3 style="font-size:13px;margin:6px 0">New sections</h3><div class="mj-hs-grid">${DYN.map(d=>chk('hsd_'+d[0],dynOn(h,d[0]),d[1])).join('')}</div>
-   <div class="admin-setting-grid" style="margin-top:12px">${DYN.slice(0,4).map(d=>`<div><label for="hst_${d[0]}">${d[1]} title</label><input id="hst_${d[0]}" value="${escapeHTML(h.titles[d[0]]||'')}" placeholder="${escapeHTML(d[1])}"></div>`).join('')}<div><label for="hsVjCount">VJ rows on Home (0-8)</label><input id="hsVjCount" type="number" min="0" max="8" value="${h.vjRowsCount}"></div></div>
-   <h3 style="font-size:13px;margin:14px 0 6px">Existing sections</h3><div class="mj-hs-grid">${EXIST.map(e=>chk('hse_'+e[0],h.show[e[0]]!==false,e[1])).join('')}</div>
-   <h3 style="font-size:13px;margin:14px 0 6px">Top 10 list</h3><div class="admin-field"><label for="hsTopMode">Top 10 mode</label><select id="hsTopMode"><option value="auto" ${h.top10Mode==='auto'?'selected':''}>Automatic (highest rating)</option><option value="manual" ${h.top10Mode==='manual'?'selected':''}>Manual (tick up to 10 titles, in list order)</option></select></div>
-   <div class="mj-hs-list" style="margin-top:8px">${movies.length?movies.map(m=>`<label><input type="checkbox" class="hsTop" value="${m.id}" ${h.top10Ids.includes(m.id)?'checked':''}> ${escapeHTML(m.title)} <small style="color:#888">· ${escapeHTML(m.vj||'')}</small></label>`).join(''):'<small style="color:#888">No movies yet.</small>'}</div>
-   <div class="admin-actions"><button type="button" class="btn btn-green" id="hsSave">SAVE HOME SECTIONS</button><button type="button" class="btn" style="border:1px solid #444" id="hsReset">RESET TO DEFAULT</button><button type="button" class="btn" style="border:1px solid #444" id="hsClear">CLEAR TRENDING + CONTINUE WATCHING (this device)</button></div><p class="form-note" id="hsMsg"></p></section>`;
-   document.getElementById('hsSave').onclick=()=>{const v={show:{},dyn:{},titles:{},vjRowsCount:Math.max(0,Math.min(8,parseInt(document.getElementById('hsVjCount').value)||0)),top10Mode:document.getElementById('hsTopMode').value,top10Ids:[...pg.querySelectorAll('.hsTop:checked')].map(x=>Number(x.value)).slice(0,10)};
-    DYN.forEach(d=>{v.dyn[d[0]]=document.getElementById('hsd_'+d[0]).checked;const t=document.getElementById('hst_'+d[0]);if(t)v.titles[d[0]]=t.value.trim()});EXIST.forEach(e=>{v.show[e[0]]=document.getElementById('hse_'+e[0]).checked});
-    wr(HS_KEY,v);renderAll();document.getElementById('hsMsg').textContent='Saved. Home updated.'};
-   document.getElementById('hsReset').onclick=()=>{try{localStorage.removeItem(HS_KEY)}catch(e){}renderAll();form();document.getElementById('hsMsg').textContent='Reset to default.'};
-   document.getElementById('hsClear').onclick=()=>{try{localStorage.removeItem(PR_KEY);localStorage.removeItem(VW_KEY)}catch(e){}renderAll();document.getElementById('hsMsg').textContent='Cleared on this device.'};
-  }
- }
- try{renderAll()}catch(e){}
-})();
-</script>
-<style id="mj-menu-css">
-.mj-menu{background:#0d0d12;border-top:1px solid #222;padding:6px 4% 10px;gap:0}
-.mj-menu button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid #1b1b24;color:#fff}
-.mj-menu button:last-child{border-bottom:0}
-.mj-menu button i{font-style:normal;flex:0 0 38px;height:38px;border-radius:12px;background:#1a1a24;display:grid;place-items:center;font-size:17px;color:#e50914}
-.mj-menu button span{display:flex;flex-direction:column;gap:2px}
-.mj-menu button i svg{width:20px;height:20px;display:block}.mj-menu button b{font-size:14px}.mj-menu button small{font-size:11px;color:#8c8c9e}
-.mj-announce{display:none;align-items:center;justify-content:center;gap:10px;padding:9px 4%;background:linear-gradient(90deg,#e50914,#a1060d);color:#fff;font-size:12px;font-weight:700;text-align:center}
-.mj-announce button{background:#00000040;border-radius:50%;width:22px;height:22px;color:#fff;font-size:13px;flex:none}
-#mjReqDialog .req-body{padding:22px}#mjReqDialog label{display:block;font-size:11px;color:#aaa;margin:12px 0 5px}
-#mjReqDialog input,#mjReqDialog textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #333;background:#09090c;color:#fff;font:inherit}
-.mj-plan-edit{background:#15151b;border:1px solid #30303a;border-radius:12px;padding:14px;margin-top:12px}
-.mj-plan-edit h3{font-size:13px;margin-bottom:8px;color:#fff;letter-spacing:.5px}
-.mj-plan-edit textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #333;background:#09090c;color:#fff;font:inherit;min-height:92px}
-.mj-plan-edit .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mj-plan-edit label{font-size:11px;color:#aaa;display:block;margin-bottom:5px}
-.mj-plan-edit input[type=text],.mj-plan-edit input[type=number]{width:100%;padding:11px;border-radius:8px;border:1px solid #333;background:#09090c;color:#fff}
-@media(max-width:650px){.mj-plan-edit .row{grid-template-columns:1fr 1fr}}
-</style>
-<script>
-/* M J STREAMS — editable subscription plans, new hamburger menu, announcement bar, request-a-movie, install/share */
-(function(){
- const KEY='mj_plans_v1';
- const DEF={plans:[
-  {id:'DAILY',name:'Daily',price:1000,days:1,popular:false,features:['All Full Movies - 24 Hours','HD Quality','1 Device','Download 1 Movie']},
-  {id:'WEEKLY',name:'Weekly',price:3000,days:7,popular:true,features:['All Movies + TV Series','HD - No Ads','2 Devices','Download 5 Movies']},
-  {id:'MONTHLY',name:'Monthly',price:10000,days:30,popular:false,features:['All Movies + Series + Trending','HD - No Ads','3 Devices','Unlimited Downloads']}],
-  payDial:'*185#',payNumber:'+256 744 512 203',payName:'M J STREAMS',announceOn:false,announce:'',requestOn:true};
- const $=s=>document.querySelector(s);
- const esc=v=>typeof escapeHTML==='function'?escapeHTML(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const fmt=n=>Number(n||0).toLocaleString('en-US');
- const dur=d=>d===1?'1 Day':d+' Days';
- function cfg(){
-  let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-  const c=JSON.parse(JSON.stringify(DEF));
-  if(Array.isArray(s.plans))c.plans=c.plans.map((p,i)=>{const o=s.plans[i]||{};return{id:p.id,name:String(o.name||p.name).trim()||p.name,price:Math.max(0,parseInt(o.price)||p.price),days:Math.max(1,parseInt(o.days)||p.days),popular:'popular' in o?!!o.popular:p.popular,features:Array.isArray(o.features)&&o.features.length?o.features.map(x=>String(x).trim()).filter(Boolean):p.features}});
-  ['payDial','payNumber','payName'].forEach(k=>{if(typeof s[k]==='string'&&s[k].trim())c[k]=s[k].trim()});
-  if(typeof s.announce==='string')c.announce=s.announce.trim();
-  c.announceOn=!!s.announceOn&&!!c.announce;
-  if('requestOn' in s)c.requestOn=!!s.requestOn;
-  return c;
- }
- window.mjPlansCfg=cfg;
- window.mjPlanAmount=function(key){const p=cfg().plans.find(x=>x.id===String(key).toUpperCase());return fmt(p?p.price:cfg().plans[0].price)};
- window.mjPlansMini=function(){return cfg().plans.map(p=>`<div class="plan"><b>${esc(p.name.toUpperCase())}</b><h3>UGX ${fmt(p.price)}</h3><p style="color:#999;font-size:11px">${dur(p.days)}</p><button type="button" class="btn btn-red" onclick="beginPayment('${p.id}')">Choose</button></div>`).join('')};
- function applyPlans(){
-  const c=cfg(),P=c.plans;
-  const wrap=$('#page-subscribe .plans');
-  if(wrap)wrap.innerHTML=P.map(p=>{const tag=(p.name+' - UGX '+fmt(p.price)).replace(/['"]/g,'');return `<div class="plan${p.popular?' hot':''}">${p.popular?'<span class="plan-tag">MOST POPULAR</span>':''}<strong${p.popular?' style="color:#ff6b72"':''}>${esc(p.name.toUpperCase())}</strong><h3>UGX ${fmt(p.price)}</h3><p style="color:#999;font-size:11px">${dur(p.days)}</p><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('${tag.toUpperCase()}')">Choose ${esc(p.name)}</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('${tag.toUpperCase()}')">Payment help</button></div>`}).join('');
-  const cheap=[...P].sort((a,b)=>a.price-b.price)[0];
-  const bn=$('.plans-banner>div');
-  if(bn)bn.innerHTML=`<h3>Unlimited Luganda movies from UGX ${fmt(cheap.price)} ${cheap.days===1?'a day':'for '+dur(cheap.days).toLowerCase()}</h3><p>${P.map(p=>esc(p.name)+' UGX '+fmt(p.price)).join(' • ')}. MTN MoMo or Airtel Money.</p>`;
-  document.querySelectorAll('.footer-contact a[href="/subscribe"]').forEach((a,i)=>{if(P[i])a.textContent=P[i].name+' UGX '+fmt(P[i].price)+' - Subscribe'});
-  const ol=$('#page-subscribe .pay-box ol');
-  if(ol)ol.innerHTML=`<li>Dial <b>${esc(c.payDial)}</b> - Send Money</li><li>Send to: <code>${esc(c.payNumber)}</code> - ${esc(c.payName)}</li><li>Tap WhatsApp, send screenshot + your plan.</li>`;
-  const hint=$('#mjMenuPlanHint');if(hint)hint.textContent='From UGX '+fmt(cheap.price)+' '+(cheap.days===1?'a day':'for '+dur(cheap.days).toLowerCase());
-  const rq=$('#mjMenuRequest');if(rq)rq.classList.toggle('mj-off',!c.requestOn);
-  const an=$('#mjAnnounce');
-  if(an){let closed=false;try{closed=sessionStorage.getItem('mj_ann_closed')===c.announce}catch(e){}an.style.display=(c.announceOn&&!closed)?'flex':'none';const t=$('#mjAnnounceText');if(t)t.textContent=c.announce}
- }
- window.mjApplyPlans=applyPlans;
-
- /* announcement bar */
- const hdr=$('header.topbar');
- if(hdr&&!$('#mjAnnounce')){const a=document.createElement('div');a.id='mjAnnounce';a.className='mj-announce';a.innerHTML='<span id="mjAnnounceText"></span><button type="button" aria-label="Close" id="mjAnnounceX">×</button>';hdr.insertAdjacentElement('afterend',a);
-  a.querySelector('#mjAnnounceX').onclick=()=>{a.style.display='none';try{sessionStorage.setItem('mj_ann_closed',cfg().announce)}catch(e){}}}
-
- /* request a movie */
- if(!$('#mjReqDialog')){const dg=document.createElement('dialog');dg.className='dialog';dg.id='mjReqDialog';dg.innerHTML=`<div class="req-body"><button type="button" class="close-x" style="position:relative;float:right" onclick="document.getElementById('mjReqDialog').close()">X</button><h2 style="font-size:20px">Request a Movie</h2><p style="color:#999;font-size:12px;margin-top:4px">Tell us what you want translated next. We reply on WhatsApp.</p><label for="mjReqTitle">Movie or series name</label><input id="mjReqTitle" placeholder="e.g. Fast &amp; Furious 9"><label for="mjReqVJ">Preferred VJ (optional)</label><input id="mjReqVJ" placeholder="e.g. VJ Junior"><label for="mjReqNote">Extra note (optional)</label><textarea id="mjReqNote" rows="2"></textarea><button type="button" class="btn btn-green" style="width:100%;justify-content:center;margin-top:16px" onclick="mjSendRequest()">Send on WhatsApp</button><p id="mjReqMsg" style="font-size:12px;color:#ff8a8a;margin-top:8px"></p></div>`;document.body.appendChild(dg)}
- window.mjOpenRequest=function(){const d=$('#mjReqDialog');if(!d)return;$('#mjReqMsg').textContent='';d.showModal()};
- window.mjSendRequest=function(){const t=$('#mjReqTitle').value.trim();if(!t){$('#mjReqMsg').textContent='Please type the movie name.';return}const vj=$('#mjReqVJ').value.trim(),n=$('#mjReqNote').value.trim();window.open('https://wa.me/256744512203?text='+encodeURIComponent('Hi M J STREAMS, please add this movie: '+t+(vj?' (VJ: '+vj+')':'')+(n?' - '+n:'')),'_blank');$('#mjReqDialog').close();$('#mjReqTitle').value=$('#mjReqVJ').value=$('#mjReqNote').value=''};
-
- /* install / share / support */
- let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
- window.mjInstall=async function(){if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches){toast('Already installed.');return}if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}toast('In Chrome tap the menu (⋮) then "Add to Home screen". On iPhone tap Share then "Add to Home Screen".')};
- window.mjShareSite=function(){const url=location.href.split('#')[0];if(navigator.share){navigator.share({title:'M J STREAMS',text:'Watch Luganda translated movies on M J STREAMS',url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Site link copied'),()=>toast(url))}else{toast(url)}};
- window.mjSupport=function(){window.open('https://wa.me/256744512203?text='+encodeURIComponent('Hi M J STREAMS, I need help.'),'_blank')};
-
- /* ADMIN: subscription plans + payment + promotions inside SETTINGS tab */
- const sp=$('#admin-tab-settings');
- function planForm(){
-  const c=cfg();
-  return `<section class="admin-panel" id="mjPlansPanel"><h2>SUBSCRIPTION PLANS</h2><p style="color:#999;font-size:12px">Change prices, days and benefits any time. The Subscribe page, Home banner, footer, movie pop-ups and payment forms all update.</p>${c.plans.map((p,i)=>`<div class="mj-plan-edit"><h3>${p.id} PLAN</h3><div class="row"><div><label>Plan name</label><input type="text" id="mjPn${i}" value="${esc(p.name)}"></div><div><label>Price (UGX)</label><input type="number" min="0" step="100" id="mjPp${i}" value="${p.price}"></div><div><label>Duration (days)</label><input type="number" min="1" id="mjPd${i}" value="${p.days}"></div></div><label style="margin-top:10px">Benefits (one per line)</label><textarea id="mjPf${i}">${esc(p.features.join('\n'))}</textarea><label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px;color:#ddd"><input type="checkbox" id="mjPh${i}" ${p.popular?'checked':''} style="width:auto"> Show "MOST POPULAR" tag</label></div>`).join('')}
-  <h2 style="margin-top:20px">PAYMENT &amp; PROMOTIONS</h2><div class="admin-setting-grid" style="margin-top:10px"><div><label for="mjPayDial">Dial code shown to customers</label><input id="mjPayDial" value="${esc(c.payDial)}"></div><div><label for="mjPayNum">Send money to (number)</label><input id="mjPayNum" value="${esc(c.payNumber)}"></div><div><label for="mjPayName">Registered name</label><input id="mjPayName" value="${esc(c.payName)}"></div><div><label for="mjReqOn">Request a Movie button</label><select id="mjReqOn"><option value="1" ${c.requestOn?'selected':''}>Show</option><option value="0" ${!c.requestOn?'selected':''}>Hide</option></select></div><div style="grid-column:1/-1"><label for="mjAnnText">Announcement bar text (shows under the top bar)</label><input id="mjAnnText" value="${esc(c.announce)}" placeholder="e.g. Weekend offer: Monthly plan UGX 8,000!"></div><div><label for="mjAnnOn">Announcement bar</label><select id="mjAnnOn"><option value="0" ${!c.announceOn?'selected':''}>Hidden</option><option value="1" ${c.announceOn?'selected':''}>Visible</option></select></div></div>
-  <div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjSavePlans()">SAVE PLANS &amp; PAYMENT</button><button type="button" class="btn" style="border:1px solid #444" onclick="mjResetPlans()">RESET TO DEFAULT</button></div><p class="form-note" id="mjPlansMsg"></p></section>`;
- }
- function fillPlanForm(){if(!sp)return;let old=$('#mjPlansPanel');const tmp=document.createElement('div');tmp.innerHTML=planForm();if(old)old.replaceWith(tmp.firstElementChild);else sp.appendChild(tmp.firstElementChild)}
- window.mjSavePlans=function(){
-  if(typeof requireAdmin==='function'&&!requireAdmin())return;
-  const g=id=>document.getElementById(id);
-  const plans=[0,1,2].map(i=>({name:g('mjPn'+i).value.trim(),price:parseInt(g('mjPp'+i).value)||0,days:parseInt(g('mjPd'+i).value)||1,popular:g('mjPh'+i).checked,features:g('mjPf'+i).value.split('\n').map(x=>x.trim()).filter(Boolean)}));
-  if(plans.some(p=>!p.name||p.price<=0)){g('mjPlansMsg').textContent='Every plan needs a name and a price above 0.';return}
-  const s={plans,payDial:g('mjPayDial').value.trim(),payNumber:g('mjPayNum').value.trim(),payName:g('mjPayName').value.trim(),requestOn:g('mjReqOn').value==='1',announce:g('mjAnnText').value.trim(),announceOn:g('mjAnnOn').value==='1'};
-  try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){g('mjPlansMsg').textContent='Could not save on this device.';return}
-  try{sessionStorage.removeItem('mj_ann_closed')}catch(e){}
-  applyPlans();g('mjPlansMsg').textContent='Saved. Plans updated everywhere on the site.';toast('Plans saved.')};
- window.mjResetPlans=function(){if(typeof requireAdmin==='function'&&!requireAdmin())return;try{localStorage.removeItem(KEY)}catch(e){}applyPlans();fillPlanForm();const m=$('#mjPlansMsg');if(m)m.textContent='Plans reset to default.'};
- if(sp){fillPlanForm();const _oat=window.openAdminTab;if(typeof _oat==='function')window.openAdminTab=function(id){const r=_oat.apply(this,arguments);if(id==='settings')fillPlanForm();return r}}
- applyPlans();
-})();
-</script>
 </body>
 </html>
