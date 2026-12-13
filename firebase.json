@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "mjstreams",
     "public": ".",
     "ignore": [
       "firebase.json",
