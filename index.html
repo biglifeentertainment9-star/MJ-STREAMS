@@ -236,7 +236,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .admin-poster-preview{width:min(180px,100%);aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#111;border:1px solid #333;margin-top:10px;display:grid;place-items:center;color:#888;font-size:12px;text-align:center}
 .admin-poster-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .mj-live-spinner{width:34px;height:34px;border:3px solid #555;border-top-color:#e50914;border-radius:50%;animation:mjLiveSpin .8s linear infinite;margin:0 auto 12px}@keyframes mjLiveSpin{to{transform:rotate(360deg)}}.live-admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #303038;border-radius:10px;margin:8px 0;background:#15151a}.live-admin-row small{display:block;color:#999;margin-top:4px}.live-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.live-admin-grid input,.live-admin-grid select{width:100%;background:#101014;border:1px solid #333;border-radius:8px;color:#fff;padding:11px}.live-admin-grid label{font-size:11px;color:#aaa;display:block;margin-bottom:5px}@media(max-width:600px){.live-admin-grid{grid-template-columns:1fr}.live-admin-row{align-items:flex-start;flex-direction:column}}
-/* MJ TAB HIGHLIGHT CSS */ .bottom-nav button.active{color:#e50914 !important} .bottom-nav button.active svg{filter:drop-shadow(0 0 6px rgba(229,9,20,.55))} #mjSubnav button.active{background:#e50914 !important;border-color:#e50914 !important;color:#fff !important}
+/* MJ TAB HIGHLIGHT CSS */ .bottom-nav button.active{color:#e50914 !important} #mjSubnav button.active{background:#e50914 !important;border-color:#e50914 !important;color:#fff !important}
 </style>
 </head>
 <body>
@@ -1978,10 +1978,10 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
 <script>
 /* MJ FIX: tab highlight works on tap, not via showPage chain */
 (function(){
-  function mark(container, btn){ if(!container||!btn) return; container.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b===btn); }); }
-  document.addEventListener('click', function(e){ var btn = e.target && e.target.closest ? e.target.closest('#mjSubnav button, .bottom-nav button') : null; if(!btn) return; var top = document.getElementById('mjSubnav'); var bottom = document.querySelector('.bottom-nav'); if(top) mark(top, top.querySelector('button[data-page="'+btn.dataset.page+'"]') || btn); if(bottom) mark(bottom, bottom.querySelector('button[data-page="'+btn.dataset.page+'"]') || btn); }, true);
-  function syncFromHash(){ var pg = (location.hash||'#home').replace('#','') || 'home'; var top = document.getElementById('mjSubnav'); var bottom = document.querySelector('.bottom-nav'); if(top){ top.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.dataset.page===pg); }); } if(bottom){ bottom.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.dataset.page===pg); }); } }
-  window.addEventListener('hashchange', syncFromHash); syncFromHash();
+  function mark(c,b){ if(!c||!b) return; c.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x===b); }); }
+  document.addEventListener('click', function(e){ var btn=e.target&&e.target.closest?e.target.closest('#mjSubnav button, .bottom-nav button'):null; if(!btn) return; var top=document.getElementById('mjSubnav'); var bottom=document.querySelector('.bottom-nav'); if(top) mark(top, top.querySelector('button[data-page="'+btn.dataset.page+'"]')||btn); if(bottom) mark(bottom, bottom.querySelector('button[data-page="'+btn.dataset.page+'"]')||btn); }, true);
+  function sync(){ var pg=(location.hash||'#home').replace('#','')||'home'; var top=document.getElementById('mjSubnav'); var bottom=document.querySelector('.bottom-nav'); if(top) top.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.dataset.page===pg); }); if(bottom) bottom.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.dataset.page===pg); }); }
+  window.addEventListener('hashchange', sync); sync();
 })();
 </script>
 </body>
