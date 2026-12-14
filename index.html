@@ -257,7 +257,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 </div>
 </header>
 
-<div class="vj-strip" id="vjStrip"><button type="button" class="vj-chip active" data-vj="All" onclick="clearVJFilter(this)">All VJs</button></div>
+<div class="vj-strip" id="vjStrip"><button type="button" class="vj-chip active" data-vj="All" onclick="clearVJFilter(this)">All VJs</button><button type="button" class="vj-chip" data-vj="VJ Junior" onclick="filterByVJ('VJ Junior',this)">VJ Junior</button><button type="button" class="vj-chip" data-vj="VJ Emmy" onclick="filterByVJ('VJ Emmy',this)">VJ Emmy</button><button type="button" class="vj-chip" data-vj="VJ Ice P" onclick="filterByVJ('VJ Ice P',this)">VJ Ice P</button><button type="button" class="vj-chip" data-vj="VJ Mark" onclick="filterByVJ('VJ Mark',this)">VJ Mark</button><button type="button" class="vj-chip" data-vj="VJ Kevo" onclick="filterByVJ('VJ Kevo',this)">VJ Kevo</button><button type="button" class="vj-chip" data-vj="VJ Muba" onclick="filterByVJ('VJ Muba',this)">VJ Muba</button><button type="button" class="vj-chip" data-vj="VJ Moon" onclick="filterByVJ('VJ Moon',this)">VJ Moon</button><button type="button" class="vj-chip" data-vj="VJ Nelly" onclick="filterByVJ('VJ Nelly',this)">VJ Nelly</button><button type="button" class="vj-chip" data-vj="VJ Ham" onclick="filterByVJ('VJ Ham',this)">VJ Ham</button><button type="button" class="vj-chip" data-vj="VJ Uncle T" onclick="filterByVJ('VJ Uncle T',this)">VJ Uncle T</button><button type="button" class="vj-chip" data-vj="VJ Jingo" onclick="filterByVJ('VJ Jingo',this)">VJ Jingo</button><button type="button" class="vj-chip" data-vj="VJ Ulio" onclick="filterByVJ('VJ Ulio',this)">VJ Ulio</button><button type="button" class="vj-chip" data-vj="VJ Heavy Q" onclick="filterByVJ('VJ Heavy Q',this)">VJ Heavy Q</button></div>
 
 <nav class="mj-subnav" id="mjSubnav" aria-label="Browse"><button type="button" data-page="home" class="active" onclick="showPage('home')">Home</button><button type="button" data-page="movies" onclick="showPage('movies')">Movies</button><button type="button" data-page="series" onclick="showPage('series')">Series</button><button type="button" data-page="trending" onclick="showPage('trending')">Trending</button><button type="button" data-page="livetv" onclick="showPage('livetv')">Live TV</button><button type="button" data-page="vjs" onclick="showPage('vjs')">VJs</button><button type="button" data-page="genres" onclick="showPage('genres')">Genres</button><button type="button" data-page="mylist" onclick="showPage('mylist')">My List</button><button type="button" data-page="profile" onclick="showPage('profile')">Profile</button></nav>
 <div id="page-home" class="page active">
@@ -1952,13 +1952,11 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  const TG_KEY='mj_tg_secret_v1';
  function tgSec(){try{return JSON.parse(origGet.call(localStorage,TG_KEY)||'{}')||{}}catch(e){return {}}}
  const tgBase=()=>String(site().tgServer||'').trim().replace(/\/+$/,'');
- function tgConvert(v){v=String(v||'').trim();const b=tgBase();let m=v.match(/^(?:https?:\/\/)?t\.me\/c\/(\d+)\/(?:\d+\/)?(\d+)/i),u=null;
-  if(m)u='/stream/-100'+m[1]+'/'+m[2]+'.mp4';else{m=v.match(/^(?:https?:\/\/)?t\.me\/([A-Za-z]\w{3,})\/(\d+)/i);if(m)u='/stream/'+m[1]+'/'+m[2]+'.mp4'}
-  if(!u)return v;if(!b){say('Add your Stream server URL in Settings > Telegram Streaming first.');return v}return b+u}
+ function tgConvert(v){ return String(v||'').trim(); }
  window.mjTgMake=()=>{const o=document.getElementById('mjTgOut');if(o)o.value=tgConvert(document.getElementById('mjTgLink').value)};
  window.mjTgCopy=()=>{const v=(document.getElementById('mjTgOut')||{}).value;if(!v)return;if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>say('Link copied'),()=>say(v));else say(v)};
- document.addEventListener('input',e=>{const t=e.target;if(t&&['admVideo','epVideo','admTrailer','serTrailer'].indexOf(t.id)>=0){const c=tgConvert(t.value);if(c!==t.value)t.value=c}},true);
- function tgSaveLocal(){const g=id=>document.getElementById(id).value.trim();saveSite({tgServer:''.replace(/\/+$/,'')});try{localStorage.setItem(TG_KEY,JSON.stringify({key:g('mjTgKey'),token:g('mjTgTok'),api_id:g('mjTgId'),api_hash:g('mjTgHash')}))}catch(e){}}
+ /* Telegram auto-convert removed */
+ function tgSaveLocal(){const g=id=>{const el=document.getElementById(id);return el?el.value.trim():''};saveSite({tgServer:''.replace(/\/+$/,'')});try{localStorage.setItem(TG_KEY,JSON.stringify({key:g('mjTgKey'),token:g('mjTgTok'),api_id:g('mjTgId'),api_hash:g('mjTgHash')}))}catch(e){}}
  window.mjTgConnect=async function(){if(!adm())return;const m=document.getElementById('mjTgMsg'),g=id=>document.getElementById(id).value.trim();tgSaveLocal();
   if(!/^https:\/\//.test(g('mjTgUrl'))){m.textContent='The server URL must start with https://';return}
   if(!g('mjTgKey')||!g('mjTgTok')||!g('mjTgId')||!g('mjTgHash')){m.textContent='Fill in the admin key, bot token, API ID and API hash.';return}
