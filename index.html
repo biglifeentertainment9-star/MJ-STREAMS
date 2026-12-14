@@ -1957,5 +1957,65 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  applyLists();applySite();try{renderAll()}catch(e){}heroRender(true);loadPublished();
 })();
 </script>
+
+<!-- MJ SUPABASE SYNC ONLY - no design change. Added 14 Dec 2026. -->
+<script>
+(function(){
+  var SB_URL = "https://loqhcfrocgqlcdrjtse.supabase.co";
+  var SB_KEY = "sb_publishable_2okS0KBa6RyEiAz4Sl6o7g_1OUTvMp-";
+  var ADMIN_KEY = "mj_admin_movies";
+  var lastPushed = "";
+  function headers(json){
+    var h = {"apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY};
+    if(json) h["Content-Type"] = "application/json";
+    return h;
+  }
+  // 1) LOAD: visitors (Incognito) get movies from Supabase, not from this phone
+  async function loadFromCloud(){
+    try{
+      var r = await fetch(SB_URL + "/rest/v1/movies?select=data", {headers: headers(false)});
+      if(!r.ok) return;
+      var rows = await r.json();
+      if(!Array.isArray(rows) || !rows.length) return;
+      var cloud = rows.map(function(x){ return x.data; }).filter(Boolean);
+      if(!cloud.length) return;
+      // Only replace if cloud has movies - never wipe local with empty
+      if(typeof movies !== "undefined"){
+        movies.length = 0;
+        cloud.forEach(function(m){ movies.push(m); });
+        try{ localStorage.setItem(ADMIN_KEY, JSON.stringify(cloud)); }catch(e){}
+        if(typeof renderAll === "function"){ try{ renderAll(); }catch(e){} }
+      }
+    }catch(e){ console.warn("MJ cloud load failed", e); }
+  }
+  // 2) SAVE: whenever admin saves (localStorage changes), push to Supabase
+  async function pushToCloud(){
+    try{
+      var raw = localStorage.getItem(ADMIN_KEY) || "[]";
+      if(raw === lastPushed) return;
+      var list = JSON.parse(raw || "[]");
+      if(!Array.isArray(list) || !list.length) return;
+      lastPushed = raw;
+      for(var i=0;i<list.length;i++){
+        var m = list[i];
+        var body = JSON.stringify({id: m.id, data: m});
+        await fetch(SB_URL + "/rest/v1/movies?on_conflict=id", {
+          method: "POST", headers: Object.assign(headers(true), {"Prefer": "resolution=merge-duplicates"}),
+          body: body
+        });
+      }
+    }catch(e){ console.warn("MJ cloud save failed", e); }
+  }
+  // Run load once on start, then watch for admin saves
+  loadFromCloud();
+  try{ lastPushed = localStorage.getItem(ADMIN_KEY) || ""; }catch(e){}
+  setInterval(pushToCloud, 3000);
+  // Also push right after any admin save click
+  document.addEventListener("click", function(e){
+    if(e.target && e.target.closest && e.target.closest("form")){ setTimeout(pushToCloud, 1500); }
+  });
+})();
+</script>
+
 </body>
 </html>
