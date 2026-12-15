@@ -2415,12 +2415,15 @@ body.mj-owner{padding-bottom:24px}
   gate.remove();if(boot)boot.remove();adminUnlocked=true;
   const sp=window.showPage;window.showPage=function(p,fbk){if(p!=='admin')return;adminUnlocked=true;return sp.call(this,'admin',fbk)};
   
+  const ra=window.renderAll;window.renderAll=function(){const r=ra.apply(this,arguments);if(adminUnlocked&&currentPage==='admin'){try{renderAdminMovies();renderAdminSeries()}catch(e){}}return r};
+  const oat=window.openAdminTab;window.openAdminTab=function(id){const r=oat.apply(this,arguments);if(id==='movies'||id==='series'||id==='dashboard'){try{renderAdminMovies();renderAdminSeries()}catch(e){}}return r};
   window.adminLogout=function(){['mj_fb_v1','mj_cloud_ready_v1','mj_is_owner'].forEach(k=>localStorage.removeItem(k));location.reload()};
   const h=document.querySelector('#page-admin h1');if(h)h.textContent='OWNER CONTROL PANEL';
   const act=document.querySelector('#page-admin .admin-page>div .admin-actions');
   if(act){const bs=act.querySelectorAll('button');if(bs[1])bs[1].remove();
-   const p=document.createElement('button');p.type='button';p.className='btn btn-red';p.textContent='PUBLISH NOW';p.onclick=()=>mjCloudNow();act.insertBefore(p,act.firstChild)}
+   const p=document.createElement('button');p.type='button';p.className='btn btn-red';p.textContent='PUBLISH NOW';p.onclick=()=>mjCloudNow();act.insertBefore(p,act.firstChild);const rf=document.createElement('button');rf.type='button';rf.className='btn';rf.style.border='1px solid #444';rf.textContent='REFRESH FROM CLOUD';rf.onclick=async()=>{rf.textContent='LOADING...';await mjCloudPullQuiet().catch(()=>{});location.reload()};act.insertBefore(rf,p.nextSibling)}
   showPage('admin');
+  try{renderAdminMovies();renderAdminSeries()}catch(e){}
  }
  gate.querySelector('#mjOwnerForm').addEventListener('submit',async e=>{e.preventDefault();const g=id=>document.getElementById(id).value.trim();
   if(!g('oKey')||!g('oEmail')||!document.getElementById('oPw').value){msg('Fill in every box.');return}
