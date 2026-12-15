@@ -1936,7 +1936,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  const TG_KEY='mj_tg_secret_v1';
  function tgSec(){try{return JSON.parse(origGet.call(localStorage,TG_KEY)||'{}')||{}}catch(e){return {}}}
  const tgBase=()=>String(site().tgServer||'').trim().replace(/\/+$/,'');
- function tgConvert(v){v=String(v||'').trim();const b=tgBase();let m=v.match(/^(?:https?:\/\/)?t\.me\/c\/(\d+)\/(?:\d+\/)?(\d+)/i),u=null;
+ function tgConvert(v){v=String(v||'').trim();const b=tgBase();if(window.mjStreamHub){const p=window.mjStreamHub.parse(v);if(p.type==='ok'){if(!b){say('Add your Stream server URL in Settings > Telegram Streaming first.');return v}return window.mjStreamHub.build(p.id)}if(p.type==='bad')return v}let m=v.match(/^(?:https?:\/\/)?t\.me\/c\/(\d+)\/(?:\d+\/)?(\d+)/i),u=null;
   if(m)u='/stream/-100'+m[1]+'/'+m[2]+'.mp4';else{m=v.match(/^(?:https?:\/\/)?t\.me\/([A-Za-z]\w{3,})\/(\d+)/i);if(m)u='/stream/'+m[1]+'/'+m[2]+'.mp4'}
   if(!u)return v;if(!b){say('Add your Stream server URL in Settings > Telegram Streaming first.');return v}return b+u}
  window.mjTgMake=()=>{const o=document.getElementById('mjTgOut');if(o)o.value=tgConvert(document.getElementById('mjTgLink').value)};
@@ -2433,6 +2433,70 @@ small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
   else{s.style.color='#ff6262';s.textContent='✕ Link must start with https://'}}
  document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='admVideo'||t.id==='admDownload'||t.id==='epVideo'))badge(t)});
  document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.id==='admVideo'||t.id==='admDownload'||t.id==='epVideo'))badge(t)});
+})();
+</script>
+<script id="mj-streamhub-js">
+/* StreamHub links: https://t.me/mjstreamsmovies/{id}  ->  {stream server}/stream?channel=-1005846747953&message_id={id}
+   Plays and downloads inside M J STREAMS. The Telegram bot token is never in this file. */
+(function(){
+ if(window.mjStreamHub)return;
+ var CHANNEL_ID='-1005846747953',CHANNEL_USER='mjstreamsmovies',PRIVATE_ID='5846747953';
+ var ERR='Invalid StreamHub link. Copy link from StreamHub.';
+ var NOSERVER='Streaming is not available right now. Please try again later.';
+ var TGHOST=/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i;
+ var OK_PUBLIC=new RegExp('^(?:https?:\\/\\/)?(?:www\\.)?(?:t\\.me|telegram\\.me)\\/'+CHANNEL_USER+'\\/(\\d{1,10})\\/?(?:[?#].*)?$','i');
+ var OK_PRIVATE=new RegExp('^(?:https?:\\/\\/)?(?:www\\.)?(?:t\\.me|telegram\\.me)\\/c\\/'+PRIVATE_ID+'\\/(\\d{1,10})\\/?(?:[?#].*)?$','i');
+ var OURS=new RegExp('\\/stream\\?channel='+CHANNEL_ID+'&message_id=(\\d+)(?:$|[&#])');
+ var IDS=['admVideo','admDownload','epVideo','admTrailer','serTrailer'];
+
+ function server(){try{var s=JSON.parse(localStorage.getItem('mj_site_v1')||'{}')||{};var u=String(s.tgServer||'').trim().replace(/\/+$/,'');return /^https:\/\//i.test(u)?u:''}catch(e){return ''}}
+ function build(id){var b=server();return b?b+'/stream?channel='+CHANNEL_ID+'&message_id='+id:''}
+ /* none = empty, ok = valid StreamHub link, bad = Telegram link that is not StreamHub, other = any normal link (Drive, mp4, m3u8...) */
+ function parse(raw){var v=String(raw==null?'':raw).trim();if(!v)return{type:'none'};
+  if(/^tg:\/\//i.test(v)||TGHOST.test(v)){var m=v.match(OK_PUBLIC)||v.match(OK_PRIVATE),id=m?parseInt(m[1],10):0;return id>0?{type:'ok',id:id}:{type:'bad'}}
+  return{type:'other'}}
+ function resolve(raw){var p=parse(raw);if(p.type==='ok')return build(p.id);if(p.type==='bad')return '';return raw}
+ function problem(raw){var p=parse(raw);if(p.type==='bad')return 'bad';if(p.type==='ok'&&!build(p.id))return 'noserver';return ''}
+ function fail(kind){var msg=kind==='bad'?ERR:NOSERVER,title=kind==='bad'?'Invalid link':'Streaming unavailable';
+  if(typeof openMJModal==='function')openMJModal(title,msg,null,'OK');else if(typeof toast==='function')toast(msg)}
+ window.mjStreamHub={parse:parse,build:build,resolve:resolve,problem:problem,error:ERR};
+
+ /* PLAY: every place that reads the movie link now gets the converted Stream Link */
+ var _gms=window.getMovieStreamSource;
+ if(typeof _gms==='function')window.getMovieStreamSource=function(){return resolve(_gms.apply(this,arguments))};
+ var _rim=window.renderInlineMovie;
+ if(typeof _rim==='function')window.renderInlineMovie=function(id,mode){
+  if(mode==='full'){var m=null;try{m=movies.find(function(x){return x.id===id})}catch(e){}
+   if(m&&_gms){var pr=problem(_gms(m));if(pr){fail(pr);return}}}
+  return _rim.apply(this,arguments)};
+
+ /* DOWNLOAD: same Stream Link, saved from inside the site */
+ var _mdd=window.mjDirectDownload;
+ if(typeof _mdd==='function')window.mjDirectDownload=function(url,title){
+  var p=parse(url);
+  if(p.type==='bad'){fail('bad');return}
+  if(p.type==='ok'){var u=build(p.id);if(!u){fail('noserver');return}return _mdd.call(this,u,title)}
+  return _mdd.apply(this,arguments)};
+
+ var _sd=window.startDownload;
+ if(typeof _sd==='function')window.startDownload=function(id){
+  try{var m=movies.find(function(x){return x.id===id}),raw='';
+   if(m){if(m.type==='Series'&&typeof mjCurrentEpisode!=='undefined'&&mjCurrentEpisode&&mjCurrentEpisode.id===id){var ep=m.seasons[mjCurrentEpisode.si].episodes[mjCurrentEpisode.ei];raw=ep.downloadUrl||ep.videoUrl||''}
+    else raw=m.downloadUrl||m.download||(_gms?_gms(m):'')||'';
+    if(parse(raw).type==='bad'){fail('bad');return}}}catch(e){}
+  return _sd.apply(this,arguments)};
+
+ /* ADMIN: clear message under the link box */
+ function note(el){if(!el||!el.parentNode)return;var s=el.parentNode.querySelector('small.mj-link-kind');if(!s)return;
+  var v=String(el.value||'').trim(),p=parse(v),m=v.match(OURS);
+  if(p.type==='bad'){s.style.color='#ff6262';s.textContent=ERR;return}
+  if(p.type==='ok'){s.style.color='#ff9d2e';s.textContent='StreamHub link accepted (Message ID '+p.id+'). Add your Stream server URL in Settings > Telegram Streaming to finish.';return}
+  if(m){s.style.color='#1db954';s.textContent='StreamHub link accepted (Message ID '+m[1]+'). It plays and downloads inside M J STREAMS.'}}
+ ['input','focusin'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&IDS.indexOf(t.id)>=0)note(t)})});
+
+ /* ADMIN: block saving a wrong Telegram link with a clean modal (no browser popup) */
+ document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.querySelector)return;
+  for(var i=0;i<IDS.length;i++){var el=f.querySelector('#'+IDS[i]);if(el&&parse(el.value).type==='bad'){e.preventDefault();e.stopImmediatePropagation();fail('bad');try{el.focus()}catch(x){}return}}},true);
 })();
 </script>
 <style id="mj-client-css">
