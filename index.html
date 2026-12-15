@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#09090d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="mj-icon.jpg">
 <title>M J STREAMS | Luganda Translated Movies &amp; Series</title>
 <link rel="icon" href="mj-icon.jpg">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
@@ -236,7 +241,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 .admin-poster-preview{width:min(180px,100%);aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#111;border:1px solid #333;margin-top:10px;display:grid;place-items:center;color:#888;font-size:12px;text-align:center}
 .admin-poster-preview img{width:100%;height:100%;object-fit:cover;display:block}
 .mj-live-spinner{width:34px;height:34px;border:3px solid #555;border-top-color:#e50914;border-radius:50%;animation:mjLiveSpin .8s linear infinite;margin:0 auto 12px}@keyframes mjLiveSpin{to{transform:rotate(360deg)}}.live-admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #303038;border-radius:10px;margin:8px 0;background:#15151a}.live-admin-row small{display:block;color:#999;margin-top:4px}.live-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.live-admin-grid input,.live-admin-grid select{width:100%;background:#101014;border:1px solid #333;border-radius:8px;color:#fff;padding:11px}.live-admin-grid label{font-size:11px;color:#aaa;display:block;margin-bottom:5px}@media(max-width:600px){.live-admin-grid{grid-template-columns:1fr}.live-admin-row{align-items:flex-start;flex-direction:column}}
-/* MJ TAB HIGHLIGHT CSS */ .bottom-nav button.active{color:#e50914 !important} #mjSubnav button.active{background:#e50914 !important;border-color:#e50914 !important;color:#fff !important}
 </style>
 </head>
 <body>
@@ -252,6 +256,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <button type="button" onclick="toggleMenu();openAccountHub()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.4 3.2-5.4 7.2-5.4s6.6 2 7.2 5.4"/></svg></i><span><b>My Account</b><small>Sign in, profile and invoices</small></span></button>
 <button type="button" onclick="toggleMenu();showPage('mylist')"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7 4.5c2 0 3.7 1.1 5 3 1.3-1.9 3-3 5-3 3.2 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></i><span><b>My List</b><small>Movies you saved to watch later</small></span></button>
 <button type="button" id="mjMenuRequest" onclick="toggleMenu();mjOpenRequest()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><span><b>Request a Movie</b><small>Tell us what to translate next</small></span></button>
+<button type="button" onclick="toggleMenu();mjPushEnable()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9z"/><path d="M10 21a2 2 0 004 0"/></svg></i><span><b>Notifications</b><small>Get alerts for new movies and offers</small></span></button>
 <button type="button" onclick="toggleMenu();mjInstall()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M5 20h14"/></svg></i><span><b>Install App</b><small>Add M J STREAMS to your home screen</small></span></button>
 <button type="button" onclick="toggleMenu();mjShareSite()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-3.9M8.2 13.2l7.6 3.9"/></svg></i><span><b>Share M J STREAMS</b><small>Send the site to friends</small></span></button>
 <button type="button" onclick="toggleMenu();mjSupport()"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1121 11.5z"/><path d="M9 9.5c.2 2.2 2.3 4.3 4.5 4.5l1.3-1.3-1.9-1-.8.7c-.8-.3-1.6-1.1-1.9-1.9l.7-.8-1-1.9z"/></svg></i><span><b>WhatsApp Support</b><small>Payments and help</small></span></button>
@@ -395,7 +400,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div class="admin-field full"><label for="admPoster">POSTER IMAGE URL (optional)</label><input id="admPoster" type="url" placeholder="Paste a direct image link ending in .jpg, .png, etc."><small id="admPosterWarning" style="display:none;color:#ff6262;font-weight:700" role="alert"></small><button class="btn" type="button" style="margin-top:8px;border:1px solid #555;background:#202026" onclick="showPosterLinkHelp()">How to get Poster Link?</button><label for="admPosterFile" style="display:block;margin-top:10px">OR UPLOAD POSTER FROM PHONE</label><input id="admPosterFile" type="file" accept="image/*"><small style="color:#999">Upload a poster image or paste a direct image URL. Uploaded images take priority over the URL.</small><div id="admPosterPreview" class="admin-poster-preview">Poster preview will appear here</div></div>
 <div class="admin-field full"><label for="admVideo">Movie Video Link / Download Link</label><input id="admVideo" type="url" placeholder="https://..."><small id="admVideoWarning" style="display:none;color:#ff6262;font-weight:700" role="alert"></small></div>
 <div class="admin-field full"><label for="admDownload">Movie Download Link (optional)</label><input id="admDownload" type="url" placeholder="Paste a direct download link, or leave empty to use Movie Video Link"><small style="color:#999">If this is empty, the Download button uses the Movie Video Link. Embed/streaming hosts may open their own page because they do not expose a downloadable file.</small></div>
-<div class="admin-field full"><label for="admMovieFile">UPLOAD MOVIE FILE — AUTOMATIC (no Byse, no link copying)</label><input id="admMovieFile" type="file" accept="video/*"><div id="admMovieUploadStatus" style="color:#4ade80;font-weight:700;font-size:13px;margin-top:6px"></div><small style="color:#999">Pick the movie from your phone. It uploads automatically to MJ Streams storage and fills Movie Video Link by itself. Just wait for “Upload done” then tap ADD MOVIE.</small></div>
+<div class="admin-field full"><label for="admMovieFile">SELECT MOVIE FILE TO AUTO-DETECT DURATION &amp; SIZE</label><input id="admMovieFile" type="file" accept="video/*"><small style="color:#999">Select the movie from your phone to detect its duration and file size. This does not upload or host the full movie; keep using the hosted Movie Video Link above for playback.</small></div>
 <div class="admin-field full"><label><input id="admFeatured" type="checkbox" style="width:auto;margin-right:8px">Show this movie in Home Featured Banner</label></div>
 <div class="admin-field full"><label for="admTrailer">TRAILER LINK (YouTube or direct video link)</label><input id="admTrailer" type="url" placeholder="https://youtube.com/... or MP4 URL"></div>
 <div class="admin-field full"><label for="admTrailerFile">TRAILER UPLOAD (from phone)</label><input id="admTrailerFile" type="file" accept="video/*"><small style="color:#999">For reliable storage, keep uploaded clips small (up to 3 MB); larger videos should be hosted online and added as a trailer link.</small></div>
@@ -448,20 +453,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 const mainVJs=["VJ Junior","VJ Emmy","VJ Ice P","VJ Mark","VJ Kevo","VJ Muba","VJ Moon","VJ Nelly","VJ Ham","VJ Uncle T","VJ Jingo","VJ Ulio","VJ Heavy Q","Other / New VJ"];
 (function syncAdminVJLists(){['admVJ','serVJ'].forEach(id=>{let sel=document.getElementById(id);if(!sel)return;let current=sel.value;sel.innerHTML=mainVJs.map(v=>`<option value="${v}">${v}</option>`).join('');if(current&&[...sel.options].some(o=>o.value===current))sel.value=current;});})();
 function isOtherVJ(vj){return vj && vj!=="Other / New VJ" && !mainVJs.includes(vj)}
-let movies=[];
- /* ---------- MJ STREAMS: Supabase cloud backend (makes movies visible to EVERYONE) ---------- */
- /* FINISH IN 2 STEPS: 1) In Supabase SQL Editor run: alter table movies add column if not exists data jsonb;  2) Paste your Publishable key below where it says sb_publishable_2okS0KBa6RyEiAz4Sl6o7g_1OUTvMp- (starts with sb_publish...). Do NOT use the secret key. */
- const MJ_SUPABASE_URL = "https://loqhcfrocgqlcdrjtse.supabase.co";
- const MJ_SUPABASE_KEY = "PASTE_YOUR_SB_PUBLISH_KEY_HERE";
- const MJ_SUPABASE_ON = MJ_SUPABASE_KEY && !MJ_SUPABASE_KEY.includes('PASTE_YOUR');
- function mjSbHeaders(){ return {'apikey': MJ_SUPABASE_KEY, 'Authorization': 'Bearer ' + MJ_SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation'}; }
- function mjMovieToSb(m){ return {title: m.title||'', vj: m.vj||'', poster: m.posterUrl||m.poster||'', video_url: m.videoUrl||m.sourceUrl||'', telegram_link: m.downloadUrl||m.downloadLink||'', is_free: !!m.free, data: m}; }
- function mjSbToMovie(r){ const d = (r && r.data) || {}; const m = Object.assign({}, d, {id: d.id || d.mj_id || r.id, title: r.title || d.title, vj: r.vj || d.vj, posterUrl: r.poster || d.posterUrl || d.poster || '', videoUrl: r.video_url || d.videoUrl || d.sourceUrl || '', sourceUrl: r.video_url || d.sourceUrl || d.videoUrl || '', downloadUrl: r.telegram_link || d.downloadUrl || '', free: (r.is_free!=null? !!r.is_free : !!d.free), adminAdded: true, _sbId: r.id}); if(!m.type) m.type='Movie'; return m; }
- async function mjLoadFromSupabase(){ if(!MJ_SUPABASE_ON) return []; try{ const res = await fetch(MJ_SUPABASE_URL + '/rest/v1/movies?select=*&order=created_at.desc', {headers: mjSbHeaders()}); if(!res.ok) return []; const rows = await res.json(); return (rows||[]).map(mjSbToMovie); }catch(e){ return []; } }
- async function mjSaveToSupabase(m){ if(!MJ_SUPABASE_ON) return; try{ const body = mjMovieToSb(m); body.data = Object.assign({}, body.data, {mj_id: m.id}); const q = encodeURIComponent(m.id); const chk = await fetch(MJ_SUPABASE_URL + '/rest/v1/movies?select=id&data->>mj_id=eq.' + q, {headers: mjSbHeaders()}); const existing = chk.ok ? await chk.json() : []; if(existing && existing.length){ await fetch(MJ_SUPABASE_URL + '/rest/v1/movies?id=eq.' + existing[0].id, {method:'PATCH', headers: mjSbHeaders(), body: JSON.stringify(body)}); } else { await fetch(MJ_SUPABASE_URL + '/rest/v1/movies', {method:'POST', headers: mjSbHeaders(), body: JSON.stringify(body)}); } }catch(e){ console.log('Supabase save failed', e); } }
- async function mjDeleteFromSupabase(mjId){ if(!MJ_SUPABASE_ON) return; try{ const q = encodeURIComponent(String(mjId)); await fetch(MJ_SUPABASE_URL + '/rest/v1/movies?data->>mj_id=eq.' + q, {method:'DELETE', headers: mjSbHeaders()}); }catch(e){} }
- async function mjSyncAllToSupabase(){ try{ const cloud = await mjLoadFromSupabase(); if(!cloud.length){ const local = movies.filter(m=>m.adminAdded); for(const m of local){ await mjSaveToSupabase(m); } } else { const byId = new Map(cloud.map(m=>[String(m.id), m])); let changed=false; movies.forEach((m)=>{ if(m.adminAdded && byId.has(String(m.id))){ Object.assign(m, byId.get(String(m.id))); changed=true; } }); cloud.forEach(cm=>{ if(!movies.some(x=>String(x.id)===String(cm.id))){ movies.unshift(cm); changed=true; } }); if(changed){ try{renderAll();}catch(e){} } } }catch(e){} }
-
+const movies=[];
 const ADMIN_MOVIES_KEY="mj_admin_movies";
 try{const savedAdminMovies=JSON.parse(localStorage.getItem(ADMIN_MOVIES_KEY)||"[]");savedAdminMovies.forEach(m=>movies.push({...m,trailerUrl:m.trailerUrl||""}));}catch(e){console.warn("Could not load saved admin movies",e)}
 movies.forEach(m=>{if(!Object.prototype.hasOwnProperty.call(m,"trailerUrl"))m.trailerUrl="";if(m.genre===("Translated"+" Movies"))m.genre="Non Translated Movies"});try{localStorage.setItem(ADMIN_MOVIES_KEY,JSON.stringify(movies.filter(m=>m.adminAdded)))}catch(e){}
@@ -648,8 +640,6 @@ function playerSetSpeed(value){let v=document.getElementById('mjMovieVideo');if(
 function playerFullscreen(){let stage=document.querySelector('#playerContent .player-stage');if(!stage)return;let fn=stage.requestFullscreen||stage.webkitRequestFullscreen;if(fn)fn.call(stage)}
 function playerPiP(){let v=document.getElementById('mjMovieVideo');if(v&&document.pictureInPictureEnabled&&v.requestPictureInPicture)v.requestPictureInPicture().catch(()=>toast('Picture-in-picture is not available on this device.'))}
 function bindPlayerVideo(){let v=document.getElementById('mjMovieVideo');if(!v)return;const update=()=>{let d=Number.isFinite(v.duration)?v.duration:0,t=v.currentTime||0,fmt=n=>{n=Math.floor(n||0);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};let p=document.getElementById('mjProgress'),tm=document.getElementById('mjTime'),b=document.getElementById('mjPlayBtn'),c=document.getElementById('mjCenterPlay');if(p)p.value=d?String(Math.round(t/d*1000)):'0';if(tm)tm.textContent=fmt(t)+' / '+(d?fmt(d):'0:00');if(b)b.innerHTML=playerIcon(v.paused?'play':'pause');if(c){c.innerHTML=playerIcon(v.paused?'play':'pause');c.style.opacity=v.paused?'1':'0';c.style.pointerEvents=v.paused?'auto':'none'}};const spin=document.getElementById('mjBuffering'),err=document.getElementById('mjPlayerError');v.addEventListener('waiting',()=>{if(spin)spin.style.display='block'});v.addEventListener('playing',()=>{if(spin)spin.style.display='none';if(err)err.style.display='none'});v.addEventListener('canplay',()=>{if(spin)spin.style.display='none'});v.addEventListener('timeupdate',update,{passive:true});v.addEventListener('durationchange',update,{passive:true});v.addEventListener('play',update);v.addEventListener('pause',update);v.addEventListener('ended',update);v.addEventListener('error',()=>{if(spin)spin.style.display='none';let fallback=v.dataset.drivePreview;if(fallback&&!v.dataset.driveFallback){v.dataset.driveFallback='1';let stage=v.closest('.player-stage');if(stage){stage.innerHTML=`<iframe src="${escapeHTML(fallback)}" title="${escapeHTML(v.getAttribute('aria-label')||'Movie')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>`;toast('This Drive file needs its built-in player on this device.')}return}if(err){err.textContent='This video source cannot be played here. Check its sharing permissions and streaming support.';err.style.display='block'}});update()}
-function mjIsEmbedHost(u){ if(!u) return false; try{ var h=new URL(String(u)).hostname.toLowerCase(); }catch(e){ return false; } return /byse|filemoon|streamtape|dood|mixdrop|vidcloud|voe|upstream|streamhide|filelions|uqload/.test(h); }
-function mjToEmbedUrl(u){ return String(u||'').trim(); }
 function drivePreviewAutoplay(url){let preview=googleDrivePreview(url);if(!preview)return "";return preview+(preview.includes("?")?"&":"?")+"autoplay=1"}
 function trailerMarkup(m,autoplay=false){let src=m.trailerUrl||m.trailer||"";if(!src)return `<div class="trailer-placeholder">Trailer Coming Soon</div>`;let yt=youtubeEmbed(src),drive=drivePreviewAutoplay(src);if(yt||drive)return `<iframe src="${escapeHTML(yt||drive)}" title="${escapeHTML(m.title)} trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="eager"></iframe>`;return `<video controls playsinline webkit-playsinline preload="metadata" ${autoplay?"autoplay":""} style="width:100%;height:100%;background:#000"><source src="${escapeHTML(src)}"></video>`}
 function renderDetailTrailer(m,autoplay=false){let box=document.getElementById("detailTrailerPlayer");box.innerHTML=trailerMarkup(m,autoplay);if(autoplay){let v=box.querySelector("video");if(v)v.play().catch(()=>{});}}
@@ -727,7 +717,6 @@ function renderInlineMovie(id,mode){
   mjInlineVideo=null;clearTimeout(mjInlineHideTimer);return;
  }
  if(yt){let embed=yt.replace("?autoplay=1&rel=0","?autoplay=1&mute=0&playsinline=1&rel=0");box.innerHTML=`<div class="mj-inline-top"><button class="mj-inline-back" type="button" onclick="document.getElementById('detailTrailerSection').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="Back to movie details">‹</button><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span><button class="mj-inline-fullscreen" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div><iframe src="${escapeHTML(embed)}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>`;mjInlineVideo=null;clearTimeout(mjInlineHideTimer);return}
- if(typeof mjIsEmbedHost==="function" && mjIsEmbedHost(src)){ box.innerHTML=`<div class="mj-inline-top"><button class="mj-inline-back" type="button" onclick="document.getElementById(\'detailTrailerSection\').scrollIntoView({behavior:\'smooth\',block:\'start\'})" aria-label="Back">‹</button><span class="mj-inline-title">${escapeHTML(m.title)}</span><span class="mj-inline-status">${label}</span><button class="mj-inline-fullscreen" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div><iframe src="${escapeHTML(mjToEmbedUrl(src))}" title="${escapeHTML(m.title)} ${label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-popups-to-escape-sandbox"></iframe>`; mjInlineVideo=null;clearTimeout(mjInlineHideTimer);return; }
  let poster=m.posterUrl||"",subtitle=m.subtitleUrl||m.subtitlesUrl||"";
  let track=subtitle?`<track kind="subtitles" src="${escapeHTML(subtitle)}" srclang="en" label="Subtitles">`:"";
  box.innerHTML=`<video id="mjMovieVideo" playsinline webkit-playsinline preload="metadata" ${poster?`poster="${escapeHTML(poster)}"`:''} aria-label="${escapeHTML(m.title)}">${track}</video>
@@ -936,12 +925,12 @@ function adminBackHome(){showPage("home")}
 function requireAdmin(){if(!adminUnlocked||currentPage!=="admin"){lockAdmin();return false}return true}
 function toggleNewVJ(){document.getElementById("newVJWrap").style.display=document.getElementById("admVJ").value==="Other / New VJ"?"flex":"none"}
 function resetAdminForm(){adminEditId=null;document.getElementById("adminMovieForm").reset();document.getElementById("admMovieFile").value="";document.getElementById("admPosterFile").value="";if(document.getElementById("admFeatured"))document.getElementById("admFeatured").checked=false;document.getElementById("admPosterPreview").innerHTML="Poster preview will appear here";document.getElementById("admPosterWarning").style.display="none";document.getElementById("admVideoWarning").style.display="none";document.getElementById("adminFormHeading").textContent="ADD MOVIE";document.getElementById("adminSaveButton").textContent="ADD MOVIE";document.getElementById("adminFormMessage").textContent="";toggleNewVJ()}
-function persistAdminMovies(){let saved=movies.filter(m=>m.adminAdded);try{localStorage.setItem(ADMIN_MOVIES_KEY,JSON.stringify(saved));}catch(e){toast("Storage is full. Use a hosted trailer link instead of a large uploaded file.");return false} try{ if(MJ_SUPABASE_ON){ saved.forEach(m=>{ mjSaveToSupabase(m); }); } }catch(e){} return true}
+function persistAdminMovies(){let saved=movies.filter(m=>m.adminAdded);try{localStorage.setItem(ADMIN_MOVIES_KEY,JSON.stringify(saved));return true}catch(e){toast("Storage is full. Use a hosted trailer link instead of a large uploaded file.");return false}}
 function compressPosterImage(file,done){if(!file){done("");return}if(!/^image\//i.test(file.type)){document.getElementById("adminFormMessage").textContent="Please choose an image file for the poster.";return}let objectUrl=URL.createObjectURL(file),img=new Image();img.onload=()=>{let maxW=700,maxH=1050,scale=Math.min(1,maxW/img.width,maxH/img.height),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));let ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(objectUrl);let data=canvas.toDataURL("image/jpeg",.76);if(data.length>850000)data=canvas.toDataURL("image/jpeg",.58);if(data.length>1000000){document.getElementById("adminFormMessage").textContent="Poster is still too large after resizing. Please choose a smaller image.";return}done(data)};img.onerror=()=>{URL.revokeObjectURL(objectUrl);document.getElementById("adminFormMessage").textContent="Could not read the poster image."};img.src=objectUrl}
 function saveAdminMovie(e){e.preventDefault();if(!requireAdmin())return;let vjChoice=document.getElementById("admVJ").value;let vj=vjChoice==="Other / New VJ"?document.getElementById("admNewVJ").value.trim():vjChoice;if(vjChoice==="Other / New VJ"&&!vj){document.getElementById("adminFormMessage").textContent="Enter the new VJ name.";return}let trailerFile=document.getElementById("admTrailerFile").files[0],posterFile=document.getElementById("admPosterFile").files[0];let posterInputCheck=document.getElementById("admPoster").value.trim(),movieLinkCheck=document.getElementById("admVideo").value.trim();if(!posterFile&&posterInputCheck&&!isValidPosterUrl(posterInputCheck)){updateAdminPosterPreview();document.getElementById("adminFormMessage").textContent="Please upload a poster or enter a valid direct image link.";return}if(/^(https?:\/\/)?(share\.google|www\.share\.google)/i.test(movieLinkCheck)){updateAdminVideoWarning();document.getElementById("adminFormMessage").textContent="Use the original Google Drive file link, not a share.google short link.";return}if(trailerFile&&trailerFile.size>3*1024*1024){document.getElementById("adminFormMessage").textContent="Trailer upload is over 3 MB. Please use a hosted trailer link instead.";return}let finishSave=(uploadedTrailer,uploadedPoster)=>{let existing=adminEditId?movies.find(m=>m.id===adminEditId):null;let existingSnapshot=existing?{...existing}:null;let posterInput=document.getElementById("admPoster").value.trim();let posterUrl=uploadedPoster||((posterInput&&isValidPosterUrl(posterInput))?posterInput:(existing&&existing.posterUrl)||"");let art="🎬";let videoLink=document.getElementById("admVideo").value.trim();let downloadInput=document.getElementById("admDownload").value.trim();let downloadSource=downloadInput||videoLink;let driveId=googleDriveFileId(videoLink);let downloadDriveId=googleDriveFileId(downloadSource);let driveDownload=downloadDriveId?"https://drive.google.com/uc?export=download&id="+encodeURIComponent(downloadDriveId):downloadSource;let translated=vj!=="Original";let movie={...(existing||{}),id:existing?existing.id:Date.now(),title:document.getElementById("admTitle").value.trim(),vj,translated,genre:document.getElementById("admGenre").value,year:Number(document.getElementById("admYear").value)||new Date().getFullYear(),rating:Number(document.getElementById("admRating").value)||0,duration:document.getElementById("admDuration").value.trim(),size:document.getElementById("admSize").value.trim(),free:document.getElementById("admFree").value==="true",isNew:document.getElementById("admNew").value==="true",desc:document.getElementById("admDescription").value.trim(),art,posterUrl,videoUrl:videoLink,sourceUrl:videoLink,downloadUrl:driveDownload,downloadLink:downloadInput,downloadSize:document.getElementById("admSize").value.trim(),fileSize:document.getElementById("admSize").value.trim(),durationText:document.getElementById("admDuration").value.trim(),videoDuration:document.getElementById("admDuration").value.trim(),trailerUrl:(()=>{let t=uploadedTrailer||document.getElementById("admTrailer").value.trim()||(existing&&existing.trailerUrl)||"";let tid=googleDriveFileId(t);return tid?googleDrivePreview(t):t})(),type:"Movie",showInFeatured:!!document.getElementById("admFeatured")?.checked,views:existing?existing.views||"0":"0",adminAdded:true,addedAt:existing?existing.addedAt:Date.now()};if(existing)Object.assign(existing,movie);else movies.unshift(movie);if(!persistAdminMovies()){if(existing&&existingSnapshot)Object.assign(existing,existingSnapshot);else if(!existing)movies.shift();return}renderAll();renderAdminMovies();showAdminPreview(movie);let savedMessage=existing?"Movie updated successfully.":"Movie added successfully.";resetAdminForm();document.getElementById("adminFormMessage").textContent=savedMessage};let readTrailer=callback=>{if(!trailerFile){callback("");return}let reader=new FileReader();reader.onload=()=>callback(reader.result);reader.onerror=()=>{document.getElementById("adminFormMessage").textContent="Could not read trailer file."};reader.readAsDataURL(trailerFile)};let readPoster=callback=>{if(!posterFile){callback("");return}compressPosterImage(posterFile,callback)};readPoster(uploadedPoster=>{if(posterFile&&!uploadedPoster)return;readTrailer(uploadedTrailer=>finishSave(uploadedTrailer,uploadedPoster))})}
 function renderAdminMovies(){if(!requireAdmin())return;let list=movies.filter(m=>m.adminAdded);document.getElementById("adminMoviesList").innerHTML=list.length?list.map(m=>`<div class="admin-movie-row"><div><b>${escapeHTML(m.title)}</b><small>${escapeHTML(m.vj)} • ${escapeHTML(m.genre)} • ${m.trailerUrl?"Trailer added":"Trailer Coming Soon"}</small></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="editAdminMovie(${m.id})">EDIT</button><button type="button" class="btn btn-red" onclick="deleteAdminMovie(${m.id})">DELETE</button></div></div>`).join(""):`<p style="color:#999;font-size:12px">No movies added yet.</p>`}
 function editAdminMovie(id){if(!requireAdmin())return;let m=movies.find(x=>x.id===id);if(!m)return;adminEditId=id;document.getElementById("admTitle").value=m.title;document.getElementById("admVJ").value=mainVJs.includes(m.vj)?m.vj:"Other / New VJ";document.getElementById("admNewVJ").value=mainVJs.includes(m.vj)?"":m.vj;toggleNewVJ();document.getElementById("admGenre").value=m.genre;document.getElementById("admYear").value=m.year;document.getElementById("admRating").value=m.rating;document.getElementById("admDuration").value=m.duration||m.durationText||m.videoDuration||"";document.getElementById("admSize").value=m.size||m.downloadSize||m.fileSize||"";document.getElementById("admFree").value=String(!!m.free);document.getElementById("admNew").value=String(!!m.isNew);document.getElementById("admDescription").value=m.desc||"";document.getElementById("admPoster").value=m.posterUrl&&!m.posterUrl.startsWith("data:")?m.posterUrl:"";document.getElementById("admPosterFile").value="";let posterPreview=document.getElementById("admPosterPreview");posterPreview.innerHTML=m.posterUrl? (m.posterUrl.startsWith("data:")||isValidPosterUrl(m.posterUrl)?`<img src="${escapeHTML(m.posterUrl)}" alt="">`:"Invalid Poster Link - Upload from phone instead") :"Poster preview will appear here";document.getElementById("admVideo").value=m.sourceUrl||m.videoUrl||m.downloadUrl||"";document.getElementById("admDownload").value=m.downloadLink||"";document.getElementById("admTrailer").value=m.trailerUrl&&m.trailerUrl.startsWith("data:")?"":m.trailerUrl||"";if(document.getElementById("admFeatured"))document.getElementById("admFeatured").checked=!!m.showInFeatured;document.getElementById("adminFormHeading").textContent="EDIT MOVIE";document.getElementById("adminSaveButton").textContent="SAVE CHANGES";document.getElementById("adminFormMessage").textContent="Editing: "+m.title;document.querySelector("#page-admin .admin-panel").scrollIntoView({behavior:"smooth"})}
-function deleteAdminMovie(id){if(!requireAdmin())return;let m=movies.find(x=>x.id===id);if(m)adminDeleteConfirm("movie "+m.title,()=>{let i=movies.findIndex(x=>x.id===id&&x.adminAdded);if(i>=0)movies.splice(i,1);persistAdminMovies();try{ mjDeleteFromSupabase(id); }catch(e){} renderAll();renderAdminMovies()})}
+function deleteAdminMovie(id){if(!requireAdmin())return;let m=movies.find(x=>x.id===id);if(m)adminDeleteConfirm("movie "+m.title,()=>{let i=movies.findIndex(x=>x.id===id&&x.adminAdded);if(i>=0)movies.splice(i,1);persistAdminMovies();renderAll();renderAdminMovies()})}
 function showAdminPreview(m){document.getElementById("adminMoviePreview").innerHTML=`<div class="grid" style="grid-template-columns:minmax(0,180px)">${cardHTML(m,0)}</div><h3 style="margin-top:14px">Trailer Preview</h3><div class="trailer-frame">${trailerMarkup(m,false)}</div>`}
 function copyAdminMoviesCode(){if(!requireAdmin())return;let data=movies.filter(m=>m.adminAdded).map(m=>({...m}));let code="// Paste this after the const movies=[] declaration in index.html\nconst ADMIN_ADDED_MOVIES = "+JSON.stringify(data,null,2)+";\nmovies.push(...ADMIN_ADDED_MOVIES);";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>toast("Admin movies code copied for GitHub."),()=>fallbackCopy(code))}else fallbackCopy(code)}
 function fallbackCopy(text){let t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Admin movies code copied for GitHub.")}catch(e){toast("Could not copy code. Try again.")}t.remove()}
@@ -1808,7 +1797,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const OLDWA='256744512203',OLDWAT='+256 744 512 203',OLDMAIL='info.mjstreams@gmail.com';
  const SITE_KEY='mj_site_v1',HERO_KEY='mj_hero_v1',PW_KEY='mj_admin_pw_v1',OWNER_KEY='mj_is_owner';
- const PUBKEYS=['mj_plans_v1','mj_streams_site_settings_v1','mj_streams_home_banner_v1','mj_home_sections_v1',SITE_KEY,HERO_KEY,PW_KEY];
+ const PUBKEYS=['mj_adverts_v1','mj_plans_v1','mj_streams_site_settings_v1','mj_streams_home_banner_v1','mj_home_sections_v1',SITE_KEY,HERO_KEY,PW_KEY];
  let PUB=null;
  const origGet=Storage.prototype.getItem;
  const isOwner=()=>origGet.call(localStorage,OWNER_KEY)==='1';
@@ -1823,7 +1812,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  function compress(file,maxW,q,type,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(type,q))};im.onerror=()=>cb('');im.src=r.result};r.onerror=()=>cb('');r.readAsDataURL(file)}
 
  /* ---------- site config ---------- */
- const SDEF={name:'M J STREAMS',logo:'',accent:'#e50914',wa:OLDWAT,email:OLDMAIL,tag:'Translated Movies\nWatch. Enjoy. Subscribe.',about:'Premium Luganda translated movies and series + Non-Translated movies + Live TV.\nTrailer free. Full movies with MTN MoMo or Airtel Money subscription.',copy:'Uganda • Luganda Translated Entertainment',hide:{},vjs:null,genres:null,tgServer:''};
+ const SDEF={name:'M J STREAMS',logo:'',accent:'#e50914',wa:OLDWAT,email:OLDMAIL,tag:'Translated Movies\nWatch. Enjoy. Subscribe.',about:'Premium Luganda translated movies and series + Non-Translated movies + Live TV.\nTrailer free. Full movies with MTN MoMo or Airtel Money subscription.',copy:'Uganda • Luganda Translated Entertainment',hide:{},vjs:null,genres:null,tgServer:'',pushKey:''};
  const site=()=>{const s=rdJ(SITE_KEY,{});return Object.assign({},SDEF,s,{hide:Object.assign({},s.hide||{})})};
  const saveSite=o=>{const s=Object.assign({},rdJ(SITE_KEY,{}),o);localStorage.setItem(SITE_KEY,JSON.stringify(s))};
  const brandHTML=(n,inl)=>{const w=n.trim().split(/\s+/);if(w.length<2)return esc(n);const l=w.pop();return esc(w.join(' '))+' <span'+(inl?' style="color:var(--red)"':'')+'>'+esc(l)+'</span>'};
@@ -1889,9 +1878,6 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
 
  /* ---------- publish / load ---------- */
  function refreshAll(){try{applyLists()}catch(e){}try{renderAll()}catch(e){}try{mjApplyPlans()}catch(e){}try{applySite()}catch(e){}try{heroRender(true)}catch(e){}}
- function loadPublished(){ try{ mjSyncAllToSupabase(); }catch(e){} fetch('mj-content.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.keys)return;PUB=j;
-   if(!isOwner()){(j.movies||[]).forEach(m=>{if(!movies.some(x=>x.id===m.id))movies.push(Object.assign({trailerUrl:''},m))});(j.channels||[]).forEach(c=>{if(c&&!channels.some(x=>x.name===c.name))channels.push(c)})}
-   refreshAll()}).catch(()=>{})}
  window.mjPublish=function(){if(!adm())return;const keys={};PUBKEYS.forEach(k=>{const v=origGet.call(localStorage,k);if(v!=null)keys[k]=v});
   const data={v:1,at:new Date().toISOString(),keys,movies:movies.filter(m=>m.adminAdded),channels:channels.filter(c=>!c.playlistSource)};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mj-content.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
@@ -1929,7 +1915,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  function buildPro(){const sp=$('#admin-tab-settings');if(!sp)return;const s=site();logoDraft=null;let w=$('#mjPro');if(!w){w=document.createElement('div');w.id='mjPro';sp.insertBefore(w,sp.firstChild)}
   const hide=s.hide||{};
   w.innerHTML=
-  panel('PUBLISH CHANGES TO ALL VISITORS','<p class="hint">Your admin changes (movies, series, banners, plans, branding, passwords) are saved on this phone. To make them live for everyone: 1) tap Download, 2) open your GitHub repo, 3) upload <b>mj-content.json</b> next to index.html and replace the old one. No code needed.</p><div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjPublish()">DOWNLOAD mj-content.json</button></div><p class="form-note" id="mjPubMsg"></p><label>Restore from a backup file</label><input type="file" accept=".json,application/json" onchange="mjRestore(this)">',true)
+  cloudPanel()+pushPanel()+pushSrvPanel()+advPanel()+panel('BACKUP FILE (OPTIONAL)','<p class="hint">Download a backup copy of all your content, or restore one. Not needed for normal use, because Cloud Sync publishes automatically.</p><div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjPublish()">DOWNLOAD BACKUP</button></div><p class="form-note" id="mjPubMsg"></p><label>Restore from a backup file</label><input type="file" accept=".json,application/json" onchange="mjRestore(this)">')
   +panel('ADMIN PASSWORD','<p class="hint">Change the password used to open this admin panel.</p>'+field('Current password','mjPwOld','','password')+field('New password (min 6 characters)','mjPwNew','','password')+field('Repeat new password','mjPwNew2','','password')+'<div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjSavePw()">CHANGE PASSWORD</button></div><p class="form-note" id="mjPwMsg"></p>')
   +panel('BRANDING & CONTACT','<div class="two"><div>'+field('Site name','mjSName',s.name)+'</div><div>'+field('Accent color','mjSAccent',s.accent,'color')+'</div></div><label>Logo (link or upload from phone)</label><input type="url" id="mjSLogo" value="'+esc(s.logo&&s.logo.indexOf('data:')!==0?s.logo:'')+'" placeholder="https://... (empty keeps current logo)"><input type="file" accept="image/*" style="margin-top:8px" onchange="mjLogoFile(this)"><div class="two"><div>'+field('WhatsApp number','mjSWa',s.wa)+'</div><div>'+field('Support email','mjSMail',s.email,'email')+'</div></div><label>Footer tagline (2 lines)</label><textarea id="mjSTag" style="min-height:70px">'+esc(s.tag)+'</textarea><label>Footer description</label><textarea id="mjSAbout" style="min-height:90px">'+esc(s.about)+'</textarea>'+field('Footer right-side text','mjSCopy',s.copy)+'<div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjSaveBrand()">SAVE BRANDING</button><button type="button" class="btn" style="border:1px solid #444" onclick="mjResetBrand()">RESET</button></div><p class="form-note" id="mjBrandMsg"></p>')
   +panel('MENUS & PAGES','<p class="hint">Tick what visitors can see in the menus and bottom bar.</p><div class="checks">'+[['movies','Movies'],['series','Series'],['trending','Trending'],['livetv','Live TV'],['vjs','VJs'],['genres','Genres'],['mylist','My List'],['nontranslated','Non Translated']].map(p=>'<label><input type="checkbox" id="mjN_'+p[0]+'"'+(hide[p[0]]?'':' checked')+'> '+p[1]+'</label>').join('')+'</div><div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjSaveNav()">SAVE MENUS</button></div><p class="form-note" id="mjNavMsg"></p>')
@@ -1965,29 +1951,282 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  window.mjTgTest=async function(){const m=document.getElementById('mjTgMsg');tgSaveLocal();if(!tgBase()){m.textContent='Enter the server URL first.';return}m.textContent='Testing...';
   try{const j=await (await fetch(tgBase()+'/health')).json();m.textContent=j.connected?'Server is running and Telegram is connected.':'Server is running, but Telegram is not connected yet. Tap SAVE & CONNECT.'}catch(e){m.textContent='Could not reach the server.'}};
 
+ /* ---------- Cloud sync (Firebase Firestore) + warm-up ---------- */
+ const FB_KEY='mj_fb_v1',CACHE_KEY='mj_cloud_cache_v1',READY_KEY='mj_cloud_ready_v1',LIVEK='mj_live_channels_v1';
+ const SYNCKEYS=PUBKEYS.concat([ADMIN_MOVIES_KEY,LIVEK]);
+ const origSet=Storage.prototype.setItem;let muted=false,syncTimer=null,pubIds=[],idTok='',idExp=0;
+ const fbLoad=()=>{try{return JSON.parse(origGet.call(localStorage,FB_KEY)||'{}')||{}}catch(e){return{}}};
+ const fbSave=o=>{try{origSet.call(localStorage,FB_KEY,JSON.stringify(Object.assign(fbLoad(),o)))}catch(e){}};
+ const pid=()=>{const f=fbLoad();if(f.project)return f.project;const m=location.hostname.match(/^([a-z0-9-]+)\.(web\.app|firebaseapp\.com)$/);return m?m[1]:'mjstreams'};
+ const FS=()=>'https://firestore.googleapis.com/v1/projects/'+pid()+'/databases/(default)/documents';
+ const setStatus=t=>{const e=document.getElementById('mjCloudStatus');if(e)e.textContent=t};
+ Storage.prototype.setItem=function(k){const r=origSet.apply(this,arguments);if(this===localStorage&&!muted&&SYNCKEYS.indexOf(k)>=0)schedSync();return r};
+ function schedSync(){if(!isOwner()||!fbLoad().refreshToken||origGet.call(localStorage,READY_KEY)!=='1')return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>cloudPublish(true),3500)}
+ async function fbToken(){if(idTok&&Date.now()<idExp-60000)return idTok;const f=fbLoad();if(!f.refreshToken||!f.apiKey)throw new Error('Not connected to the cloud.');
+  const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(f.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(f.refreshToken)});const j=await r.json();
+  if(!j.id_token)throw new Error((j.error&&j.error.message)||'Sign-in expired. Connect again.');idTok=j.id_token;idExp=Date.now()+(parseInt(j.expires_in)||3600)*1000;if(j.refresh_token)fbSave({refreshToken:j.refresh_token});return idTok}
+ async function cloudFetch(){const docs={};let tk='';do{const r=await fetch(FS()+'/kv?pageSize=300'+(tk?'&pageToken='+encodeURIComponent(tk):''),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();(j.documents||[]).forEach(d=>{docs[d.name.split('/').pop()]=d.fields||{}});tk=j.nextPageToken||''}while(tk);
+  const meta=docs.meta;if(!meta)return null;const n=parseInt(meta.n&&meta.n.integerValue)||0;let s='';for(let i=0;i<n;i++){const f=docs['data__'+i];if(!f||!f.v)return null;s+=f.v.stringValue||''}try{return JSON.parse(s)}catch(e){return null}}
+ async function cloudPublish(auto){try{
+  const keys={};PUBKEYS.forEach(k=>{const v=origGet.call(localStorage,k);if(v!=null)keys[k]=v});
+  const data={v:1,at:new Date().toISOString(),keys,movies:movies.filter(x=>x.adminAdded),channels:channels.filter(c=>!c.playlistSource)};
+  const s=JSON.stringify(data),parts=[];for(let i=0;i<s.length;i+=400000)parts.push(s.slice(i,i+400000));if(!parts.length)parts.push('');
+  const tok=await fbToken(),base='projects/'+pid()+'/databases/(default)/documents/kv/',ex=[];let pt='';
+  do{const r=await fetch(FS()+'/kv?pageSize=300&mask.fieldPaths=n'+(pt?'&pageToken='+encodeURIComponent(pt):''));const j=r.ok?await r.json():{};(j.documents||[]).forEach(d=>ex.push(d.name.split('/').pop()));pt=j.nextPageToken||''}while(pt);
+  const writes=parts.map((p,i)=>({update:{name:base+'data__'+i,fields:{v:{stringValue:p}}}}));
+  writes.push({update:{name:base+'meta',fields:{n:{integerValue:String(parts.length)},at:{stringValue:data.at}}}});
+  ex.forEach(id=>{if(id==='meta')return;const mm=id.match(/^data__(\d+)$/);if(!mm||parseInt(mm[1])>=parts.length)writes.push({delete:base+id})});
+  const r=await fetch(FS()+':commit',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({writes})});const j=await r.json();
+  if(!r.ok)throw new Error((j.error&&j.error.message)||'The cloud refused the save.');
+  fbSave({last:data.at});setStatus('Connected. Last save: '+new Date().toLocaleTimeString());say(auto?'Saved to cloud':'Uploaded to cloud');if(auto)autoNotify()}
+  catch(e){setStatus('Cloud save failed: '+e.message);say('Cloud save failed')}}
+ window.mjCloudSignIn=async function(){if(!adm())return;const g=id=>document.getElementById(id).value.trim(),m=document.getElementById('mjCloudMsg'),key=g('mjFbKey'),email=g('mjFbEmail'),pw=document.getElementById('mjFbPw').value,proj=g('mjFbProj');
+  if(!key||!email||!pw||!proj){m.textContent='Fill in every box.';return}m.textContent='Connecting...';
+  try{const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw,returnSecureToken:true})});const j=await r.json();
+   if(!j.idToken){m.textContent='Sign-in failed: '+((j.error&&j.error.message)||'unknown error');return}
+   idTok=j.idToken;idExp=Date.now()+(parseInt(j.expiresIn)||3600)*1000;fbSave({apiKey:key,project:proj,email,refreshToken:j.refreshToken});document.getElementById('mjFbPw').value='';
+   const cloud=await cloudFetch();
+   if(!cloud){origSet.call(localStorage,READY_KEY,'1');m.textContent='Connected. The cloud is empty, so this phone is being uploaded now.';await cloudPublish(false)}
+   else m.textContent='Connected. Your cloud already has data. On a new phone tap LOAD FROM CLOUD. On your main phone tap UPLOAD THIS PHONE.';
+   const t=m.textContent;buildPro();const m2=document.getElementById('mjCloudMsg');if(m2)m2.textContent=t}catch(e){m.textContent='Could not reach Google. Check your connection.'}};
+ window.mjCloudPull=async function(){if(!adm())return;const m=document.getElementById('mjCloudMsg');m.textContent='Loading...';
+  try{const j=await cloudFetch();if(!j){m.textContent='Nothing found in the cloud yet.';return}muted=true;
+   Object.keys(j.keys||{}).forEach(k=>{if(PUBKEYS.indexOf(k)>=0)origSet.call(localStorage,k,j.keys[k])});
+   origSet.call(localStorage,ADMIN_MOVIES_KEY,JSON.stringify(j.movies||[]));origSet.call(localStorage,LIVEK,JSON.stringify(j.channels||[]));origSet.call(localStorage,READY_KEY,'1');muted=false;say('Loaded. Reloading...');setTimeout(()=>location.reload(),900)}
+  catch(e){muted=false;m.textContent='Could not load the cloud data.'}};
+ window.mjCloudPush=async function(){if(!adm())return;origSet.call(localStorage,READY_KEY,'1');document.getElementById('mjCloudMsg').textContent='Uploading...';await cloudPublish(false);document.getElementById('mjCloudMsg').textContent='Done.'};
+ window.mjCloudOut=function(){if(!adm())return;try{localStorage.removeItem(FB_KEY);localStorage.removeItem(READY_KEY)}catch(e){}idTok='';buildPro();say('Signed out of the cloud')};
+ function cloudPanel(){const f=fbLoad(),ok=!!f.refreshToken;
+  return panel('CLOUD SYNC - AUTO PUBLISH','<p class="hint">Everything you change here (movies, banners, plans, branding, menus) saves to your Firebase cloud automatically, and every visitor sees it. No files to upload. Set it up once.</p><p class="form-note" id="mjCloudStatus">'+(ok?'Connected as '+esc(f.email||'')+(f.last?'. Last save: '+esc(new Date(f.last).toLocaleString()):''):'Not connected yet.')+'</p>'
+   +field('Firebase project ID','mjFbProj',pid())+field('Web API key (Firebase > Project settings > General)','mjFbKey',f.apiKey||'','password')+field('Admin email (the user you made in Firebase Authentication)','mjFbEmail',f.email||'','email')+field('Admin password','mjFbPw','','password')
+   +'<div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjCloudSignIn()">CONNECT</button>'+(ok?'<button type="button" class="btn" style="border:1px solid #444" onclick="mjCloudPull()">LOAD FROM CLOUD</button><button type="button" class="btn" style="border:1px solid #444" onclick="mjCloudPush()">UPLOAD THIS PHONE</button><button type="button" class="btn" style="border:1px solid #444" onclick="mjCloudOut()">SIGN OUT</button>':'')+'</div><p class="form-note" id="mjCloudMsg"></p>',true)}
+ window.mjCloudPanel=cloudPanel;
+ function applyPub(j){if(!j||!j.keys)return;PUB=j;
+  if(!isOwner()){const ids=(j.movies||[]).map(m=>m.id);for(let i=movies.length-1;i>=0;i--){if(pubIds.indexOf(movies[i].id)>=0&&ids.indexOf(movies[i].id)<0)movies.splice(i,1)}
+   (j.movies||[]).forEach(m=>{const i=movies.findIndex(x=>x.id===m.id),o=Object.assign({trailerUrl:''},m);if(i<0)movies.push(o);else if(pubIds.indexOf(m.id)>=0)movies[i]=o});pubIds=ids;
+   (j.channels||[]).forEach(c=>{if(c&&!channels.some(x=>x.name===c.name))channels.push(c)})}
+  refreshAll();deepLink()}
+ function loadPublished(){
+  if(!isOwner()){try{const c=origGet.call(localStorage,CACHE_KEY);if(c)applyPub(JSON.parse(c))}catch(e){}}
+  cloudFetch().catch(()=>null).then(j=>j||fetch('mj-content.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)).then(j=>{if(!j)return;try{if(!isOwner())origSet.call(localStorage,CACHE_KEY,JSON.stringify(j))}catch(e){}applyPub(j)}).catch(()=>{})}
+ function tgWarm(){const b=tgBase();if(b)fetch(b+'/health',{mode:'no-cors'}).catch(()=>{})}
+ let tgChecked=false;
+ async function tgAuto(){if(tgChecked||!isOwner())return;const s=tgSec(),b=tgBase();if(!b||!s.token||!s.key||!s.api_id||!s.api_hash)return;tgChecked=true;
+  try{const j=await (await fetch(b+'/health')).json();if(!j.connected){const r=await fetch(b+'/admin/config',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':s.key},body:JSON.stringify({bot_token:s.token,api_id:s.api_id,api_hash:s.api_hash})});const k=await r.json();if(k.ok)say('Telegram reconnected automatically')}}catch(e){}}
+
+ /* ---------- Push notifications (Web Push) ---------- */
+ const PUSHASK_KEY='mj_push_asked_v1',NOTIFIED_KEY='mj_notified_ids_v1';
+ const b64uToBytes=s=>{const b=(s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'),r=atob(b),o=new Uint8Array(r.length);for(let i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o};
+ const bytesToB64u=a=>btoa(String.fromCharCode.apply(null,Array.from(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const pushSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+ window.mjPushEnable=async function(silent){
+  const key=site().pushKey;
+  if(!pushSupported()){if(!silent)say('Notifications are not supported here. On iPhone, add the site to your Home Screen first.');return}
+  if(!key){if(!silent)say('Notifications are not set up yet.');return}
+  try{const perm=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+   if(perm!=='granted'){if(!silent)say('Notifications were not allowed. You can allow them in your browser settings.');return}
+   const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+   let sub=await reg.pushManager.getSubscription();
+   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(key)});
+   const j=sub.toJSON();
+   const r=await fetch(FS()+'/push/'+h53(j.endpoint),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{sub:{stringValue:JSON.stringify(j)},at:{stringValue:new Date().toISOString()}}})});
+   if(!r.ok)throw new Error('save failed');
+   try{origSet.call(localStorage,PUSHASK_KEY,'done')}catch(e){}
+   const a=document.getElementById('mjPushAsk');if(a)a.remove();
+   if(!silent)say('Notifications are on. You will get alerts for new movies.')}
+  catch(e){if(!silent)say('Could not turn on notifications. Please try again.')}};
+ function pushAsk(){
+  if(!pushSupported()||Notification.permission!=='default'||!site().pushKey||document.getElementById('mjPushAsk'))return;
+  const last=parseInt(origGet.call(localStorage,PUSHASK_KEY))||0;if(origGet.call(localStorage,PUSHASK_KEY)==='done'||(last&&Date.now()-last<7*864e5))return;
+  const a=document.createElement('div');a.id='mjPushAsk';
+  a.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:80;max-width:520px;margin:0 auto;background:linear-gradient(180deg,#1c1c27,#13131a);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:flex;gap:12px;align-items:center;animation:mjPop .25s ease';
+  a.innerHTML='<div style="flex:1"><b style="font-size:14px">Never miss a new movie</b><div style="font-size:12px;color:#9a9aa8;margin-top:3px">Get an alert when we add movies or offers.</div></div><button type="button" class="btn btn-red" id="mjPushYes" style="padding:10px 14px">Turn on</button><button type="button" id="mjPushNo" style="color:#9a9aa8;font-size:12px;padding:6px">Not now</button>';
+  document.body.appendChild(a);
+  a.querySelector('#mjPushYes').onclick=()=>mjPushEnable();
+  a.querySelector('#mjPushNo').onclick=()=>{try{origSet.call(localStorage,PUSHASK_KEY,String(Date.now()))}catch(e){}a.remove()}}
+ async function listSubs(){const out=[],tok=await fbToken();let tk='';
+  do{const r=await fetch(FS()+'/push?pageSize=300'+(tk?'&pageToken='+encodeURIComponent(tk):''),{headers:{Authorization:'Bearer '+tok}});
+   if(!r.ok)throw new Error('Could not read subscribers. Connect Cloud Sync first.');const j=await r.json();
+   (j.documents||[]).forEach(d=>{try{out.push({id:d.name.split('/').pop(),sub:JSON.parse(d.fields.sub.stringValue)})}catch(e){}});tk=j.nextPageToken||''}while(tk);return out}
+ async function pushSend(payload){
+  const b=pushBase(),s=tgSec();if(!b||!s.key)throw new Error('Add your push server URL and admin key in Settings > Push Server first.');try{logAlert(payload)}catch(e){}
+  const subs=await listSubs();if(!subs.length)return{sent:0,total:0};let sent=0;const gone=[];
+  for(let i=0;i<subs.length;i+=200){const chunk=subs.slice(i,i+200);
+   const r=await fetch(b+'/push/send',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':s.key},body:JSON.stringify({subs:chunk.map(x=>x.sub),payload,pub:site().pushKey})});
+   const j=await r.json();if(!j.ok)throw new Error(j.error||'The server refused the notification.');
+   sent+=j.sent||0;(j.expired||[]).forEach(ep=>{const m=chunk.find(x=>x.sub.endpoint===ep);if(m)gone.push(m.id)})}
+  if(gone.length){const tok=await fbToken();gone.forEach(id=>fetch(FS()+'/push/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+tok}}).catch(()=>{}))}
+  return{sent,total:subs.length}}
+ const movieUrl=m=>'/?m='+encodeURIComponent(m.id),httpImg=m=>/^https?:\/\//.test(m.posterUrl||'')?m.posterUrl:'';
+ async function autoNotify(){try{
+  if(origGet.call(localStorage,'mj_autonotify')==='0'||!site().pushKey)return;
+  const ids=movies.filter(m=>m.adminAdded).map(m=>String(m.id)),prev=origGet.call(localStorage,NOTIFIED_KEY);
+  origSet.call(localStorage,NOTIFIED_KEY,JSON.stringify(ids));if(prev==null)return;
+  const old=JSON.parse(prev),fresh=movies.filter(m=>m.adminAdded&&old.indexOf(String(m.id))<0);
+  for(const m of fresh.slice(0,3)){const p={title:(m.type==='Series'?'New series on ':'New movie on ')+site().name,body:m.title+(m.vj?' • '+m.vj:'')+' is now available. Watch now!',url:movieUrl(m)};const im=httpImg(m);if(im)p.image=im;
+   const r=await pushSend(p);say('Alert sent to '+r.sent+' people')}
+  if(fresh.length>3){skipLog=false;await pushSend({title:'New on '+site().name,body:(fresh.length-3)+' more titles were just added. Open to watch.',url:'/'})}}catch(e){}}
+ window.mjPushGen=async function(){if(!adm())return;const m=document.getElementById('mjPushMsg');
+  try{const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']),jwk=await crypto.subtle.exportKey('jwk',k.privateKey);
+   const x=b64uToBytes(jwk.x),y=b64uToBytes(jwk.y),pub=new Uint8Array(65);pub[0]=4;pub.set(x,1);pub.set(y,33);
+   saveSite({pushKey:bytesToB64u(pub)});try{origSet.call(localStorage,NOTIFIED_KEY,JSON.stringify(movies.filter(v=>v.adminAdded).map(v=>String(v.id))))}catch(e){}
+   const box=document.getElementById('mjPushPriv');if(box){box.value=jwk.d;box.parentElement.style.display='block'}
+   m.textContent='Keys created. Copy the PRIVATE key below into Render as VAPID_PRIVATE_KEY (see steps), then save. The public key is already saved for your visitors.'}catch(e){m.textContent='Your browser could not create keys.'}};
+ window.mjPushCopy=()=>{const v=(document.getElementById('mjPushPriv')||{}).value;if(v&&navigator.clipboard)navigator.clipboard.writeText(v).then(()=>say('Private key copied'),()=>say('Select and copy it manually'))};
+ window.mjPushCount=async function(){const m=document.getElementById('mjPushMsg');m.textContent='Counting...';try{const s=await listSubs();m.textContent=s.length+' people have notifications turned on.'}catch(e){m.textContent=e.message}};
+ window.mjPushToggle=el=>{try{origSet.call(localStorage,'mj_autonotify',el.checked?'1':'0')}catch(e){}};
+ window.mjPushNow=async function(){if(!adm())return;const g=id=>document.getElementById(id).value.trim(),m=document.getElementById('mjPushMsg');
+  if(!g('mjPushT')||!g('mjPushB')){m.textContent='Type a title and a message.';return}
+  const p={title:g('mjPushT'),body:g('mjPushB'),url:document.getElementById('mjPushL').value||'/'};if(/^https?:\/\//.test(g('mjPushI')))p.image=g('mjPushI');
+  m.textContent='Sending...';try{const r=await pushSend(p);m.textContent=r.total?('Sent to '+r.sent+' of '+r.total+' people.'):'Nobody has turned on notifications yet.'}catch(e){m.textContent=e.message}};
+ function pushPanel(){const s=site(),has=!!s.pushKey,auto=origGet.call(localStorage,'mj_autonotify')!=='0';
+  return panel('PUSH NOTIFICATIONS','<p class="hint">Send alerts to everyone who turned notifications on (new movie, offers, anything). New movies you add can notify people automatically.</p>'
+   +'<p class="form-note">'+(has?'Notifications are set up.':'Not set up yet. Tap GENERATE KEYS first.')+'</p>'
+   +'<div class="admin-actions"><button type="button" class="btn '+(has?'':'btn-green')+'" style="'+(has?'border:1px solid #444':'')+'" onclick="mjPushGen()">'+(has?'REGENERATE KEYS':'GENERATE KEYS')+'</button><button type="button" class="btn" style="border:1px solid #444" onclick="mjPushCount()">COUNT SUBSCRIBERS</button></div>'
+   +'<div style="display:none;margin-top:10px"><label>Private key (paste into Render as VAPID_PRIVATE_KEY, keep it secret)</label><input type="text" id="mjPushPriv" readonly><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444" onclick="mjPushCopy()">COPY PRIVATE KEY</button></div></div>'
+   +'<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#ddd;margin:14px 0 4px"><input type="checkbox" style="width:auto" '+(auto?'checked ':'')+'onchange="mjPushToggle(this)"> Automatically notify when I add a new movie or series</label>'
+   +'<h3 style="font-size:13px;margin:16px 0 4px">SEND AN ALERT NOW</h3>'+field('Title','mjPushT','')+'<label for="mjPushB">Message</label><textarea id="mjPushB" style="min-height:70px"></textarea>'
+   +'<label for="mjPushL">What opens when tapped</label><select id="mjPushL"><option value="/">Home</option><option value="/?p=subscribe">Subscribe / Plans</option>'+movies.slice().reverse().slice(0,40).map(m=>'<option value="'+esc(movieUrl(m))+'">'+esc(m.title)+'</option>').join('')+'</select>'
+   +field('Image link (optional, https://...)','mjPushI','')
+   +'<div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjPushNow()">SEND TO EVERYONE</button></div><p class="form-note" id="mjPushMsg"></p>')}
+ let dlDone=false;
+ function deepLink(){if(dlDone)return;const q=new URLSearchParams(location.search),m=q.get('m'),p=q.get('p');if(!m&&!p)return;
+  if(m){const mv=movies.find(x=>String(x.id)===m);if(!mv)return;dlDone=true;setTimeout(()=>{try{openMovie(mv.id)}catch(e){}},400)}else{dlDone=true;try{showPage(p)}catch(e){}}}
+ window.addEventListener('load',()=>{setTimeout(()=>{try{if(Notification.permission==='granted')mjPushEnable(true);else pushAsk()}catch(e){}},9000)});
+
+ /* ---------- Adverts, notification inbox, live updates (upgrade) ---------- */
+ const AD_KEY='mj_adverts_v1',SEEN_KEY='mj_inbox_seen_v1',POP_KEY='mj_inbox_popped_v1';
+ let advImg='',skipLog=false,adSig='',adShown=[],adIdx=0,adTimer=null;
+ const pushBase=()=>String(site().pushServer||'').trim().replace(/\/+$/,'')||tgBase();
+ const adLog=()=>{const l=rdJ(AD_KEY,[]);return Array.isArray(l)?l:[]};
+ const adSave=l=>{try{localStorage.setItem(AD_KEY,JSON.stringify(l.slice(0,40)));return true}catch(e){say('Storage is full. Use a picture link instead of an uploaded picture.');return false}};
+ function logAlert(p){if(skipLog||!isOwner())return;const l=adLog();l.unshift({id:Date.now().toString(36),kind:'alert',title:String(p.title||''),text:String(p.body||''),img:/^https?:\/\//.test(p.image||'')?p.image:'',link:p.url||'/',at:new Date().toISOString(),show:false});adSave(l)}
+ const adActive=a=>a&&a.kind==='ad'&&a.show!==false&&(!a.until||new Date(a.until+'T23:59:59')>=new Date());
+ const ago=iso=>{const s=Math.max(1,(Date.now()-new Date(iso))/1000);if(s<3600)return Math.max(1,Math.round(s/60))+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'};
+ function adGo(link){link=String(link||'');if(!link||link==='/'){showPage('home');return}
+  if(/^https?:\/\//i.test(link)){window.open(link,'_blank','noopener');return}
+  const q=new URLSearchParams(link.replace(/^\/?\?/,'')),m=q.get('m'),p=q.get('p');
+  if(m){const mv=movies.find(x=>String(x.id)===m);if(mv){openMovie(mv.id);return}}
+  if(p){try{showPage(p);return}catch(e){}}showPage('home')}
+ window.mjAdGo=adGo;
+
+ /* styles */
+ (function(){const st=document.createElement('style');st.id='mj-upgrade-css';st.textContent=
+ '.mj-ad-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;border:1px solid var(--line)}'
+ +'.mj-ad-track::-webkit-scrollbar{display:none}'
+ +'.mj-ad{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:150px;aspect-ratio:21/8;background:linear-gradient(120deg,#2a1016,#12121a) center/cover no-repeat;display:flex;align-items:flex-end;cursor:pointer}'
+ +'.mj-ad:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,13,.92),rgba(9,9,13,.08) 72%)}'
+ +'.mj-ad-body{position:relative;padding:14px 16px;display:flex;flex-direction:column;gap:3px;max-width:100%}'
+ +'.mj-ad-body b{font-size:16px;font-weight:850}'
+ +'.mj-ad-body span{font-size:12px;color:#d0d0da;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+ +'.mj-ad-tag{position:absolute;top:10px;left:12px;z-index:1;font-size:9px;font-weight:900;letter-spacing:1.4px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);padding:3px 8px;border-radius:999px}'
+ +'.mj-ad-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}.mj-ad-dots i{width:6px;height:6px;border-radius:50%;background:#444454;transition:all .2s}.mj-ad-dots i.on{width:18px;border-radius:999px;background:var(--red)}'
+ +'.mj-bell{position:relative}.mj-bell svg{width:19px;height:19px}'
+ +'.mj-bell em{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:999px;background:var(--red);color:#fff;font:700 10px/17px system-ui,sans-serif;text-align:center;font-style:normal;padding:0 4px}'
+ +'.mj-sheet{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center}'
+ +'.mj-sheet-in{width:100%;max-width:560px;max-height:82vh;overflow:auto;background:#13131a;border:1px solid #262633;border-radius:18px 18px 0 0;padding:16px;animation:mjPop .22s ease}'
+ +'.mj-note{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #20202b;cursor:pointer}'
+ +'.mj-note img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:0 0 auto}'
+ +'.mj-note div{display:flex;flex-direction:column;gap:2px;min-width:0}.mj-note b{font-size:14px}.mj-note span{font-size:12px;color:#b8b8c4}.mj-note small{font-size:11px;color:#7c7c8a}'
+ +'.mj-pop{position:fixed;top:72px;left:12px;right:12px;max-width:520px;margin:0 auto;z-index:250;background:linear-gradient(180deg,#1c1c27,#13131a);border:1px solid rgba(229,9,20,.45);border-radius:14px;padding:12px 16px;box-shadow:0 18px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:2px;cursor:pointer;animation:mjPop .25s ease}'
+ +'.mj-pop b{font-size:14px}.mj-pop span{font-size:12px;color:#b8b8c4}'
+ +'.mj-adrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid #2a2a36}.mj-adrow small{display:block;color:#8a8a98;font-size:11px}'
+ +'@media(max-width:480px){.topbar-inner{gap:8px!important}.mj-bell{width:36px;height:36px}.brand-name{font-size:16px!important}.brand img{width:32px;height:32px}}';
+ document.head.appendChild(st)})();
+
+ /* home page advert slider */
+ function adsRender(){const home=$('#page-home');if(!home)return;let box=$('#mjAds');
+  const list=adLog().filter(adActive).slice(0,6);
+  if(!list.length){if(box)box.remove();adSig='';clearInterval(adTimer);return}
+  const sig=JSON.stringify(list.map(a=>[a.id,a.title,a.text,a.show,(a.img||'').length]));
+  if(box&&sig===adSig)return;adSig=sig;adShown=list;adIdx=0;
+  if(!box){box=document.createElement('section');box.id='mjAds';box.className='section';home.insertBefore(box,home.querySelector('.section'))}
+  box.innerHTML='<div class="mj-ad-track" id="mjAdTrack">'+list.map((a,i)=>'<div class="mj-ad" data-i="'+i+'" role="button" tabindex="0"><span class="mj-ad-tag">AD</span><div class="mj-ad-body"><b>'+esc(a.title)+'</b><span>'+esc(a.text)+'</span></div></div>').join('')+'</div>'
+   +(list.length>1?'<div class="mj-ad-dots">'+list.map((a,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'');
+  const slides=box.querySelectorAll('.mj-ad');slides.forEach((el,i)=>{const im=list[i].img;if(im)el.style.backgroundImage='url("'+String(im).replace(/"/g,'%22')+'")'});
+  box.onclick=e=>{const s=e.target.closest('.mj-ad');if(s&&adShown[+s.dataset.i])adGo(adShown[+s.dataset.i].link)};
+  const tr=$('#mjAdTrack');clearInterval(adTimer);
+  if(list.length>1){tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));adIdx=i;box.querySelectorAll('.mj-ad-dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+   adTimer=setInterval(()=>{if(document.hidden||!document.body.contains(tr))return;adIdx=(adIdx+1)%list.length;tr.scrollTo({left:tr.clientWidth*adIdx,behavior:'smooth'})},5000)}}
+
+ /* bell + inbox */
+ const seenAt=()=>origGet.call(localStorage,SEEN_KEY)||'';
+ function badge(){const b=$('#mjBadge');if(!b)return;const sa=seenAt(),n=adLog().filter(a=>a.at>sa).length;b.style.display=n?'block':'none';b.textContent=n>9?'9+':String(n)}
+ function ensureBell(){if($('#mjBell'))return;const sb=$('#signBtn');if(!sb)return;
+  sb.insertAdjacentHTML('beforebegin','<button type="button" class="menu-btn mj-bell" id="mjBell" aria-label="Notifications" title="Notifications" onclick="mjInbox()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9z"/><path d="M10 21a2 2 0 004 0"/></svg><em id="mjBadge" style="display:none"></em></button>');
+  if(!origGet.call(localStorage,SEEN_KEY)){try{origSet.call(localStorage,SEEN_KEY,new Date().toISOString())}catch(e){}}badge()}
+ window.mjInbox=function(){const l=adLog().slice(0,25);let s=document.getElementById('mjSheet');if(s)s.remove();
+  s=document.createElement('div');s.id='mjSheet';s.className='mj-sheet';
+  const needOn=('Notification' in window)&&Notification.permission!=='granted';
+  s.innerHTML='<div class="mj-sheet-in"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:16px">Notifications</b><button type="button" id="mjSheetX" style="font-size:24px;line-height:1;padding:0 6px" aria-label="Close">&times;</button></div>'
+   +(needOn?'<button type="button" class="btn btn-green" id="mjSheetOn" style="width:100%;justify-content:center;margin-bottom:10px">Turn on phone alerts</button>':'')
+   +(l.length?l.map((a,i)=>'<div class="mj-note" data-i="'+i+'">'+(a.img?'<img src="'+esc(a.img)+'" alt="">':'')+'<div><b>'+esc(a.title)+'</b><span>'+esc(a.text)+'</span><small>'+esc(ago(a.at))+'</small></div></div>').join(''):'<p style="color:#9a9aa6;font-size:13px;padding:14px 0">Nothing yet. New movies and offers will show up here.</p>')+'</div>';
+  document.body.appendChild(s);
+  s.onclick=e=>{if(e.target===s||e.target.id==='mjSheetX'){s.remove();return}if(e.target.id==='mjSheetOn'){mjPushEnable();return}const n=e.target.closest('.mj-note');if(n){const a=l[+n.dataset.i];s.remove();adGo(a.link)}};
+  try{origSet.call(localStorage,SEEN_KEY,new Date().toISOString())}catch(e){}badge()};
+
+ /* pop-up when something new arrives while the site is open */
+ function popNew(){const l=adLog();if(!l.length)return;const top=l[0],pp=origGet.call(localStorage,POP_KEY);
+  try{origSet.call(localStorage,POP_KEY,top.at)}catch(e){}
+  if(!pp||top.at<=pp||isOwner())return;
+  const old=document.getElementById('mjPop');if(old)old.remove();
+  const c=document.createElement('div');c.id='mjPop';c.className='mj-pop';c.innerHTML='<b>'+esc(top.title)+'</b><span>'+esc(top.text)+'</span>';
+  c.onclick=()=>{c.remove();adGo(top.link)};document.body.appendChild(c);setTimeout(()=>c.remove(),9000)}
+ async function livePoll(){try{if(document.hidden||isOwner())return;const r=await fetch(FS()+'/kv/meta',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),at=j.fields&&j.fields.at&&j.fields.at.stringValue;
+  if(at&&PUB&&PUB.at&&at!==PUB.at){const busy=typeof currentPage!=='undefined'&&/detail|player/i.test(String(currentPage));if(!busy)loadPublished()}}catch(e){}}
+ setInterval(livePoll,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)livePoll()});
+
+ /* admin: push server settings */
+ window.mjPushSrvSave=async function(){if(!adm())return;const g=id=>document.getElementById(id).value.trim(),m=document.getElementById('mjPushSrvMsg');
+  const u=g('mjPushSrv').replace(/\/+$/,'');if(u&&!/^https:\/\//.test(u)){m.textContent='The server URL must start with https://';return}
+  saveSite({pushServer:u});try{localStorage.setItem(TG_KEY,JSON.stringify(Object.assign(tgSec(),{key:g('mjPushKey')})))}catch(e){}
+  const b=pushBase();if(!b){m.textContent='Saved. Now enter a server URL.';return}m.textContent='Testing...';
+  try{const j=await (await fetch(b+'/health')).json();m.textContent=j.push?'Server is running and ready to send notifications.':(j.ok?'Server is running, but it has no push keys yet. Add VAPID_PRIVATE_KEY and ADMIN_KEY on the server.':'The server answered, but not as a push server.')}catch(e){m.textContent='Could not reach the server. Check the URL and that it is running.'}};
+ function pushSrvPanel(){const s=site();return panel('PUSH SERVER (FOR NOTIFICATIONS)','<p class="hint">The small server that delivers notifications. Leave the URL empty to use your stream server, if it already supports notifications. Otherwise deploy the push-server folder and paste its address here.</p>'
+  +field('Push server URL (https://...)','mjPushSrv',s.pushServer||'')+field('Admin key (same as ADMIN_KEY on the server)','mjPushKey',tgSec().key||'','password')
+  +'<div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjPushSrvSave()">SAVE & TEST</button></div><p class="form-note" id="mjPushSrvMsg"></p>')}
+
+ /* admin: adverts */
+ function advListHTML(){const l=adLog().filter(a=>a.kind==='ad');
+  return l.length?l.map(a=>'<div class="mj-adrow"><div><b>'+esc(a.title)+'</b><small>'+esc(ago(a.at))+(a.show===false?' - hidden':'')+(a.until?' - until '+esc(a.until):'')+'</small></div><div class="admin-actions"><button type="button" class="btn" style="border:1px solid #444;padding:7px 11px" onclick="mjAdToggle(\''+a.id+'\')">'+(a.show===false?'SHOW':'HIDE')+'</button><button type="button" class="btn" style="border:1px solid #444;padding:7px 11px" onclick="mjAdResend(\''+a.id+'\')">RESEND ALERT</button><button type="button" class="btn btn-red" style="padding:7px 11px" onclick="mjAdDel(\''+a.id+'\')">DELETE</button></div></div>').join(''):'<p class="form-note">No adverts yet.</p>'}
+ function advPanel(){const opts=movies.slice().reverse().slice(0,40).map(m=>'<option value="'+esc(movieUrl(m))+'">'+esc(m.title)+'</option>').join('');
+  return panel('ADVERTS &amp; OFFERS','<p class="hint">Post an advert. It slides on the home page for every visitor and can alert everyone who turned notifications on. It saves to the cloud like your movies.</p>'
+   +field('Advert title','mjAdT','')+'<label for="mjAdB">Message</label><textarea id="mjAdB" style="min-height:70px"></textarea>'
+   +field('Picture link (optional, https://...)','mjAdI','')+'<label for="mjAdF">Or upload a picture from your phone</label><input type="file" accept="image/*" id="mjAdF" onchange="mjAdFile(this)">'
+   +'<label for="mjAdL">What opens when tapped</label><select id="mjAdL"><option value="/">Home</option><option value="/?p=subscribe">Subscribe / Plans</option>'+opts+'</select>'
+   +field('Or a website / WhatsApp link (optional, https://...)','mjAdU','')+field('Show on the home page until (optional)','mjAdUntil','','date')
+   +'<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#ddd;margin:12px 0 4px"><input type="checkbox" id="mjAdShow" style="width:auto" checked> Show on the home page</label>'
+   +'<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#ddd;margin:4px 0"><input type="checkbox" id="mjAdPush" style="width:auto" checked> Send a notification to everyone</label>'
+   +'<div class="admin-actions"><button type="button" class="btn btn-green" onclick="mjAdPost()">POST ADVERT</button></div><p class="form-note" id="mjAdMsg"></p>'
+   +'<h3 style="font-size:13px;margin:16px 0 4px">YOUR ADVERTS</h3><div id="mjAdList">'+advListHTML()+'</div>')}
+ window.mjAdFile=function(el){const f=el.files&&el.files[0];if(!f)return;compress(f,900,.62,'image/jpeg',d=>{advImg=d||'';const m=document.getElementById('mjAdMsg');if(m)m.textContent=d?'Picture ready ('+Math.round(d.length/1024)+' KB). Phone alerts only show pictures from a link; the home slider shows both.':'Could not read that picture.'})};
+ const adPayload=a=>{const p={title:a.title,body:a.text,url:a.link||'/',tag:'ad-'+a.id};if(/^https?:\/\//.test(a.img||''))p.image=a.img;return p};
+ const adRefresh=()=>{const e=document.getElementById('mjAdList');if(e)e.innerHTML=advListHTML();adSig='';adsRender();badge()};
+ window.mjAdPost=async function(){if(!adm())return;const g=id=>document.getElementById(id),v=id=>(g(id)?g(id).value:'').trim(),m=g('mjAdMsg');
+  const title=v('mjAdT'),text=v('mjAdB');if(!title||!text){m.textContent='Type a title and a message.';return}
+  const custom=v('mjAdU');if(custom&&!/^https?:\/\//i.test(custom)){m.textContent='The website link must start with https://';return}
+  const img=v('mjAdI')||advImg;if(img.indexOf('data:')===0&&img.length>200000){m.textContent='That picture is too big. Use a smaller one or a picture link.';return}
+  const ad={id:Date.now().toString(36),kind:'ad',title,text,img,link:custom||g('mjAdL').value||'/',at:new Date().toISOString(),show:g('mjAdShow').checked,until:v('mjAdUntil')};
+  const l=adLog();l.unshift(ad);if(!adSave(l)){m.textContent='Could not save the advert.';return}
+  advImg='';['mjAdT','mjAdB','mjAdI','mjAdU','mjAdUntil','mjAdF'].forEach(id=>{if(g(id))g(id).value=''});adRefresh();
+  if(!g('mjAdPush').checked){m.textContent='Advert posted. No notification sent.';return}
+  m.textContent='Advert posted. Sending notification...';skipLog=true;
+  try{const r=await pushSend(adPayload(ad));m.textContent=r.total?('Advert posted. Notification sent to '+r.sent+' of '+r.total+' people.'):'Advert posted. Nobody has turned on notifications yet.'}
+  catch(e){m.textContent='Advert posted, but the notification failed: '+e.message}finally{skipLog=false}};
+ window.mjAdToggle=function(id){if(!adm())return;const l=adLog(),a=l.find(x=>x.id===id);if(!a)return;a.show=a.show===false;adSave(l);adRefresh()};
+ window.mjAdDel=function(id){if(!adm())return;const a=adLog().find(x=>x.id===id);if(!a)return;adminDeleteConfirm('advert '+a.title,()=>{adSave(adLog().filter(x=>x.id!==id));adRefresh()})};
+ window.mjAdResend=async function(id){if(!adm())return;const a=adLog().find(x=>x.id===id),m=document.getElementById('mjAdMsg');if(!a)return;m.textContent='Sending...';skipLog=true;
+  try{const r=await pushSend(adPayload(a));m.textContent=r.total?('Sent to '+r.sent+' of '+r.total+' people.'):'Nobody has turned on notifications yet.'}catch(e){m.textContent=e.message}finally{skipLog=false}};
+ ensureBell();
+
  /* ---------- wire up ---------- */
- const _ra=window.renderAll;window.renderAll=function(){const r=_ra.apply(this,arguments);try{heroRender()}catch(e){}try{retext()}catch(e){}return r};
+ const _ra=window.renderAll;window.renderAll=function(){const r=_ra.apply(this,arguments);try{heroRender()}catch(e){}try{retext()}catch(e){}try{adsRender();badge();popNew()}catch(e){}return r};
  const _sp=window.showPage;if(typeof _sp==='function')window.showPage=function(){const r=_sp.apply(this,arguments);try{retext()}catch(e){}return r};
- const _oat=window.openAdminTab;if(typeof _oat==='function')window.openAdminTab=function(id){const r=_oat.apply(this,arguments);if(id==='settings')buildPro();if(id==='banner')buildHero();return r};
+ const _oat=window.openAdminTab;if(typeof _oat==='function')window.openAdminTab=function(id){const r=_oat.apply(this,arguments);if(id==='settings')buildPro();if(id==='banner')buildHero();tgAuto();return r};
  const fo=$('#setSiteName');if(fo&&fo.parentElement)fo.parentElement.remove();const fw=$('#setWhatsapp');if(fw&&fw.parentElement)fw.parentElement.remove();
  try{const ab=$('#adminBannerPreview');if(ab)buildHero()}catch(e){}
- applyLists();applySite();try{renderAll()}catch(e){}heroRender(true);loadPublished(); try{ mjSyncAllToSupabase(); }catch(e){}
+ applyLists();applySite();try{renderAll()}catch(e){}heroRender(true);loadPublished();tgWarm();
 })();
-</script>
-
-<script>
-/* MJ FIX: tab highlight works on tap */
-(function(){function mark(c,b){if(!c||!b)return;c.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x===b);});}document.addEventListener('click',function(e){var btn=e.target&&e.target.closest?e.target.closest('#mjSubnav button, .bottom-nav button'):null;if(!btn)return;var top=document.getElementById('mjSubnav');var bottom=document.querySelector('.bottom-nav');if(top)mark(top,top.querySelector('button[data-page="'+btn.dataset.page+'"]')||btn);if(bottom)mark(bottom,bottom.querySelector('button[data-page="'+btn.dataset.page+'"]')||btn);},true);function sync(){var pg=(location.hash||'#home').replace('#','')||'home';var top=document.getElementById('mjSubnav');var bottom=document.querySelector('.bottom-nav');if(top)top.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.page===pg);});if(bottom)bottom.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.page===pg);});}window.addEventListener('hashchange',sync);sync();})();
-</script>
-
-<script>
-/* MJ AUTO UPLOAD */
-(function(){var input=document.getElementById('admMovieFile');if(!input)return;input.addEventListener('change',async function(){var file=input.files&&input.files[0];var status=document.getElementById('admMovieUploadStatus');var videoInput=document.getElementById('admVideo');if(!file)return;try{if(status)status.style.color='#ffd166',status.textContent='Uploading… do not close this page. '+file.name;var safeName=Date.now()+'-'+String(file.name).replace(/[^a-zA-Z0-9._-]/g,'_');var url=MJ_SUPABASE_URL+'/storage/v1/object/movies/'+encodeURIComponent(safeName);var res=await fetch(url,{method:'POST',headers:{'apikey':MJ_SUPABASE_KEY,'Authorization':'Bearer '+MJ_SUPABASE_KEY,'Content-Type':file.type||'video/mp4','x-upsert':'true'},body:file});if(!res.ok){var t=await res.text();throw new Error(t.slice(0,200)||('Upload failed '+res.status));}var publicUrl=MJ_SUPABASE_URL+'/storage/v1/object/public/movies/'+encodeURIComponent(safeName);if(videoInput){videoInput.value=publicUrl;videoInput.dispatchEvent(new Event('input',{bubbles:true}));}if(status)status.style.color='#4ade80',status.textContent='Upload done ✓ Video Link filled automatically. Now tap ADD MOVIE.';}catch(e){if(status)status.style.color='#ff6262',status.textContent='Upload failed: '+(e&&e.message?e.message:e)+'. In Supabase, create Storage bucket named movies and make it Public, then try again.';}});})();
-</script>
-
-<script>
-/* MJ VJ LIST GUARD: if VJ strip/pills/grid are empty after render, rebuild from mainVJs */
-(function(){function rebuild(){try{var strip=document.getElementById('vjStrip');if(strip&&strip.querySelectorAll('.vj-chip').length<=1){strip.innerHTML='<button type="button" class="vj-chip active" data-vj="All" onclick="clearVJFilter(this)">All VJs</button>'+mainVJs.slice(0,-1).map(function(v){return '<button type="button" class="vj-chip" data-vj="'+v+'" onclick="filterByVJ(\''+v+'\',this)">'+v+'</button>'}).join('');}var pills=document.getElementById('vjPills');if(pills&&!pills.innerHTML.trim()){pills.innerHTML=mainVJs.slice(0,-1).map(function(v){return '<button type="button" class="vj-pill" data-vj="'+v+'" onclick="filterByVJ(\''+v+'\')">'+v+'</button>'}).join('');}var grid=document.getElementById('vjGrid');if(grid&&!grid.innerHTML.trim()){grid.innerHTML=mainVJs.slice(0,-1).map(function(v){var c=(typeof movies!=='undefined'?movies.filter(function(m){return m.vj===v}).length:0);return '<div class="vj-card" data-vj="'+v+'" onclick="filterByVJ(\''+v+'\')"><div class="vj-avatar">'+v.replace('VJ ','').slice(0,2).toUpperCase()+'</div><strong>'+v+'</strong><br><small>'+c+' titles - Tap to view</small></div>'}).join('');}}catch(e){}}document.addEventListener('DOMContentLoaded',function(){setTimeout(rebuild,800);setTimeout(rebuild,2500);});window.addEventListener('load',function(){setTimeout(rebuild,800);});})();
 </script>
 </body>
 </html>
