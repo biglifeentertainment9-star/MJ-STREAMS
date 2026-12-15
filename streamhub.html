@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamHub Storage</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0a0a12] text-white min-h-screen">
+<!-- HEADER -->
+<header class="border-b border-zinc-800 px-4 py-3 flex items-center justify-between sticky top-0 bg-[#0a0a12] z-20">
+  <div class="flex items-center gap-3">
+    <div class="w-11 h-11 bg-violet-600 rounded-xl flex items-center justify-center text-2xl font-black">S</div>
+    <div>
+      <div class="font-black text-lg leading-none">StreamHub <span class="text-violet-400">STORAGE</span></div>
+      <div class="text-[11px] text-zinc-400">Files from Telegram Channel -1005846747953</div>
+    </div>
+  </div>
+  <button onclick="syncNow()" class="bg-violet-600 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    Sync Now
+  </button>
+</header>
+
+<!-- STATS -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 p-4">
+  <div class="bg-[#14141f] border border-zinc-800 rounded-xl p-4"><div class="text-zinc-400 text-xs">Total Movies</div><div id="totalMovies" class="text-2xl font-black">0</div></div>
+  <div class="bg-[#14141f] border border-zinc-800 rounded-xl p-4"><div class="text-zinc-400 text-xs">Total Storage</div><div id="totalStorage" class="text-2xl font-black">0.0 GB</div></div>
+  <div class="bg-[#14141f] border border-zinc-800 rounded-xl p-4"><div class="text-zinc-400 text-xs">Files Synced</div><div id="filesSynced" class="text-2xl font-black">0</div></div>
+  <div class="bg-[#14141f] border border-zinc-800 rounded-xl p-4"><div class="text-zinc-400 text-xs">Last Sync</div><div id="lastSync" class="text-2xl font-black">Just now</div><div class="text-[11px] text-zinc-500">Auto-sync every 30s</div></div>
+</div>
+
+<!-- SEARCH -->
+<div class="px-4"><input id="search" oninput="render()" placeholder="Search movies by title or message ID..." class="w-full bg-[#14141f] border border-zinc-800 rounded-xl px-4 py-3 outline-none text-sm"></div>
+
+<!-- TABLE -->
+<div class="p-4"><div class="bg-[#14141f] border border-zinc-800 rounded-xl overflow-hidden">
+  <div class="p-4 font-bold flex justify-between"><span>Movies Library</span><span id="countLabel" class="text-zinc-400 text-sm font-normal">0 movies</span></div>
+  <div id="list" class="divide-y divide-zinc-800"></div>
+  <div id="empty" class="p-10 text-center text-zinc-400 hidden">No movies yet - Upload a File in Telegram Channel, it will appear here automatically</div>
+</div></div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+  <div class="bg-[#14141f] border border-zinc-700 rounded-2xl p-5 w-full max-w-md">
+    <h3 class="font-black text-lg">Edit Title</h3>
+    <input id="editInput" class="w-full mt-3 bg-[#0a0a12] border border-zinc-700 rounded-xl px-4 py-3 outline-none">
+    <div class="flex gap-2 mt-4"><button onclick="closeEdit()" class="flex-1 bg-zinc-800 py-3 rounded-xl font-bold">Cancel</button><button onclick="saveEdit()" class="flex-1 bg-violet-600 py-3 rounded-xl font-bold">Save Changes</button></div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div id="delModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+  <div class="bg-[#14141f] border border-zinc-700 rounded-2xl p-5 w-full max-w-md text-center">
+    <div class="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center mx-auto text-2xl">🗑</div>
+    <h3 class="font-black text-lg mt-3">Delete Movie?</h3>
+    <p id="delText" class="text-zinc-400 text-sm mt-1"></p>
+    <p class="text-zinc-500 text-xs mt-1">This only removes it from StreamHub list, NOT from Telegram channel.</p>
+    <div class="flex gap-2 mt-4"><button onclick="closeDel()" class="flex-1 bg-zinc-800 py-3 rounded-xl font-bold">Cancel</button><button onclick="confirmDel()" class="flex-1 bg-red-600 py-3 rounded-xl font-bold">Delete</button></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCLSrmJ-1oejRjULYOm1xdaO_4aVhftQIw",
+  authDomain: "mjstreams-new.firebaseapp.com",
+  projectId: "mjstreams-new",
+  storageBucket: "mjstreams-new.firebasestorage.app",
+  messagingSenderId: "632643000371",
+  appId: "1:632643000371:web:5889e0a1153b6e33352b46",
+  measurementId: "G-1621TTYEJP"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+let movies = [];
+let lastSyncTime = Date.now();
+let editId = null, delId = null;
+
+function fmtSize(b){ if(!b) return "0 MB"; if(b>=1073741824) return (b/1073741824).toFixed(2)+" GB"; return (b/1048576).toFixed(0)+" MB"; }
+function fmtDate(t){ if(!t) return "-"; const d=new Date(t); return d.toISOString().slice(0,10); }
+
+onSnapshot(collection(db,"streamhub_movies"), (snap)=>{
+  movies = snap.docs.map(d=>({id:d.id, ...d.data()}));
+  movies.sort((a,b)=>(b.created_at||0)-(a.created_at||0));
+  lastSyncTime = Date.now();
+  render();
+});
+
+window.syncNow = ()=>{ lastSyncTime = Date.now(); render(); };
+setInterval(()=>{ lastSyncTime = Date.now(); render(); }, 30000);
+setInterval(()=>{ updateTimer(); }, 1000);
+
+function updateTimer(){
+  const s = Math.floor((Date.now()-lastSyncTime)/1000);
+  document.getElementById("lastSync").textContent = s<5 ? "Just now" : s<60 ? s+"s ago" : Math.floor(s/60)+"m ago";
+}
+
+window.render = ()=>{
+  const q = document.getElementById("search").value.toLowerCase();
+  const filtered = movies.filter(m=> (m.title||"").toLowerCase().includes(q) || String(m.message_id||"").includes(q));
+  document.getElementById("totalMovies").textContent = movies.length;
+  document.getElementById("filesSynced").textContent = movies.filter(m=>m.type==="file").length;
+  const total = movies.reduce((s,m)=>s+(m.file_size||m.size||0),0);
+  document.getElementById("totalStorage").textContent = (total/1073741824).toFixed(1)+" GB";
+  document.getElementById("countLabel").textContent = filtered.length+" movies";
+  document.getElementById("empty").classList.toggle("hidden", filtered.length>0);
+  document.getElementById("list").innerHTML = filtered.map(m=>`
+    <div class="p-4 flex gap-3 items-center">
+      <div class="w-11 h-11 bg-violet-600/20 rounded-lg flex items-center justify-center shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="flex-1 min-w-0">
+        <div class="font-bold truncate">${m.title||m.file_name||"Untitled"}</div>
+        <div class="text-xs text-zinc-400">${fmtSize(m.file_size||m.size)} • #${m.message_id} • FILE • ${fmtDate(m.created_at||m.date)}</div>
+        <div class="text-xs text-violet-400 truncate">https://t.me/mjstreamsmovies/${m.message_id}</div>
+      </div>
+      <div class="flex gap-1 shrink-0">
+        <button onclick="copyLink('${m.message_id}')" class="bg-zinc-800 px-2 py-2 rounded-lg text-xs font-bold">COPY LINK</button>
+        <button onclick="openEdit('${m.id}','${(m.title||"").replace(/'/g,"")}')" class="bg-zinc-800 px-2 py-2 rounded-lg text-xs font-bold">EDIT</button>
+        <button onclick="openDel('${m.id}','${(m.title||"").replace(/'/g,"")}')" class="bg-red-600 px-2 py-2 rounded-lg text-xs font-bold">DELETE</button>
+      </div>
+    </div>`).join("");
+  updateTimer();
+};
+window.copyLink = (id)=>{ navigator.clipboard.writeText(`https://t.me/mjstreamsmovies/${id}`); alert("Link copied!"); };
+window.openEdit = (id,t)=>{ editId=id; document.getElementById("editInput").value=t; document.getElementById("editModal").style.display="flex"; };
+window.closeEdit = ()=>{ document.getElementById("editModal").style.display="none"; };
+window.saveEdit = async ()=>{ await updateDoc(doc(db,"streamhub_movies",editId),{title:document.getElementById("editInput").value}); closeEdit(); };
+window.openDel = (id,t)=>{ delId=id; document.getElementById("delText").textContent=t; document.getElementById("delModal").style.display="flex"; };
+window.closeDel = ()=>{ document.getElementById("delModal").style.display="none"; };
+window.confirmDel = async ()=>{ await deleteDoc(doc(db,"streamhub_movies",delId)); closeDel(); };
+</script>
+</body>
+</html>
