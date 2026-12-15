@@ -2383,6 +2383,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
 
 <style id="mj-client-css">
 #page-admin .admin-tab-page:not(#admin-tab-movies):not(#admin-tab-series),#liveAdminPanel,#page-admin .admin-tabs button:not([data-admin-tab="movies"]):not([data-admin-tab="series"]){display:none!important}
+html.mj-client button[onclick*="deleteAdminMovie"],html.mj-client button[onclick*="deleteAdminSeries"]{display:none!important}
 #mjClientBar{margin:14px 0;padding:14px 16px;border-radius:14px;background:#15151b;border:1px solid #30303a}
 #mjClientBar.on{border-color:rgba(29,185,84,.5)}
 #mjClientBar b{display:block;font-size:14px;margin-bottom:4px}
@@ -2397,6 +2398,10 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  if(window.MJ_ROLE!=='client')return;
  const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
  const admin=$('#page-admin .admin-page');if(!admin)return;
+ document.documentElement.classList.add('mj-client');
+ /* Client cannot delete movies/series: owner only (owner.html) */
+ window.deleteAdminMovie=function(){toast('Only the owner can delete movies.')};
+ window.deleteAdminSeries=function(){toast('Only the owner can delete series.')};
  const h1=admin.querySelector('h1');if(h1)h1.textContent='MOVIE MANAGER';
  $$('button[onclick*="copyAdminMoviesCode"]').forEach(b=>b.remove());
  const tabs=admin.querySelector('.admin-tabs');
