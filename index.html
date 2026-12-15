@@ -400,7 +400,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 <div class="admin-field full"><label for="admDescription">Description</label><textarea id="admDescription" rows="3"></textarea></div>
 <div class="admin-field full"><label for="admPoster">POSTER IMAGE URL (optional)</label><input id="admPoster" type="url" placeholder="Paste a direct image link ending in .jpg, .png, etc."><small id="admPosterWarning" style="display:none;color:#ff6262;font-weight:700" role="alert"></small><button class="btn" type="button" style="margin-top:8px;border:1px solid #555;background:#202026" onclick="showPosterLinkHelp()">How to get Poster Link?</button><label for="admPosterFile" style="display:block;margin-top:10px">OR UPLOAD POSTER FROM PHONE</label><input id="admPosterFile" type="file" accept="image/*"><small style="color:#999">Upload a poster image or paste a direct image URL. Uploaded images take priority over the URL.</small><div id="admPosterPreview" class="admin-poster-preview">Poster preview will appear here</div></div>
 <div class="admin-field full"><label for="admVideo">Movie Video Link / Download Link</label><input id="admVideo" type="url" placeholder="https://..."><small id="admVideoWarning" style="display:none;color:#ff6262;font-weight:700" role="alert"></small></div>
-<div class="admin-field full"><label for="admDownload">Movie Download Link (optional)</label><input id="admDownload" type="url" placeholder="Paste a direct download link, or leave empty to use Movie Video Link"><small style="color:#999">If this is empty, the Download button uses the Movie Video Link. Use a direct file link (ends in .mp4). Page links from Drive, MEGA, TeraBox, Doodstream and similar open their own page instead of saving the file.</small></div>
+<div class="admin-field full"><label for="admDownload">Movie Download Link (optional)</label><input id="admDownload" type="url" placeholder="Paste a direct download link, or leave empty to use Movie Video Link"><small style="color:#999">If this is empty, the Download button uses the Movie Video Link. Embed/streaming hosts may open their own page because they do not expose a downloadable file.</small></div>
 <div class="admin-field full"><label for="admMovieFile">SELECT MOVIE FILE TO AUTO-DETECT DURATION &amp; SIZE</label><input id="admMovieFile" type="file" accept="video/*"><small style="color:#999">Select the movie from your phone to detect its duration and file size. This does not upload or host the full movie; keep using the hosted Movie Video Link above for playback.</small></div>
 <div class="admin-field full"><label><input id="admFeatured" type="checkbox" style="width:auto;margin-right:8px">Show this movie in Home Featured Banner</label></div>
 <div class="admin-field full"><label for="admTrailer">TRAILER LINK (YouTube or direct video link)</label><input id="admTrailer" type="url" placeholder="https://youtube.com/... or MP4 URL"></div>
@@ -725,7 +725,7 @@ function renderInlineMovie(id,mode){
  <button class="mj-inline-center" id="mjInlineCenter" type="button" onclick="inlinePlayerToggle()" aria-label="Play movie">${playerIcon('play')}</button>
  <div class="mj-inline-loading" id="mjInlineLoading" style="display:none"></div>
  <div class="mj-inline-settings" id="mjInlineSettings"><label>Playback speed <select class="mj-inline-speed" aria-label="Settings playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label></div>
- <div class="mj-inline-controls" id="mjInlineControls"><input class="mj-inline-timeline" id="mjInlineTimeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek movie" oninput="inlinePlayerSeek(this.value)"><div class="mj-inline-control-row"><button class="mj-inline-btn" id="mjInlinePlay" type="button" onclick="inlinePlayerToggle()" aria-label="Play">${playerIcon('play')}</button><button class="mj-inline-btn mj-inline-skip" type="button" onclick="inlinePlayerSkip(-10)" aria-label="Back 10 seconds">−10</button><button class="mj-inline-btn mj-inline-skip" type="button" onclick="inlinePlayerSkip(10)" aria-label="Forward 10 seconds">+10</button><span class="mj-inline-time" id="mjInlineTime">0:00 / 0:00</span><span class="mj-inline-spacer"></span><button class="mj-inline-btn" id="mjInlineCC" type="button" onclick="inlinePlayerCC()" aria-label="Subtitles" style="display:${subtitle?'grid':'none'}">CC</button><button class="mj-inline-btn" id="mjInlineMute" type="button" onclick="inlinePlayerMute()" aria-label="Mute">${playerIcon('volume')}</button><input class="mj-inline-volume" id="mjInlineVolume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume" oninput="inlinePlayerVolume(this.value)"><select class="mj-inline-speed" aria-label="Playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button class="mj-inline-btn" type="button" onclick="inlinePlayerSettings()" aria-label="Settings">⚙</button><button class="mj-inline-btn" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div></div>`;
+ <div class="mj-inline-controls" id="mjInlineControls"><input class="mj-inline-timeline" id="mjInlineTimeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek movie" oninput="inlinePlayerSeek(this.value)"><div class="mj-inline-control-row"><button class="mj-inline-btn" id="mjInlinePlay" type="button" onclick="inlinePlayerToggle()" aria-label="Play">${playerIcon('play')}</button><span class="mj-inline-time" id="mjInlineTime">0:00 / 0:00</span><span class="mj-inline-spacer"></span><button class="mj-inline-btn" id="mjInlineCC" type="button" onclick="inlinePlayerCC()" aria-label="Subtitles" style="display:${subtitle?'grid':'none'}">CC</button><button class="mj-inline-btn" id="mjInlineMute" type="button" onclick="inlinePlayerMute()" aria-label="Mute">${playerIcon('volume')}</button><input class="mj-inline-volume" id="mjInlineVolume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume" oninput="inlinePlayerVolume(this.value)"><select class="mj-inline-speed" aria-label="Playback speed" onchange="inlinePlayerSpeed(this.value)"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button class="mj-inline-btn" type="button" onclick="inlinePlayerSettings()" aria-label="Settings">⚙</button><button class="mj-inline-btn" type="button" onclick="inlinePlayerFullscreen()" aria-label="Fullscreen">⛶</button></div></div>`;
  let v=box.querySelector("video");if(!v)return;
  bindInlinePlayer(v);
  attachVideoSourceWithHls(v, src, full);
@@ -745,7 +745,7 @@ function inlinePlayerShowControls(){let c=document.getElementById("mjInlineContr
 function bindInlinePlayer(v){
  mjInlineVideo=v;let stage=v.closest(".trailer-frame");if(!stage)return;
  ["loadedmetadata","loadeddata","durationchange","timeupdate","play","pause","ended","volumechange","waiting","playing","canplay","seeking","seeked"].forEach(ev=>v.addEventListener(ev,inlinePlayerUpdate));
- v.addEventListener("error",()=>{let spin=document.getElementById("mjInlineLoading");if(spin)spin.style.display="none";toast("This video cannot play here. It needs a direct video file link (.mp4), not a page link.")});
+ v.addEventListener("error",()=>{let spin=document.getElementById("mjInlineLoading");if(spin)spin.style.display="none";toast("This video file could not be played. Check the video link and sharing permissions.")});
  v.addEventListener("loadeddata",()=>clearTimeout(v._mjDriveTimer));
  v.addEventListener("canplay",()=>clearTimeout(v._mjDriveTimer));
  v.addEventListener("playing",()=>clearTimeout(v._mjDriveTimer));
@@ -2280,7 +2280,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
 .bottom-nav{display:flex!important;padding:6px 2% calc(6px + env(safe-area-inset-bottom))!important;gap:0}
 .bottom-nav button{flex:1 1 0;min-width:0;padding:4px 0;font-size:11px}
 .bottom-nav [data-page="mylist"]{display:none!important}
-.bottom-nav button.mj-on{color:var(--red)}.bottom-nav.mj-more-open button.active:not(.mj-on){color:#8c8c9a!important}.bottom-nav.mj-more-open button.active:not(.mj-on) svg{filter:none!important}.bottom-nav button.mj-on svg{filter:drop-shadow(0 0 6px rgba(229,9,20,.55))}
+.bottom-nav button.mj-on{color:var(--red)}
 .mj-scrim{position:fixed;left:0;right:0;top:0;bottom:var(--mj-nav,64px);background:rgba(0,0,0,.55);z-index:140;opacity:0;pointer-events:none;transition:opacity .2s}
 .mj-scrim.on{opacity:1;pointer-events:auto}
 .mj-drawer{position:fixed;top:0;left:0;bottom:var(--mj-nav,64px);width:min(82vw,320px);background:#0c0c11;border-right:1px solid #20202a;z-index:150;transform:translateX(-102%);transition:transform .22s ease,visibility .22s;overflow-y:auto;padding:14px 12px 18px;visibility:hidden}
@@ -2371,8 +2371,8 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
    b.onclick=()=>{close();try{a.fn()}catch(e){console.error(e)}};dr.appendChild(b);
   });
  }
- function open(){build();document.documentElement.style.setProperty('--mj-nav',nav.offsetHeight+'px');dr.classList.add('on');scrim.classList.add('on');more.classList.add('mj-on');nav.classList.add('mj-more-open');search(false)}
- function close(){dr.classList.remove('on');scrim.classList.remove('on');more.classList.remove('mj-on');nav.classList.remove('mj-more-open')}
+ function open(){build();document.documentElement.style.setProperty('--mj-nav',nav.offsetHeight+'px');dr.classList.add('on');scrim.classList.add('on');more.classList.add('mj-on');search(false)}
+ function close(){dr.classList.remove('on');scrim.classList.remove('on');more.classList.remove('mj-on')}
  window.toggleMenu=function(){dr.classList.contains('on')?close():open()};
  more.onclick=()=>window.toggleMenu();
  scrim.onclick=close;
@@ -2381,60 +2381,6 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
 })();
 </script>
 
-<style id="mj-direct-css">
-#detailTrailerSection .mj-inline-skip{width:auto;min-width:36px;height:30px;padding:0 6px;border-radius:15px;font-size:11px;font-weight:900;letter-spacing:0;color:#fff;background:#ffffff1f}
-#detailTrailerSection .mj-inline-skip:active{background:#ffffff40}
-.mj-skip-flash{position:absolute;z-index:11;top:50%;transform:translateY(-50%);padding:12px 16px;border-radius:30px;background:#000a;color:#fff;font-weight:900;font-size:14px;pointer-events:none;animation:mjflash .6s ease forwards}
-.mj-skip-flash.l{left:12%}.mj-skip-flash.r{right:12%}
-@keyframes mjflash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
-@media (prefers-reduced-motion:reduce){.mj-skip-flash{animation:none;opacity:1}}
-</style>
-<script id="mj-direct-js">
-(function(){
- if(window.__mjDirect)return;window.__mjDirect=1;
- var PAGE=/(drive\.google\.|docs\.google\.|mega\.nz|mega\.io|terabox|1024tera|mediafire|4shared|onedrive|1drv\.ms|dropbox\.com|t\.me\/|telegram\.|doodstream|dood\.|streamtape|youtube\.|youtu\.be)/i;
- function kind(u){u=String(u||'').trim();if(!u)return'none';if(!/^https?:\/\//i.test(u))return'bad';if(PAGE.test(u))return'page';return'direct'}
- window.mjLinkKind=kind;
- function fname(title,url){var ext='.mp4';try{var m=new URL(url).pathname.match(/\.(mp4|mkv|webm|mov|m4v|avi)$/i);if(m)ext=m[0].toLowerCase()}catch(e){}
-  var base=String(title||'movie').replace(/[\\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()||'movie';return 'MJ STREAMS - '+base+ext}
- window.mjDirectDownload=function(url,title){
-  var k=kind(url),a=document.createElement('a');a.href=url;a.rel='noopener';
-  if(k==='page'){a.target='_blank';toast('This is a page link, not a direct file. It may open another page.')}
-  else{a.download=fname(title,url);toast('Download started. Check your browser downloads.')}
-  document.body.appendChild(a);a.click();a.remove()};
- window.startDownload=function(id){
-  var m=movies.find(function(x){return x.id===id});if(!m)return;
-  var url='',title=m.title;
-  if(m.type==='Series'&&mjCurrentEpisode&&mjCurrentEpisode.id===id){
-   var ep=m.seasons[mjCurrentEpisode.si].episodes[mjCurrentEpisode.ei];
-   url=ep.downloadUrl||ep.videoUrl||'';title=m.title+' S'+(mjCurrentEpisode.si+1)+'E'+ep.number;
-  }else{
-   if(!m.free){if(!currentUser){openCreateAccount(id);return}if(!paidPlan){openMovie(id);toast('Subscribe first to download this premium movie.');return}}
-   url=m.downloadUrl||m.download||getMovieStreamSource(m)||'';
-  }
-  if(!url){toast('The download file for this movie has not been connected yet.');return}
-  var did=googleDriveFileId(url);if(did)url='https://drive.google.com/uc?export=download&id='+encodeURIComponent(did);
-  window.mjDirectDownload(url,title)};
- var _pse=window.playSeriesEpisode;
- if(typeof _pse==='function')window.playSeriesEpisode=function(id,si,ei){_pse.apply(this,arguments);var dl=document.getElementById('detailDownload');if(dl)dl.onclick=function(){startDownload(id)}};
- function flash(side,txt){var box=document.querySelector('#detailTrailerPlayer .trailer-frame')||document.getElementById('detailTrailerPlayer');if(!box)return;var d=document.createElement('div');d.className='mj-skip-flash '+side;d.textContent=txt;box.appendChild(d);setTimeout(function(){d.remove()},650)}
- window.inlinePlayerSkip=function(s){var v=mjInlineVideo;if(!v||!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+s));flash(s<0?'l':'r',(s<0?'−':'+')+Math.abs(s)+'s');if(typeof inlinePlayerShowControls==='function')inlinePlayerShowControls()};
- var lastTap=0;
- document.addEventListener('click',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO'||!v.closest('#detailTrailerPlayer'))return;
-  var now=Date.now();if(now-lastTap<320){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x<0.4)inlinePlayerSkip(-10);else if(x>0.6)inlinePlayerSkip(10);lastTap=0}else lastTap=now},true);
- document.addEventListener('keydown',function(e){if(!mjInlineVideo)return;var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
-  if(e.key==='ArrowLeft'){inlinePlayerSkip(-10)}else if(e.key==='ArrowRight'){inlinePlayerSkip(10)}});
- function badge(input){if(!input)return;var s=input.parentNode.querySelector('small.mj-link-kind');if(!s){s=document.createElement('small');s.className='mj-link-kind';input.insertAdjacentElement('afterend',s)}
-  var k=kind(input.value);
-  if(k==='none'){s.textContent='';return}
-  if(k==='direct'){s.style.color='#1db954';s.textContent='✓ Direct file link. It will play and save as a file.'}
-  else if(k==='page'){s.style.color='#ff9d2e';s.textContent='✕ This is a page or embed link, not a direct file. Download will open another page.'}
-  else{s.style.color='#ff6262';s.textContent='✕ Link must start with https://'}}
- document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='admVideo'||t.id==='admDownload'||t.id==='epVideo'))badge(t)});
- document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.id==='admVideo'||t.id==='admDownload'||t.id==='epVideo'))badge(t)});
-})();
-</script>
 <style id="mj-client-css">
 #page-admin .admin-tab-page:not(#admin-tab-movies):not(#admin-tab-series),#liveAdminPanel,#page-admin .admin-tabs button:not([data-admin-tab="movies"]):not([data-admin-tab="series"]){display:none!important}
 html.mj-client button[onclick*="deleteAdminMovie"],html.mj-client button[onclick*="deleteAdminSeries"]{display:none!important}
