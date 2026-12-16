@@ -3,12 +3,17 @@ export default async function handler(req, res) {
   try {
     const update = req.body;
     const msg = update.channel_post || update.message;
-    if (!msg || !msg.document) return res.status(200).send('Not a file, ignored');
-    const doc = msg.document;
+    if (!msg) return res.status(200).send('No msg');
+
+    // Accept ANY file type - document, video, audio, voice
+    const file = msg.document || msg.video || msg.audio || msg.voice || msg.video_note;
+    if (!file) return res.status(200).send('Not a file, ignored');
+
+    const fileName = file.file_name || msg.caption || `video_${msg.message_id}.mp4`;
     const movie = {
-      title: (msg.caption || doc.file_name || 'Untitled').replace(/\.mp4|\.mkv/gi, ''),
-      file_name: doc.file_name,
-      file_size: doc.file_size,
+      title: (msg.caption || fileName || 'Untitled').replace(/\.mp4|\.mkv|\.avi/gi, ''),
+      file_name: fileName,
+      file_size: file.file_size || 0,
       message_id: msg.message_id,
       date: msg.date * 1000,
       created_at: msg.date * 1000,
