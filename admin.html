@@ -1279,12 +1279,12 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
  const seriesListPanel=seriesPanel.nextElementSibling, previewPanel=panels[panels.length-1];
  const header=admin.firstElementChild;
  const tabs=document.createElement('nav'); tabs.className='admin-tabs'; tabs.setAttribute('aria-label','Admin sections');
- [['dashboard','DASHBOARD'],['movies','MOVIES'],['series','SERIES'],['livetv','LIVE TV CHANNELS'],['banner','HOME BANNER'],['settings','SETTINGS']].forEach(([id,label],i)=>{
+ [['dashboard','DASHBOARD'],['notifications','NOTIFICATIONS'],['movies','MOVIES'],['series','SERIES'],['livetv','LIVE TV CHANNELS'],['banner','HOME BANNER'],['settings','SETTINGS']].forEach(([id,label],i)=>{
   const b=document.createElement('button'); b.type='button'; b.dataset.adminTab=id; b.textContent=label; if(i===0)b.classList.add('active'); b.onclick=()=>openAdminTab(id); tabs.appendChild(b);
  });
  header.insertAdjacentElement('afterend',tabs);
  const makePage=id=>{const d=document.createElement('div'); d.className='admin-tab-page'; d.id='admin-tab-'+id; admin.appendChild(d); return d};
- const dashPage=makePage('dashboard'), movPage=makePage('movies'), serPage=makePage('series'), tvPage=makePage('livetv'), banPage=makePage('banner'), setPage=makePage('settings');
+ const dashPage=makePage('dashboard'), notifPage=makePage('notifications'), movPage=makePage('movies'), serPage=makePage('series'), tvPage=makePage('livetv'), banPage=makePage('banner'), setPage=makePage('settings');
  dashPage.classList.add('active');
  dashPage.innerHTML=`<section class="admin-panel"><h2>ADMIN DASHBOARD</h2><div class="admin-stat-grid" id="adminStatGrid"></div><div class="admin-actions" style="margin-top:16px"><button type="button" class="btn btn-red" onclick="openAdminTab('movies');if(typeof resetAdminForm==='function')resetAdminForm()">+ ADD MOVIE</button><button type="button" class="btn btn-red" onclick="openAdminTab('series');if(typeof resetSeriesForm==='function')resetSeriesForm()">+ ADD SERIES</button><button type="button" class="btn btn-green" onclick="openAdminTab('livetv');if(typeof resetLiveChannelForm==='function')resetLiveChannelForm()">+ ADD LIVE TV CHANNEL</button><button type="button" class="btn" style="border:1px solid #444" onclick="openAdminTab('banner')">UPDATE HOME BANNER</button></div></section>`;
  movPage.append(movieFormPanel, movieListPanel, previewPanel);
@@ -2595,7 +2595,7 @@ small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
 <script>
 (function(){
   if(window.__mjNotifOwner) return; window.__mjNotifOwner=1;
-  var sb = window.supabase.createClient("https://eamozcrcsksfyvngwgee.supabase.co", "sb_publishable_1_4wIthV0gjkzvuNqEKsPA_tpTL2HPF");
+  var sb=null; try{ sb = window.supabase.createClient("https://eamozcrcsksfyvngwgee.supabase.co", "sb_publishable_1_4wIthV0gjkzvuNqEKsPA_tpTL2HPF"); }catch(e){ sb=null; }
   window.mjNotifSb = sb;
   function css(){
     if(document.getElementById('mjNotifOwnerCss')) return;
@@ -2605,17 +2605,22 @@ small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
   }
   function panel(){
     css();
-    var admin=document.getElementById('page-admin'); if(!admin||document.getElementById('mjNotifPanel')) return;
+    var admin=document.getElementById('admin-tab-notifications');
+    if(!admin){ setTimeout(panel, 300); return; }
+    if(document.getElementById('mjNotifPanel')) return;
+    // If Movie Preview leaked into this tab, move it back to MOVIES tab
+    Array.prototype.forEach.call(admin.children, function(ch){ if(ch.id!=='mjNotifPanel'){ var mv=document.getElementById('admin-tab-movies'); if(mv) mv.appendChild(ch); } });
     var div=document.createElement('div'); div.id='mjNotifPanel';
     div.innerHTML='<h3>Notifications to All Phones</h3><p class="mj-sub">Send an offer, upcoming movie, or any message. It appears instantly on every phone with the site after refresh.</p>'
       +'<select id="mjNType"><option value="info">General Message</option><option value="offer">Offer</option><option value="upcoming">Upcoming Movie</option><option value="new">New Movie</option></select>'
       +'<input id="mjNTitle" placeholder="Title — e.g. Christmas Offer" maxlength="120">'
       +'<textarea id="mjNMsg" placeholder="Message — e.g. All movies free this weekend..." maxlength="500"></textarea>'
       +'<input id="mjNLink" placeholder="Optional link (movie / WhatsApp / offer page)">'
-      +'<div class="mj-nrow"><button class="mj-nbtn" id="mjNSend">Send to All Phones</button><span id="mjNStatus" style="font-size:12px;color:#9a9aa6;align-self:center"></span></div>'
+      +'<div class="mj-nrow"><button class="mj-nbtn" id="mjNSend">Send to All Phones</button><button class="mj-nbtn" id="mjNTest" style="background:#16161e;border:1px solid #444">Test Connection</button><span id="mjNStatus" style="font-size:12px;color:#9a9aa6;align-self:center"></span></div>'
       +'<div id="mjNList" style="margin-top:14px"></div>';
     admin.appendChild(div);
     document.getElementById('mjNSend').onclick=send;
+    var tb=document.getElementById('mjNTest'); if(tb) tb.onclick=async function(){ var st=document.getElementById('mjNStatus'); if(!sb){ st.textContent='Supabase blocked in file viewer. Open in Chrome via https.'; return; } st.textContent='Testing...'; try{ var r=await fetch('https://eamozcrcsksfyvngwgee.supabase.co/auth/v1/health'); st.textContent = r.ok ? 'Supabase reachable. Try Send now.' : 'Supabase replied '+r.status; }catch(e){ st.textContent='Still Failed to fetch - open in Chrome via https.'; } };
     load();
   }
   async function send(){
