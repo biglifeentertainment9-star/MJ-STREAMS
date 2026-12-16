@@ -1,0 +1,8 @@
+{
+  "builds": [
+    { "src": "webhook.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/webhook", "dest": "/webhook.js" }
+  ]
+}
