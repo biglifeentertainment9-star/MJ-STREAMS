@@ -2608,7 +2608,6 @@ small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
     var admin=document.getElementById('admin-tab-notifications');
     if(!admin){ setTimeout(panel, 300); return; }
     if(document.getElementById('mjNotifPanel')) return;
-    // If Movie Preview leaked into this tab, move it back to MOVIES tab
     Array.prototype.forEach.call(admin.children, function(ch){ if(ch.id!=='mjNotifPanel'){ var mv=document.getElementById('admin-tab-movies'); if(mv) mv.appendChild(ch); } });
     var div=document.createElement('div'); div.id='mjNotifPanel';
     div.innerHTML='<h3>Notifications to All Phones</h3><p class="mj-sub">Send an offer, upcoming movie, or any message. It appears instantly on every phone with the site after refresh.</p>'
@@ -2620,7 +2619,9 @@ small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
       +'<div id="mjNList" style="margin-top:14px"></div>';
     admin.appendChild(div);
     document.getElementById('mjNSend').onclick=send;
-    var tb=document.getElementById('mjNTest'); if(tb) tb.onclick=async function(){ var st=document.getElementById('mjNStatus'); if(!sb){ st.textContent='Supabase blocked in file viewer. Open in Chrome via https.'; return; } st.textContent='Testing...'; try{ var r=await fetch('https://eamozcrcsksfyvngwgee.supabase.co/auth/v1/health'); st.textContent = r.ok ? 'Supabase reachable. Try Send now.' : 'Supabase replied '+r.status; }catch(e){ st.textContent='Still Failed to fetch - open in Chrome via https.'; } };
+    var tb=document.getElementById('mjNTest'); if(tb) tb.onclick=async function(){ var st=document.getElementById('mjNStatus'); if(!sb){ st.textContent='Supabase not loaded - open in Chrome via https.'; return; } st.textContent='Testing via Supabase...'; try{ var r2=await sb.from('notifications').select('id').limit(1); st.textContent = r2.error ? 'Supabase REACHED, but table error: '+r2.error.message+' - run SQL in big-life.' : 'Supabase reachable. Table OK. Try Send now.'; }catch(e){ st.textContent='Failed to fetch - turn off VPN / ad-blocker, try WiFi.'; } };
+    window.mjFixNotifTab=function(){ var np=document.getElementById('admin-tab-notifications'); if(!np) return; Array.prototype.slice.call(np.children).forEach(function(ch){ if(ch.id!=='mjNotifPanel' && ch.textContent.indexOf('Movie Preview')>=0){ var mv=document.getElementById('admin-tab-movies'); if(mv) mv.appendChild(ch); } }); };
+    var _oat2=window.openAdminTab; window.openAdminTab=function(id){ var r=_oat2.apply(this,arguments); if(id==='notifications') setTimeout(window.mjFixNotifTab,50); return r; };
     load();
   }
   async function send(){
@@ -2640,7 +2641,7 @@ small.mj-link-kind{display:block;margin-top:5px;font-weight:700;font-size:12px}
   async function load(){
     var list=document.getElementById('mjNList'); if(!list) return;
     var res=await sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(20);
-    if(res.error){ list.innerHTML='<p style="color:#ff5a60;font-size:12px">Could not load notifications: '+res.error.message+' — run the SQL in Supabase first (see instructions).</p>'; return; }
+    if(res.error){ list.innerHTML='<p style="color:#ff5a60;font-size:12px">Could not load notifications: '+res.error.message+' — table missing in big-life - run notifications SQL in big-life project.</p>'; return; }
     if(!res.data.length){ list.innerHTML='<p style="color:#9a9aa6;font-size:12px">No notifications sent yet.</p>'; return; }
     list.innerHTML='<b style="font-size:13px">Recent notifications</b>'+res.data.map(function(n){
       var d=new Date(n.created_at).toLocaleString();
