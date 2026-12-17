@@ -14,8 +14,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- ============ MJ STREAMS - SUPABASE CONFIG (paste your real values here) ============ -->
 <script>
-  window.MJ_SUPABASE_URL      = "https://kqjgkpnnhucufrtqsghm.supabase.co";
-  window.MJ_SUPABASE_ANON_KEY = "sb_publishable_7PgGnh9lOKkN8VMAVErdcA_9eWmPx36";
+  window.MJ_SUPABASE_URL      = "https://pkxwuscckqnyvbkizgal.supabase.co";
+  window.MJ_SUPABASE_ANON_KEY = "sb_publishable_DEb2GPKRc49-pZ3axsBELw_9BKAywVS";
 </script>
 
 
@@ -1331,8 +1331,8 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 /* M J STREAMS LIVE TV: editable channel registry + HLS playback */
 (function(){
   const LIVE_KEY='mj_live_channels_v1';
-  try{const saved=JSON.parse(localStorage.getItem(LIVE_KEY)||'[]');if(Array.isArray(saved)){const cleaned=saved.filter(c=>{const n=String(c?.name||'').trim().toLowerCase();const legacy=['ntv uganda','nbs tv','bukedde tv','spark tv','kbs tv','ubc tv'];return !(legacy.includes(n)&&!String(c?.streamUrl||'').trim())});channels.splice(0,channels.length,...cleaned);if(cleaned.length!==saved.length)localStorage.setItem(LIVE_KEY,JSON.stringify(cleaned))}}catch(e){}
-  function save(){try{localStorage.setItem(LIVE_KEY,JSON.stringify(channels))}catch(e){if(typeof toast==='function')toast('Could not save channel settings on this device.')}}
+  try{localStorage.removeItem(LIVE_KEY)}catch(e){}
+  function save(){try{if(window.mjSyncLive)window.mjSyncLive()}catch(e){}}
   function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function channelByName(name){return channels.find(c=>c.name===name)}
   window.tvHTML=function(c){return `<div class="tv-card" onclick="openTV(${JSON.stringify(c.name).replace(/</g,'\\u003c')})"><b style="color:${safe(c.color)}">${safe(c.short||c.name)}</b><span><i style="display:inline-block;width:7px;height:7px;background:#e50914;border-radius:50%;margin-right:5px"></i>${safe(c.category||c.desc||'LIVE TV')}</span></div>`};
@@ -2447,7 +2447,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
   c.onclick=()=>{c.remove();adGo(top.link)};document.body.appendChild(c);setTimeout(()=>c.remove(),9000)}
  async function livePoll(){try{if(document.hidden||isOwner())return;const r=await fetch(FS()+'/kv/meta',{cache:'no-store'});if(!r.ok)return;const j=await r.json(),at=j.fields&&j.fields.at&&j.fields.at.stringValue;
   if(at&&PUB&&PUB.at&&at!==PUB.at){const busy=typeof currentPage!=='undefined'&&/detail|player/i.test(String(currentPage));if(!busy)loadPublished()}}catch(e){}}
- setInterval(livePoll,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)livePoll()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)livePoll()});
 
  /* admin: push server settings */
  window.mjPushSrvSave=async function(){if(!adm())return;const g=id=>document.getElementById(id).value.trim(),m=document.getElementById('mjPushSrvMsg');
@@ -2498,7 +2498,7 @@ input[type=file]::file-selector-button{background:#23232e;color:#fff;border:1px 
  const _oat=window.openAdminTab;if(typeof _oat==='function')window.openAdminTab=function(id){const r=_oat.apply(this,arguments);if(id==='settings')buildPro();if(id==='banner')buildHero();tgAuto();return r};
  const fo=$('#setSiteName');if(fo&&fo.parentElement)fo.parentElement.remove();const fw=$('#setWhatsapp');if(fw&&fw.parentElement)fw.parentElement.remove();
  try{const ab=$('#adminBannerPreview');if(ab)buildHero()}catch(e){}
- applyLists();applySite();try{renderAll()}catch(e){}heroRender(true);loadPublished();tgWarm();
+ applyLists();applySite();try{renderAll()}catch(e){}heroRender(true);tgWarm();
 })();
 </script>
 <style id="mj-redesign-css">
@@ -2781,304 +2781,328 @@ html.mj-client button[onclick*="deleteAdminMovie"],html.mj-client button[onclick
 })();
 </script>
 
+<!-- ============================================================
+     MJ STREAMS - SUPABASE BACKEND (NEW PROJECT: pkxwuscckqnyvbkizgal)
+     Movies, series, live channels and notifications live ONLY in Supabase.
+     Loaded last so it wins over older code. Design is untouched.
+     ============================================================ -->
+<style id="mj-sb-css">
+#mjNotifBar{display:none;align-items:center;gap:10px;padding:9px 4%;background:linear-gradient(90deg,#e50914,#a1060d);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer}
+#mjNotifBar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mjNotifBar button{background:#00000040;border-radius:50%;width:24px;height:24px;color:#fff;font-size:14px;flex:none}
+</style>
 <script>
-/* ============================================================
-   MJ STREAMS - SUPABASE BACKEND MIGRATION (loads last, wins)
-   - Movies are fetched from / written to Supabase
-   - My List / history stay per-device in localStorage (by design)
-   - Design, colors and layout are NOT touched
-   ============================================================ */
 (function(){
-  const CFG_OK = window.MJ_SUPABASE_URL && window.MJ_SUPABASE_ANON_KEY
-    && window.MJ_SUPABASE_URL.indexOf('PASTE') !== 0
-    && window.MJ_SUPABASE_ANON_KEY.indexOf('PASTE') !== 0;
-  const sb = (window.supabase && CFG_OK) ? window.supabase.createClient(window.MJ_SUPABASE_URL, window.MJ_SUPABASE_ANON_KEY) : null;
+  'use strict';
+  /* 1. NEW Supabase project (the only one) */
+  const supabase = window.supabase.createClient("https://pkxwuscckqnyvbkizgal.supabase.co", "sb_publishable_DEb2GPKRc49-pZ3axsBELw_9BKAywVS");
+  window.supabaseClient = supabase; window.sb = supabase;
+  window.MJ_SUPABASE_URL = "https://pkxwuscckqnyvbkizgal.supabase.co";
+  window.MJ_SUPABASE_ANON_KEY = "sb_publishable_DEb2GPKRc49-pZ3axsBELw_9BKAywVS";
 
-  function mjSlug(t){ return String(t||'movie').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'movie'; }
-  function mjDataUrlToBlob(d){
-    const [head,b64] = d.split(',');
-    const mime = (head.match(/data:(.*?);/)||[])[1] || 'image/jpeg';
-    const bin = atob(b64), arr = new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-    return new Blob([arr],{type:mime});
-  }
-  function mjPosterPathFromUrl(url){
-    try{
-      if(!url || url.indexOf('/storage/v1/object/public/posters/') < 0) return null;
-      return decodeURIComponent(url.split('/storage/v1/object/public/posters/')[1].split('?')[0]);
-    }catch(e){ return null; }
-  }
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const say = t => { try { toast(t); } catch (e) {} };
+  const POSTER_MARK = '/storage/v1/object/public/posters/';
 
-  /* ---- Supabase row  <->  site movie object ---- */
-  window.mjRowToMovie = function(r){
-    return {
-      id: Number(r.legacy_id) || (Date.now() + Math.floor(Math.random()*1000)),
-      supabaseId: r.id,
-      title: r.title || 'Untitled',
-      desc: r.description || '',
-      posterUrl: r.poster_url || '',
-      videoUrl: r.video_url || '',
-      genre: r.category || 'Action',
-      category: r.category || 'Action',
-      year: r.year || '',
-      vj: r.vj_name || 'Other VJ',
-      type: (r.type === 'series' || r.type === 'Series') ? 'Series' : 'Movie',
-      translated: (r.vj_name || '') !== 'Original' && (r.category || '') !== 'Non Translated Movies',
-      free: !!r.free,
-      isNew: r.is_new !== false,
-      rating: Number(r.rating) || 0,
-      duration: r.duration || '',
-      size: r.size || '',
-      downloadUrl: r.download_url || r.video_url || '',
-      trailerUrl: r.trailer_url || '',
-      showInFeatured: !!r.show_in_featured,
-      seasons: Array.isArray(r.seasons) ? r.seasons : null,
-      seriesStatus: r.series_status || 'Ongoing',
-      views: '0',
-      art: (r.type === 'series' || r.type === 'Series') ? 'TV' : '\u{1F3AC}',
-      adminAdded: true,
-      createdAt: r.created_at
+  /* Optional extra columns (free, rating, trailer, seasons...) are detected automatically. */
+  const caps = { movies: false, series: false };
+  const synced = new Map();
+  let channelDbIds = new Set(), notifs = [], loading = false, lastSig = '', firstLoad = true;
+
+  /* ---------- row <-> site object ---------- */
+  function numId(v){ const n = Number(v); if (Number.isFinite(n) && String(n) === String(v) && n >= 0) return n; let h = 7; String(v).split('').forEach(c => { h = (h * 31 + c.charCodeAt(0)) >>> 0; }); return h; }
+  function toItem(r, kind){
+    const s = kind === 'series', base = numId(r.id) % 1000000000, genre = r.category || 'Action', vj = r.vj_name || '';
+    const created = r.created_at ? new Date(r.created_at).getTime() : Date.now();
+    const it = {
+      id: s ? 5e9 + base + 1 : base + 1, dbId: r.id, dbTable: s ? 'series' : 'movies',
+      title: r.title || 'Untitled', desc: r.description || '', posterUrl: r.poster_url || '', backdropUrl: r.backdrop_url || '',
+      videoUrl: s ? '' : (r.video_url || ''), genre, category: genre, year: r.year ? (Number(r.year) || r.year) : '', vj,
+      type: s ? 'Series' : 'Movie', translated: vj !== 'Original' && genre !== 'Non Translated Movies',
+      free: !!r.free, isNew: ('is_new' in r) ? r.is_new !== false : (Date.now() - created < 30 * 864e5),
+      rating: Number(r.rating) || 0, duration: r.duration || '', size: r.size || '', trailerUrl: r.trailer_url || '',
+      showInFeatured: !!r.show_in_featured, seriesStatus: r.series_status || 'Ongoing', views: '0',
+      art: s ? 'TV' : '\u{1F3AC}', adminAdded: true, addedAt: created
     };
-  };
-  window.mjMovieToRow = function(m){
-    const isSeries = m.type === 'Series';
-    return {
-      id: m.supabaseId || undefined,
-      legacy_id: Number(m.id) || null,
-      title: m.title || '',
-      description: m.desc || '',
-      poster_url: m.posterUrl || '',
-      backdrop_url: m.backdropUrl || '',
-      video_url: m.videoUrl || '',
-      category: m.genre || 'Action',
-      year: String(m.year || ''),
-      type: isSeries ? 'series' : 'movie',
-      vj_name: m.vj || '',
-      trailer_url: m.trailerUrl || '',
-      free: !!m.free,
-      is_new: !!m.isNew,
-      rating: Number(m.rating) || 0,
-      duration: m.duration || '',
-      size: m.size || '',
-      download_url: m.downloadUrl || '',
-      show_in_featured: !!m.showInFeatured,
-      seasons: isSeries ? (m.seasons || []) : null,
-      series_status: m.seriesStatus || 'Ongoing'
-    };
-  };
-
-  /* ---- loading state ---- */
-  function mjShowLoading(){
-    const ids = ['freeRow','newRow','latestRow','latestTrailersRow','topRatedRow','actionRow','ntRow','homeSeriesRow',
-                 'allMoviesGrid','movieGrid','seriesGrid','trendingGrid','topGrid','ntGrid','otherGrid'];
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if(el) el.innerHTML = '<p style="color:#8c8c9e;font-size:13px;padding:22px 6px;width:100%">Loading movies\u2026</p>';
-    });
+    if (s) it.seasons = Array.isArray(r.seasons) ? r.seasons : [];
+    it.sourceUrl = it.videoUrl; it.downloadUrl = r.download_url || it.videoUrl;
+    it.durationText = it.videoDuration = it.duration; it.downloadSize = it.fileSize = it.size;
+    return it;
   }
-
-  /* ---- fetch all movies from Supabase into the shared `movies` array ---- */
-  const mjSynced = new Map();
-  window.mjLoadFromSupabase = async function(){
-    if(!sb){ if(typeof renderAll==='function') renderAll(); return; }
-    mjShowLoading();
-    try{
-      const { data, error } = await sb.from('movies').select('*').order('created_at', { ascending:false });
-      if(error) throw error;
-      const list = (data || []).map(window.mjRowToMovie);
-      movies.splice(0, movies.length, ...list);
-      mjSynced.clear();
-      list.forEach(m => mjSynced.set(m.id, JSON.stringify(m)));
-      if(typeof renderAll === 'function') renderAll();
-      if(typeof setFeatured === 'function') setFeatured(0);
-    }catch(e){
-      console.error('Supabase load failed', e);
-      if(typeof toast === 'function') toast('Could not load movies. Check Supabase settings.');
-      if(typeof renderAll === 'function') renderAll();
+  function toRow(m){
+    const s = m.type === 'Series';
+    const row = {
+      title: m.title || '', description: m.desc || '',
+      poster_url: m.posterUrl || '', backdrop_url: m.backdropUrl || '',
+      category: m.genre || 'Action', year: m.year ? String(m.year) : null, vj_name: m.vj || ''
+    };
+    if (!s){ row.type = 'movie'; row.video_url = m.videoUrl || ''; }
+    const trailer = (m.trailerUrl && m.trailerUrl.indexOf('data:') !== 0) ? m.trailerUrl : '';
+    if (!s && caps.movies){
+      Object.assign(row, { free: !!m.free, is_new: !!m.isNew, rating: Number(m.rating) || 0, duration: m.duration || '', size: m.size || '',
+        download_url: m.downloadUrl || '', trailer_url: trailer, show_in_featured: !!m.showInFeatured });
     }
-  };
+    if (s && caps.series){
+      Object.assign(row, { free: !!m.free, rating: Number(m.rating) || 0, trailer_url: trailer, show_in_featured: !!m.showInFeatured,
+        seasons: m.seasons || [], series_status: m.seriesStatus || 'Ongoing' });
+    }
+    return row;
+  }
+  const sigOf = m => JSON.stringify(toRow(m));
 
-  /* ---- persist hook: every save now goes to Supabase, not localStorage ---- */
-  window.persistAdminMovies = function(){
-    const list = movies.filter(m => m && m.adminAdded);
+  /* ---------- poster upload to Storage bucket "posters" ---------- */
+  function dataToBlob(d){ const p = d.split(','), mime = (p[0].match(/data:(.*?);/) || [])[1] || 'image/jpeg', bin = atob(p[1]), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: mime }); }
+  const slug = t => String(t || 'poster').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'poster';
+  const posterPath = url => { try { if (!url || url.indexOf(POSTER_MARK) < 0) return null; return decodeURIComponent(url.split(POSTER_MARK)[1].split('?')[0]); } catch (e) { return null; } };
+  async function uploadPoster(file, name){
+    const path = Date.now() + '_' + slug(name) + '.jpg';
+    const up = await supabase.storage.from('posters').upload(path, file, { upsert: true, contentType: file.type || 'image/jpeg' });
+    if (up.error) throw up.error;
+    return supabase.storage.from('posters').getPublicUrl(path).data.publicUrl;
+  }
+  window.mjUploadPoster = uploadPoster;
+
+  /* ---------- SAVE (movies + series) ---------- */
+  async function saveOne(m){
+    const table = m.type === 'Series' ? 'series' : 'movies';
+    if (m.posterUrl && m.posterUrl.indexOf('data:') === 0) m.posterUrl = await uploadPoster(dataToBlob(m.posterUrl), m.title);
+    const row = toRow(m);
+    const res = (m.dbId != null)
+      ? await supabase.from(table).update(row).eq('id', m.dbId).select().single()
+      : await supabase.from(table).insert([row]).select().single();
+    if (res.error) throw res.error;
+    m.dbId = res.data.id; m.dbTable = table;
+    synced.set(m.id, sigOf(m));
+  }
+  function run(m){
+    m._busy = true;
     (async () => {
-      if(!sb) return;
-      for(const m of list){
-        const sig = JSON.stringify(m);
-        if(mjSynced.get(m.id) === sig) continue;               // nothing changed
-        try{
-          const row = window.mjMovieToRow(m);
-          // upload poster file to Storage "posters" bucket first, then use public URL
-          if(row.poster_url && row.poster_url.indexOf('data:') === 0){
-            const blob = mjDataUrlToBlob(row.poster_url);
-            const path = Date.now() + '_' + mjSlug(m.title) + '.jpg';
-            const up = await sb.storage.from('posters').upload(path, blob, { upsert:true, contentType:blob.type || 'image/jpeg' });
-            if(!up.error){
-              const pub = sb.storage.from('posters').getPublicUrl(path);
-              row.poster_url = pub.data.publicUrl;
-              m.posterUrl = pub.data.publicUrl;
-            }else{
-              row.poster_url = m.posterUrl = '';
-            }
-          }
-          if(!m.supabaseId){
-            m.supabaseId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
-              : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-                  const r = Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16);
-                });
-          }
-          row.id = m.supabaseId;
-          const { error } = await sb.from('movies').upsert(row, { onConflict:'id' });
-          if(error) throw error;
-          mjSynced.set(m.id, JSON.stringify(m));               // only mark synced after Supabase confirms
-          if(typeof toast === 'function') toast('Uploaded to cloud \u2713');
-        }catch(e){
-          console.error('Supabase save failed', e);
-          if(typeof toast === 'function') toast('Cloud save failed \u2014 will retry on next save.');
-        }
+      try { await saveOne(m); m._fail = 0; say('Saved to cloud'); }
+      catch (e) {
+        m._fail = (m._fail || 0) + 1; console.error('Supabase save failed', e);
+        const el = $('adminFormMessage'); if (el) { el.style.color = '#ff6262'; el.textContent = 'Cloud save failed: ' + (e.message || e); }
+        say('Cloud save failed');
+      } finally {
+        m._busy = false;
+        if (!m._fail && synced.get(m.id) !== sigOf(m)) persist();
       }
     })();
-    return true; // in-memory save always succeeds; cloud confirm happens above
-  };
-
-  /* ---- delete: Supabase row + poster file + memory ---- */
-  async function mjCloudDelete(m){
-    if(!sb || !m) return;
-    try{
-      if(m.supabaseId) await sb.from('movies').delete().eq('id', m.supabaseId);
-      const p = mjPosterPathFromUrl(m.posterUrl);
-      if(p) await sb.storage.from('posters').remove([p]);
-    }catch(e){ console.error('Supabase delete failed', e); }
   }
-  window.deleteAdminMovie = function(id){
-    if(typeof requireAdmin === 'function' && !requireAdmin()) return;
-    const m = movies.find(x => x.id === id && x.adminAdded && x.type !== 'Series');
-    if(!m) return;
-    adminDeleteConfirm('movie ' + m.title, () => {
-      mjCloudDelete(m).finally(() => {
-        const i = movies.findIndex(x => x.id === id);
-        if(i >= 0) movies.splice(i, 1);
-        if(typeof renderAll === 'function') renderAll();
-        if(typeof renderAdminMovies === 'function') renderAdminMovies();
-      });
+  function persist(){
+    movies.forEach(m => {
+      if (!m || !m.adminAdded || m._busy || (m._fail || 0) >= 3) return;
+      if (synced.get(m.id) === sigOf(m)) return;
+      run(m);
     });
-  };
-  window.deleteAdminSeries = function(id){
-    const s = movies.find(x => x.id === id && x.type === 'Series');
-    if(!s) return;
-    adminDeleteConfirm('series ' + s.title, () => {
-      mjCloudDelete(s).finally(() => {
-        const i = movies.findIndex(x => x.id === id);
-        if(i >= 0) movies.splice(i, 1);
-        if(typeof renderAll === 'function') renderAll();
-        if(typeof renderAdminSeries === 'function') renderAdminSeries();
-      });
+    return true;
+  }
+  window.persistAdminMovies = persist;
+
+  /* ---------- DELETE (row + poster file) ---------- */
+  async function cloudDelete(m){
+    if (m.dbId != null) { const r = await supabase.from(m.dbTable || (m.type === 'Series' ? 'series' : 'movies')).delete().eq('id', m.dbId); if (r.error) throw r.error; }
+    const p = posterPath(m.posterUrl);
+    if (p) { try { await supabase.storage.from('posters').remove([p]); } catch (e) {} }
+  }
+  function deleteItem(id, isSeries){
+    if (typeof requireAdmin === 'function' && !requireAdmin()) return;
+    if (window.MJ_ROLE === 'client') { say('Only the owner can delete.'); return; }
+    const m = movies.find(x => x.id === id && x.adminAdded && (isSeries ? x.type === 'Series' : x.type !== 'Series'));
+    if (!m) return;
+    adminDeleteConfirm((isSeries ? 'series ' : 'movie ') + m.title, async () => {
+      try { await cloudDelete(m); } catch (e) { console.error(e); say('Delete failed'); return; }
+      const i = movies.findIndex(x => x.id === id); if (i >= 0) movies.splice(i, 1);
+      synced.delete(id); renderAll();
+      if (isSeries) { if (typeof renderAdminSeries === 'function') renderAdminSeries(); }
+      else if (typeof renderAdminMovies === 'function') renderAdminMovies();
+      say('Deleted');
     });
+  }
+  window.deleteAdminMovie = id => deleteItem(id, false);
+  window.deleteAdminSeries = id => deleteItem(id, true);
+
+  /* ---------- LIVE TV <-> live_channels ---------- */
+  function toChannel(r){
+    const url = r.stream_url || '', name = r.name || 'Channel';
+    const type = /\.m3u8(?:$|[?#])/i.test(url) ? 'HLS' : /youtube\.com|youtu\.be/i.test(url) ? 'YOUTUBE LIVE' : /\.(mp4|webm|m3u8)(?:$|[?#])/i.test(url) ? 'HLS' : (url ? 'WEBSITE' : 'HLS');
+    return { dbId: r.id, name, short: name.replace(/\s*\([^)]*\)\s*$/, '').split(/\s+/).slice(0, 2).join(' ').toUpperCase().slice(0, 12), color: '#e11d48',
+      desc: r.category || 'LIVE TV', category: r.category || 'LIVE TV', logo: r.logo_url || '', streamUrl: url, type, isFree: true };
+  }
+  let liveBusy = false, liveDirty = false;
+  window.mjSyncLive = async function(){
+    if (liveBusy) { liveDirty = true; return; }
+    liveBusy = true;
+    try {
+      const cur = channels.filter(c => !c.playlistSource), keep = new Set(cur.filter(c => c.dbId != null).map(c => c.dbId));
+      for (const id of Array.from(channelDbIds)) {
+        if (!keep.has(id)) { const r = await supabase.from('live_channels').delete().eq('id', id); if (r.error) throw r.error; channelDbIds.delete(id); }
+      }
+      for (const c of cur) {
+        const row = { name: c.name || '', logo_url: c.logo || '', stream_url: c.streamUrl || '', category: c.category || c.desc || '' };
+        if (c.dbId != null) { const r = await supabase.from('live_channels').update(row).eq('id', c.dbId); if (r.error) throw r.error; }
+        else { const r = await supabase.from('live_channels').insert([row]).select().single(); if (r.error) throw r.error; c.dbId = r.data.id; channelDbIds.add(c.dbId); }
+      }
+      say('Saved to cloud');
+    } catch (e) { console.error('Live TV save failed', e); say('Cloud save failed'); }
+    finally { liveBusy = false; if (liveDirty) { liveDirty = false; window.mjSyncLive(); } }
   };
 
-  /* ---- search: query Supabase, not localStorage ---- */
-  window.onSearch = async function(q){
-    q = (q || '').trim();
-    if(!q){ showPage('home'); return; }
-    const lower = q.toLowerCase();
-    let res = movies.filter(m => (m.title + ' ' + m.vj + ' ' + m.genre).toLowerCase().includes(lower));
-    try{
-      if(sb){
-        const { data, error } = await sb.from('movies')
-          .select('*')
-          .or('title.ilike.%' + q + '%,vj_name.ilike.%' + q + '%,description.ilike.%' + q + '%,category.ilike.%' + q + '%');
-        if(!error && data){
-          data.forEach(r => {
-            const mm = window.mjRowToMovie(r);
-            if(!res.some(x => x.supabaseId === mm.supabaseId)) res.push(mm);
-          });
-        }
+  /* ---------- NOTIFICATIONS ---------- */
+  const SEEN = 'mj_notif_seen', CLOSED = 'mj_notif_closed';
+  const bar = document.createElement('div'); bar.id = 'mjNotifBar';
+  bar.innerHTML = '<span></span><button type="button" aria-label="Close">\u00d7</button>';
+  const appEl = document.querySelector('.app'); if (appEl) appEl.insertBefore(bar, appEl.firstChild);
+  bar.onclick = e => {
+    if (e.target.tagName === 'BUTTON') { try { sessionStorage.setItem(CLOSED, bar.dataset.id || ''); } catch (x) {} bar.style.display = 'none'; return; }
+    const n = notifs[0]; if (!n) return;
+    if (n.link) { if (window.mjAdGo) window.mjAdGo(n.link); else window.open(n.link, '_blank', 'noopener'); } else window.mjInbox();
+  };
+  function renderBar(){
+    const n = notifs[0]; let closed = ''; try { closed = sessionStorage.getItem(CLOSED) || ''; } catch (e) {}
+    if (!n || String(n.id) === closed) { bar.style.display = 'none'; return; }
+    bar.dataset.id = n.id; bar.firstChild.textContent = '\ud83d\udce2 ' + (n.title || '') + (n.message ? ' \u2014 ' + n.message : ''); bar.style.display = 'flex';
+  }
+  function applyBadge(){
+    const b = $('mjBadge'); if (!b) return;
+    let seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) {}
+    const n = notifs.filter(x => (x.created_at || '') > seen).length;
+    b.style.display = n ? 'block' : 'none'; b.textContent = n > 9 ? '9+' : String(n);
+  }
+  const ago = iso => { const s = Math.max(1, (Date.now() - new Date(iso)) / 1000); if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' d ago'; };
+  window.mjInbox = function(){
+    let s = $('mjSheet'); if (s) s.remove();
+    s = document.createElement('div'); s.id = 'mjSheet'; s.className = 'mj-sheet';
+    s.innerHTML = '<div class="mj-sheet-in"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:16px">Notifications</b><button type="button" id="mjSheetX" style="font-size:24px;line-height:1;padding:0 6px" aria-label="Close">&times;</button></div>'
+      + (notifs.length ? notifs.map((n, i) => '<div class="mj-note" data-i="' + i + '"><div><b>' + esc(n.title) + '</b><span>' + esc(n.message) + '</span><small>' + esc(n.created_at ? ago(n.created_at) : '') + '</small></div></div>').join('')
+        : '<p style="color:#9a9aa6;font-size:13px;padding:14px 0">Nothing yet. New movies and offers will show up here.</p>') + '</div>';
+    document.body.appendChild(s);
+    s.onclick = e => {
+      if (e.target === s || e.target.id === 'mjSheetX') { s.remove(); return; }
+      const n = e.target.closest('.mj-note'); if (n) { const a = notifs[+n.dataset.i]; s.remove(); if (a && a.link) { if (window.mjAdGo) window.mjAdGo(a.link); else window.open(a.link, '_blank', 'noopener'); } }
+    };
+    if (notifs[0] && notifs[0].created_at) { try { localStorage.setItem(SEEN, notifs[0].created_at); } catch (e) {} }
+    applyBadge();
+  };
+  window.mjSendNotification = async function(title, message, type, link){
+    const r = await supabase.from('notifications').insert([{ title, message, type: type || 'info', link: link || null }]).select().single();
+    if (r.error) throw r.error; await loadAll(true); return r.data;
+  };
+
+  /* admin panel: send / delete notifications (Dashboard tab) */
+  function notifListHTML(){
+    return notifs.length ? notifs.slice(0, 8).map(n => '<div class="admin-movie-row"><div><b>' + esc(n.title) + '</b><small>' + esc(n.message) + '</small></div><div class="admin-actions"><button type="button" class="btn btn-red" onclick="mjDelNotif(\'' + esc(n.id) + '\')">DELETE</button></div></div>').join('') : '<p style="color:#999;font-size:12px">No notifications sent yet.</p>';
+  }
+  function buildNotifAdmin(){
+    const host = $('admin-tab-dashboard'); if (!host || $('mjNotifAdmin')) return;
+    const sec = document.createElement('section'); sec.className = 'admin-panel'; sec.id = 'mjNotifAdmin';
+    sec.innerHTML = '<h2>SEND NOTIFICATION</h2><p style="color:#999;font-size:12px;margin-bottom:12px">Shows at the top of the site on every phone and in the bell.</p>'
+      + '<div class="admin-form-grid"><div class="admin-field"><label for="mjNTitle">Title</label><input id="mjNTitle" placeholder="New movies added!"></div>'
+      + '<div class="admin-field"><label for="mjNType">Type</label><select id="mjNType"><option value="info">Info</option><option value="new">New release</option><option value="offer">Offer</option></select></div>'
+      + '<div class="admin-field full"><label for="mjNMsg">Message</label><textarea id="mjNMsg" rows="2"></textarea></div>'
+      + '<div class="admin-field full"><label for="mjNLink">Link when tapped (optional, https://...)</label><input id="mjNLink" type="url"></div></div>'
+      + '<div class="admin-actions"><button type="button" class="btn btn-red" onclick="mjAdminSendNotif()">SEND TO EVERYONE</button></div><p class="form-note" id="mjNMsgOut"></p><div id="mjNList">' + notifListHTML() + '</div>';
+    host.appendChild(sec);
+  }
+  window.mjAdminSendNotif = async function(){
+    if (typeof requireAdmin === 'function' && !requireAdmin()) return;
+    const t = $('mjNTitle').value.trim(), m = $('mjNMsg').value.trim(), l = $('mjNLink').value.trim(), out = $('mjNMsgOut');
+    if (!t || !m) { out.textContent = 'Type a title and a message.'; return; }
+    if (l && !/^https?:\/\//i.test(l)) { out.textContent = 'The link must start with https://'; return; }
+    out.textContent = 'Sending...';
+    try { await window.mjSendNotification(t, m, $('mjNType').value, l); $('mjNTitle').value = $('mjNMsg').value = $('mjNLink').value = ''; out.textContent = 'Sent. Everyone will see it.'; }
+    catch (e) { console.error(e); out.textContent = 'Failed: ' + (e.message || e); }
+  };
+  window.mjDelNotif = async function(id){
+    if (typeof requireAdmin === 'function' && !requireAdmin()) return;
+    const r = await supabase.from('notifications').delete().eq('id', id);
+    if (r.error) { say('Delete failed'); return; } await loadAll(true);
+  };
+
+  /* ---------- LOAD everything from Supabase ---------- */
+  async function fetchTable(t, limit){
+    let q = supabase.from(t).select('*').order('created_at', { ascending: false }); if (limit) q = q.limit(limit);
+    let r = await q;
+    if (r.error) { let q2 = supabase.from(t).select('*'); if (limit) q2 = q2.limit(limit); r = await q2; }
+    return r;
+  }
+  async function probe(){
+    const a = await supabase.from('movies').select('free,is_new,rating,duration,size,download_url,trailer_url,show_in_featured').limit(1);
+    caps.movies = !a.error;
+    const b = await supabase.from('series').select('free,rating,trailer_url,show_in_featured,seasons,series_status').limit(1);
+    caps.series = !b.error;
+  }
+  async function loadAll(force){
+    if (loading) return; loading = true;
+    try {
+      if (firstLoad) await probe();
+      const [mv, sr, lv, nt] = await Promise.all([fetchTable('movies'), fetchTable('series'), fetchTable('live_channels'), fetchTable('notifications', 20)]);
+      if (mv.error && sr.error) { console.error(mv.error); if (firstLoad) say('Could not load movies'); try { renderAll(); } catch (e) {} return; }
+      const sig = JSON.stringify([mv.data, sr.data, lv.data, nt.data]);
+      if (!force && !firstLoad && sig === lastSig) return;
+      lastSig = sig;
+      const kept = movies.filter(x => x && (x.dbId == null || (mv.error && x.dbTable === 'movies') || (sr.error && x.dbTable === 'series')));
+      const items = [].concat(mv.error ? [] : (mv.data || []).map(r => toItem(r, 'movies')), sr.error ? [] : (sr.data || []).map(r => toItem(r, 'series')))
+        .sort((a, b) => b.addedAt - a.addedAt);
+      items.forEach(it => { synced.set(it.id, sigOf(it)); });
+      movies.splice(0, movies.length, ...kept.filter(x => x.dbId == null), ...items, ...kept.filter(x => x.dbId != null && !items.some(i => i.id === x.id)));
+      if (!lv.error) {
+        const pl = channels.filter(c => c.playlistSource), rows = (lv.data || []).map(toChannel);
+        channelDbIds = new Set(rows.map(c => c.dbId));
+        channels.splice(0, channels.length, ...rows, ...pl);
       }
-    }catch(e){ console.error('Supabase search failed', e); }
-    document.getElementById('searchTitle').textContent = 'Results for "' + q + '"';
-    document.getElementById('searchSub').textContent = res.length + ' titles found';
-    document.getElementById('searchGrid').innerHTML = res.map((m,i) => cardHTML(m,i)).join('');
-    document.getElementById('searchEmpty').style.display = res.length ? 'none' : 'block';
+      if (!nt.error) notifs = nt.data || [];
+      firstLoad = false;
+      renderAll(); renderBar(); applyBadge();
+      const nl = $('mjNList'); if (nl) nl.innerHTML = notifListHTML();
+      persist(); /* retry anything that never reached the cloud */
+    } catch (e) { console.error('Supabase load failed', e); if (firstLoad) { say('Could not load movies'); try { renderAll(); } catch (x) {} } }
+    finally { loading = false; }
+  }
+  window.mjLoadAll = loadAll; window.mjLoadFromSupabase = loadAll;
+
+  /* ---------- SEARCH from Supabase (ilike) ---------- */
+  window.onSearch = async function(q){
+    q = (q || '').trim(); if (!q) { showPage('home'); return; }
+    const safe = q.replace(/[,()%*\\]/g, ' ').trim(), cols = ['title', 'description', 'category', 'vj_name'];
+    const filter = cols.map(c => c + '.ilike.%' + safe + '%').join(',');
+    let res = [];
+    try {
+      const [a, b] = await Promise.all([supabase.from('movies').select('*').or(filter), supabase.from('series').select('*').or(filter)]);
+      const rows = [].concat(a.error ? [] : (a.data || []).map(r => toItem(r, 'movies')), b.error ? [] : (b.data || []).map(r => toItem(r, 'series')));
+      rows.forEach(it => { const ex = movies.find(m => m.dbId === it.dbId && m.dbTable === it.dbTable); if (ex) res.push(ex); else { movies.push(it); res.push(it); } });
+    } catch (e) { console.error('Supabase search failed', e); }
+    $('searchTitle').textContent = 'Results for "' + q + '"';
+    $('searchSub').textContent = res.length + ' titles found';
+    $('searchGrid').innerHTML = res.map((m, i) => cardHTML(m, i)).join('');
+    $('searchEmpty').style.display = res.length ? 'none' : 'block';
     showPage('search');
   };
+  window.mjSearchSupabase = window.onSearch;
 
-  /* ---- boot + keep phones in sync (Phone 1 uploads -> Phone 2 sees it on refresh / auto-refresh) ---- */
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', () => window.mjLoadFromSupabase());
-  }else{
-    window.mjLoadFromSupabase();
+  /* keep the bell badge correct after any re-render */
+  const _ra = window.renderAll;
+  window.renderAll = function(){ const r = _ra.apply(this, arguments); try { applyBadge(); } catch (e) {} return r; };
+
+  /* ---------- boot + live sync across phones ---------- */
+  buildNotifAdmin();
+  if (!movies.length) {
+    ['freeRow','newRow','latestRow','topRatedRow','actionRow','ntRow','homeSeriesRow','allMoviesGrid','movieGrid','seriesGrid'].forEach(id => {
+      const el = $(id); if (el) el.innerHTML = '<p style="color:#8c8c9e;font-size:13px;padding:22px 6px;width:100%">Loading movies\u2026</p>';
+    });
   }
-  setInterval(() => { if(!document.hidden) window.mjLoadFromSupabase(); }, 60000);
+  loadAll(true);
+  setInterval(() => { if (!document.hidden) loadAll(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAll(); });
+  let rt = null; const bump = () => { clearTimeout(rt); rt = setTimeout(() => loadAll(true), 600); };
+  try {
+    let ch = supabase.channel('mj-streams-live');
+    ['movies', 'series', 'live_channels', 'notifications'].forEach(t => { ch = ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, bump); });
+    ch.subscribe();
+  } catch (e) {}
 })();
 </script>
 
-
-<!-- MJ STREAMS - SUPABASE BACKEND (NEW PROJECT) - movies/series/live/notifications, NO localStorage for site data -->
-<script>
-const supabase = window.supabase.createClient("https://kqjgkpnnhucufrtqsghm.supabase.co", "sb_publishable_7PgGnh9lOKkN8VMAVErdcA_9eWmPx36");
-window.supabaseClient = supabase; window.sb = supabase; window.MJ_SUPABASE_URL = "https://kqjgkpnnhucufrtqsghm.supabase.co"; window.MJ_SUPABASE_ANON_KEY = "sb_publishable_7PgGnh9lOKkN8VMAVErdcA_9eWmPx36";
-// 2. REMOVE localStorage for site data - movies/series/live/notifications NEVER come from localStorage
-try{ ['mj_site_v1','mj_streams_home_banner_v1'].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} }); }catch(e){}
-function escMJ(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-// 3. HOME: fetch movies + series from Supabase
-async function mjLoadAll(){
-  try{
-    var m = await supabase.from('movies').select('*').order('created_at',{ascending:false});
-    var s = await supabase.from('series').select('*').order('created_at',{ascending:false});
-    var l = await supabase.from('live_channels').select('*').order('created_at',{ascending:false});
-    var n = await supabase.from('notifications').select('*').order('created_at',{ascending:false}).limit(5);
-    if(!m.error && m.data){ window.movies = m.data; try{ if(typeof renderAll==='function') renderAll(); }catch(e){} try{ if(typeof renderCards==='function') renderCards(); }catch(e){} }
-    if(!s.error && s.data){ window.seriesList = s.data; window.series = s.data; }
-    if(!l.error && l.data){ window.liveChannels = l.data; window.channels = l.data; }
-    if(!n.error && n.data) mjShowNotifications(n.data);
-    return {movies:m.data||[], series:s.data||[], live:l.data||[], notifications:n.data||[]};
-  }catch(e){ return {movies:[],series:[],live:[],notifications:[]}; }
-}
-// 7. NOTIFICATIONS: show on top for all phones + bell
-function mjShowNotifications(list){
-  var bar=document.getElementById('mjNotifTopBar');
-  if(!bar){ bar=document.createElement('div'); bar.id='mjNotifTopBar'; bar.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#e50914;color:#fff;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;cursor:pointer;display:none'; bar.onclick=function(){ var el=document.getElementById('mjNotifModal'); if(el) el.classList.add('open'); }; document.body.appendChild(bar); }
-  var latest=list && list[0];
-  if(latest){ bar.style.display='block'; bar.textContent='📢 '+latest.title+' — '+latest.message; document.body.style.paddingTop='38px'; }
-  else { bar.style.display='none'; document.body.style.paddingTop=''; }
-  var bell=document.getElementById('mjBell'); if(bell && list && list.length){ var dot=document.getElementById('mjBellDot'); if(dot) dot.style.display='block'; }
-}
-// 4/5/6. UPLOADS: poster -> posters bucket -> public URL -> insert
-async function mjUploadPoster(file, folder){
-  var name=(folder||'posters')+'/'+Date.now()+'-'+String(file.name||'poster.jpg').replace(/[^a-zA-Z0-9._-]/g,'_');
-  var up=await supabase.storage.from('posters').upload(name, file, {upsert:true, contentType:file.type||'image/jpeg'});
-  if(up.error) throw up.error;
-  var pub=supabase.storage.from('posters').getPublicUrl(name);
-  return pub.data.publicUrl;
-}
-async function mjInsertMovie(data){ var r=await supabase.from('movies').insert([data]).select().single(); if(r.error) throw r.error; await mjLoadAll(); return r.data; }
-async function mjInsertSeries(data){ var r=await supabase.from('series').insert([data]).select().single(); if(r.error) throw r.error; await mjLoadAll(); return r.data; }
-async function mjInsertLiveChannel(data){ var r=await supabase.from('live_channels').insert([data]).select().single(); if(r.error) throw r.error; await mjLoadAll(); return r.data; }
-async function mjSendNotification(title,message,type,link){ var r=await supabase.from('notifications').insert([{title:title,message:message,type:type||'info',link:link||null}]).select().single(); if(r.error) throw r.error; await mjLoadAll(); return r.data; }
-window.mjUploadPoster=mjUploadPoster; window.mjInsertMovie=mjInsertMovie; window.mjInsertSeries=mjInsertSeries; window.mjInsertLiveChannel=mjInsertLiveChannel; window.mjSendNotification=mjSendNotification; window.mjLoadAll=mjLoadAll;
-// 8. SEARCH from Supabase with ilike
-async function mjSearchSupabase(q){
-  q=String(q||'').trim(); if(!q) return mjLoadAll();
-  var m=await supabase.from('movies').select('*').or('title.ilike.%'+q+'%,description.ilike.%'+q+'%,category.ilike.%'+q+'%,vj_name.ilike.%'+q+'%').order('created_at',{ascending:false});
-  var s=await supabase.from('series').select('*').or('title.ilike.%'+q+'%,description.ilike.%'+q+'%,category.ilike.%'+q+'%,vj_name.ilike.%'+q+'%').order('created_at',{ascending:false});
-  if(!m.error) { window.movies=m.data||[]; try{ if(typeof renderAll==='function') renderAll(); }catch(e){} }
-  if(!s.error) { window.seriesList=s.data||[]; window.series=s.data||[]; }
-  return {movies:m.data||[], series:s.data||[]};
-}
-window.mjSearchSupabase=mjSearchSupabase;
-// 9. DELETE removes from Supabase + Storage
-async function mjDeleteMovie(id, posterUrl){
-  if(posterUrl && posterUrl.indexOf('/posters/')>=0){ var path=posterUrl.split('/posters/')[1]; if(path) { try{ await supabase.storage.from('posters').remove([decodeURIComponent(path)]); }catch(e){} } }
-  var r=await supabase.from('movies').delete().eq('id', id); if(r.error) throw r.error; await mjLoadAll();
-}
-async function mjDeleteSeries(id){ var r=await supabase.from('series').delete().eq('id', id); if(r.error) throw r.error; await mjLoadAll(); }
-async function mjDeleteLiveChannel(id){ var r=await supabase.from('live_channels').delete().eq('id', id); if(r.error) throw r.error; await mjLoadAll(); }
-window.mjDeleteMovie=mjDeleteMovie; window.mjDeleteSeries=mjDeleteSeries; window.mjDeleteLiveChannel=mjDeleteLiveChannel;
-// Load on start + refresh every 30s so Phone 2 sees Phone 1 uploads after refresh / live
-document.addEventListener('DOMContentLoaded', function(){ mjLoadAll(); });
-setTimeout(function(){ mjLoadAll(); }, 1000);
-setInterval(function(){ if(!document.hidden) mjLoadAll(); }, 30000);
-</script>
 </body>
 
 </html>
