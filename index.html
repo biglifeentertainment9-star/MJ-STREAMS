@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M J STREAMS | Luganda Translated Movies &amp; Series</title>
+<!-- Hide the page until the new design is built, so the old layout never shows -->
+<style id="mj-boot-gate">
+html::before{content:"";position:fixed;inset:0;z-index:2147483647;background-color:#09090d;background-image:url(favicon.png);background-repeat:no-repeat;background-position:center 42%;background-size:min(38vw,200px) auto;opacity:1;transition:opacity .35s ease}
+html::after{content:"";position:fixed;left:50%;top:calc(42% + min(19vw,100px) + 28px);width:34px;height:34px;margin-left:-17px;border:3px solid rgba(255,255,255,.2);border-top-color:#e50914;border-radius:50%;z-index:2147483647;animation:mjspin .8s linear infinite;opacity:1;transition:opacity .35s ease}
+html.mj-ready::before,html.mj-ready::after{opacity:0;pointer-events:none}
+@keyframes mjspin{to{transform:rotate(360deg)}}
+</style>
+<script>
+(function(){
+  var done=false;
+  function ready(){
+    if(done)return; done=true;
+    document.documentElement.classList.add('mj-ready');
+  }
+  function check(){
+    if(done)return;
+    if(document.getElementById('mjBell')&&document.getElementById('mjHero')){setTimeout(ready,60);return;}
+    requestAnimationFrame(check);
+  }
+  check();
+  setTimeout(ready,3000);
+})();
+</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
