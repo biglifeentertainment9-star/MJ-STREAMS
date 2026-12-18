@@ -240,7 +240,7 @@ $("logout").onclick = () => { try { sessionStorage.removeItem("mj_owner_ok"); } 
 const PAGES = [
   ["dashboard","Dashboard","dash"],["movies","Movies","film"],["series","Series","tv"],["live","Live TV","live"],
   ["notifications","Notifications","bell"],["subscribers","Subscribers","users"],
-  ["design","Site Design","brush"],["content","Site Content","edit"],["settings","Settings","gear"]
+  ["design","Site Design","brush"],["content","Site Content","edit"],["locks","Feature Locks","star"],["settings","Settings","gear"]
 ];
 let cur = "dashboard";
 function buildNav(){
@@ -864,7 +864,37 @@ async function secAction(a, id){
 }
 
 
-const RENDER = { design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, subscribers: subscribersPage, settings: settingsPage };
+/* ---------- feature locks: lock or unlock any part of the MJ Streams site ---------- */
+async function locksPage(){
+  const r = await supabase.from("feature_flags").select("*").order("key");
+  if (r.error) throw r.error;
+  const rows = r.data || [];
+  $("page").innerHTML =
+    '<div class="box"><h3>Feature locks</h3><p style="color:var(--mute);margin-bottom:14px">Tick a box to unlock that part of the site, untick to lock it. The message is what visitors see when it is locked. Visitors see the change when they next open or refresh the site.</p>' +
+    rows.map(f =>
+      '<div class="row" style="flex-wrap:wrap;margin-bottom:10px">' +
+        '<div class="rinfo" style="min-width:160px"><b>' + esc(f.label) + '</b><small>' + esc(f.key) + '</small></div>' +
+        '<label style="display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600"><input type="checkbox" data-lock="' + esc(f.key) + '" ' + (f.enabled ? "checked" : "") + ' style="width:18px;height:18px;accent-color:var(--acc)"> Unlocked</label>' +
+        '<input class="inp" data-msg="' + esc(f.key) + '" value="' + esc(f.lock_message || "") + '" placeholder="Message when locked" style="flex:1;min-width:200px">' +
+      '</div>').join("") +
+    '<div class="err" id="lerr"></div><button class="btn pri full" id="lSave">Save feature locks</button></div>';
+  $("lSave").onclick = async () => {
+    $("lSave").disabled = true; $("lerr").textContent = "";
+    const now = new Date().toISOString();
+    const out = rows.map(f => ({
+      key: f.key, label: f.label,
+      enabled: document.querySelector('[data-lock="' + f.key + '"]').checked,
+      lock_message: document.querySelector('[data-msg="' + f.key + '"]').value.trim() || "Coming soon",
+      updated_at: now
+    }));
+    const u = await supabase.from("feature_flags").upsert(out, { onConflict: "key" });
+    $("lSave").disabled = false;
+    if (u.error) { $("lerr").textContent = "Save failed: " + errText(u.error); return; }
+    toast("Feature locks saved");
+  };
+}
+
+const RENDER = { locks: locksPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, subscribers: subscribersPage, settings: settingsPage };
 
 /* ---------- start ---------- */
 modalInit();
