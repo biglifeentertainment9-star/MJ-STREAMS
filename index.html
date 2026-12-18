@@ -3424,6 +3424,56 @@ html.mj-client button[onclick*="deleteAdminMovie"],html.mj-client button[onclick
  help.addEventListener('click',function(e){if(e.target===help)help.classList.remove('show')});
 })();
 </script>
+<!-- MJ STREAMS - FEATURE LOCKS: paste this block just BEFORE the closing </body> tag of index.html -->
+<script>
+(function(){
+  "use strict";
+  var URL = "https://pkxwuscckqnyvbkizgal.supabase.co";
+  var KEY = "sb_publishable_DEb2GPKRc49-pZ3axsBELw_9BKAywVS";
+  var client = window.supabase && window.supabase.createClient(URL, KEY);
+  var flags = {};
+
+  function isLocked(key){ var f = flags[key]; return !!(f && f.enabled === false); }
+  function msgFor(key){ var f = flags[key]; return (f && f.lock_message) || "Coming soon"; }
+  function showLockNote(key){
+    if (typeof window.openMJModal === "function") window.openMJModal("Coming soon", msgFor(key), null, "OK", "CLOSE");
+    else alert(msgFor(key));
+  }
+
+  function applyHides(){
+    Object.keys(flags).forEach(function(key){
+      var locked = isLocked(key);
+      document.querySelectorAll('[onclick*="showPage(\'' + key + '\')"]').forEach(function(el){
+        el.style.display = locked ? "none" : "";
+      });
+    });
+    var sub = document.querySelector(".plans-banner");
+    if (sub) sub.style.display = isLocked("subscribe") ? "none" : "";
+  }
+
+  var original = window.showPage;
+  if (typeof original === "function") {
+    window.showPage = function(key){
+      if (isLocked(key)) { showLockNote(key); return; }
+      return original.apply(this, arguments);
+    };
+  }
+
+  async function load(){
+    if (!client) return;
+    try {
+      var r = await client.from("feature_flags").select("key,enabled,lock_message");
+      if (r.error || !r.data) return;
+      flags = {};
+      r.data.forEach(function(f){ flags[f.key] = f; });
+      applyHides();
+    } catch(e){}
+  }
+  load();
+  setInterval(load, 60000);
+  window.addEventListener("focus", load);
+})();
+</script>
 </body>
 
 </html>
