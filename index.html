@@ -751,7 +751,7 @@ function cardHTML(m,i){
 }
 
 function emptyBlock(title="No movies added yet",detail="Your movie library will appear here once your movies are connected."){return `<div class="empty"><h3>${title}</h3><p>${detail}</p></div>`}
-function tvHTML(c){return `<div class="tv-card" onclick="openTV('${c.name}')"><b style="color:${c.color}">${c.short}</b><span>LIVE • ${c.desc}</span></div>`}
+function tvHTML(c){const L=String(c.logo||'').trim();const bg=L?` style="background-image:url('${L.replace(/['()\s]/g,m=>encodeURIComponent(m))}');background-size:contain;background-repeat:no-repeat;background-position:center 40%;background-color:#fff"`:'';return `<div class="tv-card" onclick="openTV('${c.name}')"${bg}>${L?'':`<b style="color:${c.color}">${c.short}</b>`}<span>LIVE • ${c.desc}</span></div>`}
 function sorted(list){let a=[...list];if(activeSort==="rating")a.sort((x,y)=>(Number(y.rating)||0)-(Number(x.rating)||0));else if(activeSort==="newest")a.sort((x,y)=>(Number(y.year)||0)-(Number(x.year)||0));else if(activeSort==="az")a.sort((x,y)=>String(x.title||"").localeCompare(String(y.title||"")));else a.sort((x,y)=>(parseFloat(y.views)||0)-(parseFloat(x.views)||0));return a}
 function otherMovies(){return movies.filter(m=>m.translated&&isOtherVJ(m.vj))}
 
