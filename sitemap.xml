@@ -1,8 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://mjstreams.web.app/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+<url><loc>https://mjstreams.web.app/</loc></url>
+<url><loc>https://mjstreams.web.app/luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/luganda-translated-series.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-junior-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-emmy-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-ice-p-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-mark-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-kevo-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-muba-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-moon-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-nelly-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-ham-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-uncle-t-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-jingo-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-ulio-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/vj-heavy-q-luganda-translated-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/action-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/comedy-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/drama-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/romance-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/thriller-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/horror-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/adventure-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/animation-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/family-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/nigerian-movies-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/sci-fi-luganda-movies.html</loc></url>
+<url><loc>https://mjstreams.web.app/non-translated-movies-luganda-movies.html</loc></url>
 </urlset>
