@@ -508,7 +508,7 @@ t.forEach(function(col,n){col.forEach(function(el,j){var x=u[(n*5+j%5)%u.length]
 <section class="section"><div class="sec-head"><h2><span class="ico">T</span> Top Rated</h2><button type="button" class="see" onclick="showPage('top10')">See all</button></div><div class="row-track" id="topRatedRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">A</span> Action</h2><button type="button" class="see" onclick="filterByGenre('Action')">See all</button></div><div class="row-track" id="actionRow"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">NT</span> Non Translated Movies</h2><button type="button" class="see" onclick="showPage('nontranslated')">See all</button></div><p class="sec-sub">Original audio - No VJ translation</p><div class="row-track" id="ntRow"></div></section>
-<div class="plans-banner"><div><h3>Unlimited Luganda movies from UGX 1,500 a day</h3><p>Daily UGX 1,500 • Weekly UGX 3,500 • Monthly UGX 6,500. MTN MoMo or Airtel Money.</p></div><button type="button" class="plans-btn" onclick="showPage('subscribe')">See plans</button></div>
+<div class="plans-banner"><div><h3>Unlimited Luganda movies from UGX 1,000 a day</h3><p>Daily UGX 1,000 • Weekly UGX 3,000 • Monthly UGX 10,000. MTN MoMo or Airtel Money.</p></div><button type="button" class="plans-btn" onclick="showPage('subscribe')">See plans</button></div>
 <section class="section"><div class="sec-head"><h2><span class="ico">V</span> Browse by VJ</h2><button type="button" class="see" onclick="showPage('vjs')">See all</button></div><div class="vj-pills" id="vjPills"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">G</span> Browse by Genre</h2><button type="button" class="see" onclick="showPage('genres')">See all</button></div><div class="vj-pills" id="genrePills"></div></section>
 <section class="section"><div class="sec-head"><h2><span class="ico">M</span> All Movies</h2><span class="count" id="allCount"></span></div><p class="sec-sub">Luganda translated movies</p><div class="grid" id="allMoviesGrid"></div></section>
@@ -537,11 +537,11 @@ t.forEach(function(col,n){col.forEach(function(el,j){var x=u[(n*5+j%5)%u.length]
 <div id="page-mylist" class="page"><section class="section"><div class="sec-head"><h2>My List</h2><button type="button" class="sign-btn" onclick="clearMyList()">Clear List</button></div><div class="grid" id="myListGrid"></div><div id="myListEmpty" class="empty" style="display:none"><h3>Your list is empty</h3><p>Tap Add to My List on any movie or series.</p><br><button type="button" class="btn btn-red" onclick="showPage('movies')">Browse Movies</button></div></section></div>
 <div id="page-search" class="page"><section class="section"><div class="sec-head"><h2 id="searchTitle">Search</h2></div><p class="sec-sub" id="searchSub"></p><div class="grid" id="searchGrid"></div><div id="searchEmpty" class="empty" style="display:none"><h3>No results found</h3><p>Try another title, genre or VJ name</p></div></section></div>
 <div id="page-subscribe" class="page"><section class="section"><p style="font-size:10px;letter-spacing:2px;color:#1db954;font-weight:800">CHOOSE YOUR PLAN • MTN MOMO OR AIRTEL MONEY</p><h2 style="font-size:28px;margin:8px 0">Subscription Plans</h2><p style="color:#aaa;font-size:13px">Trailer FREE. Full movie and Download needs a plan.</p><div class="plans">
-<div class="plan"><strong>DAILY</strong><h3>UGX 1,500</h3><p style="color:#999;font-size:11px">1 Day</p><ul><li>All Full Movies - 24 Hours</li><li>HD Quality</li><li>1 Device</li><li>Download 1 Movie</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('DAILY - UGX 1,500')">Choose Daily</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('DAILY - UGX 1,500')">Payment help</button></div>
-<div class="plan hot"><span class="plan-tag">MOST POPULAR</span><strong style="color:#ff6b72">WEEKLY</strong><h3>UGX 3,500</h3><p style="color:#999;font-size:11px">7 Days</p><ul><li>All Movies + TV Series</li><li>HD - No Ads</li><li>2 Devices</li><li>Download 5 Movies</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('WEEKLY - UGX 3,500')">Choose Weekly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('WEEKLY - UGX 3,500')">Payment help</button></div>
-<div class="plan"><strong>MONTHLY</strong><h3>UGX 6,500</h3><p style="color:#999;font-size:11px">30 Days</p><ul><li>All Movies + Series + Trending</li><li>HD - No Ads</li><li>3 Devices</li><li>Unlimited Downloads</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('MONTHLY - UGX 6,500')">Choose Monthly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('MONTHLY - UGX 6,500')">Payment help</button></div>
+<div class="plan"><strong>DAILY</strong><h3>UGX 1,000</h3><p style="color:#999;font-size:11px">1 Day</p><ul><li>All Full Movies - 24 Hours</li><li>HD Quality</li><li>1 Device</li><li>Download 1 Movie</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('DAILY - UGX 1,000')">Choose Daily</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('DAILY - UGX 1,000')">Payment help</button></div>
+<div class="plan hot"><span class="plan-tag">MOST POPULAR</span><strong style="color:#ff6b72">WEEKLY</strong><h3>UGX 3,000</h3><p style="color:#999;font-size:11px">7 Days</p><ul><li>All Movies + TV Series</li><li>HD - No Ads</li><li>2 Devices</li><li>Download 5 Movies</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('WEEKLY - UGX 3,000')">Choose Weekly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('WEEKLY - UGX 3,000')">Payment help</button></div>
+<div class="plan"><strong>MONTHLY</strong><h3>UGX 10,000</h3><p style="color:#999;font-size:11px">30 Days</p><ul><li>All Movies + Series + Trending</li><li>HD - No Ads</li><li>3 Devices</li><li>Unlimited Downloads</li></ul><button type="button" class="btn btn-red" style="width:100%;justify-content:center" onclick="choosePlan('MONTHLY - UGX 10,000')">Choose Monthly</button><button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px;border:1px solid #444;background:#ffffff12" onclick="choosePlan('MONTHLY - UGX 10,000')">Payment help</button></div>
 </div>
-<div class="pay-box"><div><h4>How to Pay - MTN MoMo or Airtel Money</h4><ol><li>Tap a pass and choose MTN or Airtel</li><li>Send the money, then paste the code from your SMS</li><li>Unlock with your voucher code</li></ol><p id="paidStatus" style="margin-top:10px;font-size:12px;color:#2ee66b"></p></div><div><h4>Need Help?</h4><p style="font-size:12px;color:#bbb;line-height:1.8">WhatsApp: <b style="color:#fff">+256 744 512 203</b><br>Email: info.mjstreams@gmail.com</p><a class="btn btn-red" style="margin-top:10px" href="https://wa.me/256744512203?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20to%20subscribe" target="_blank">Chat on WhatsApp</a></div></div></section></div>
+<div class="pay-box"><div><h4>How to Pay - MTN MoMo or Airtel Money</h4><ol><li>Dial <b>*185#</b> - Send Money</li><li>Send to: <code>+256 744 512 203</code> - M J STREAMS</li><li>Tap WhatsApp, send screenshot + your plan.</li></ol><p id="paidStatus" style="margin-top:10px;font-size:12px;color:#2ee66b"></p></div><div><h4>Need Help?</h4><p style="font-size:12px;color:#bbb;line-height:1.8">WhatsApp: <b style="color:#fff">+256 744 512 203</b><br>Email: info.mjstreams@gmail.com</p><a class="btn btn-red" style="margin-top:10px" href="https://wa.me/256744512203?text=Hi%20M%20J%20STREAMS%2C%20I%20want%20to%20subscribe" target="_blank">Chat on WhatsApp</a></div></div></section></div>
 
 <div id="page-account" class="page"><section class="account-wrap">
 <h2 id="accountHeading" style="font-size:24px">Welcome to M J STREAMS</h2><p style="color:#999;font-size:13px;margin-top:5px">Sign in to continue watching your movies.</p>
@@ -664,9 +664,9 @@ t.forEach(function(col,n){col.forEach(function(el,j){var x=u[(n*5+j%5)%u.length]
 <section class="admin-panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>My Series</h2><button type="button" class="btn btn-green" onclick="copyAdminMoviesCode()">COPY MOVIES + SERIES CODE FOR GITHUB</button></div><div id="adminSeriesList"></div></section><section class="admin-panel"><h2>Movie Preview</h2><div id="adminMoviePreview" class="admin-preview"><p style="color:#999;font-size:12px">Your added movie card and trailer preview will appear here.</p></div></section></main></div>
 
 <footer class="footer">
-<div><div style="display:flex;gap:12px;align-items:center"><img src="mj-icon.jpg"><div><b style="font-size:18px">M J <span style="color:#e50914">STREAMS</span></b><p style="color:#888;font-size:11px;margin-top:2px">Translated Movies<br>Watch. Enjoy. Subscribe.</p></div></div><p style="color:#888;font-size:11px;margin-top:14px;line-height:1.7">Premium Luganda translated movies and series + Non-Translated movies + Live TV.<br>Trailer free. Full movies with MTN MoMo or Airtel Money subscription.</p><p style="color:#2ee66b;font-size:11px;margin-top:10px;font-weight:700">MTN MoMo &amp; Airtel Money • UGX 1,500 / 3,000 / 10,000</p></div>
+<div><div style="display:flex;gap:12px;align-items:center"><img src="mj-icon.jpg"><div><b style="font-size:18px">M J <span style="color:#e50914">STREAMS</span></b><p style="color:#888;font-size:11px;margin-top:2px">Translated Movies<br>Watch. Enjoy. Subscribe.</p></div></div><p style="color:#888;font-size:11px;margin-top:14px;line-height:1.7">Premium Luganda translated movies and series + Non-Translated movies + Live TV.<br>Trailer free. Full movies with MTN MoMo or Airtel Money subscription.</p><p style="color:#2ee66b;font-size:11px;margin-top:10px;font-weight:700">MTN MoMo &amp; Airtel Money • UGX 1,000 / 3,000 / 10,000</p></div>
 <div class="footer-links"><h4>Browse</h4><button type="button" onclick="showPage('movies')">All Movies</button><button type="button" onclick="showPage('nontranslated')">Non Translated Movies</button><button type="button" onclick="showPage('series')">TV Series</button><button type="button" onclick="showPage('livetv')">Live TV Channels</button><button type="button" onclick="showPage('vjs')">Main VJs</button><button type="button" onclick="showPage('others')">Movies by other VJs</button><button type="button" onclick="showPage('genres')">Genres</button></div>
-<div class="footer-contact"><h4>Contact<span class="mj-plans-word"> &amp; Plans</span></h4><a href="https://wa.me/256744512203" target="_blank">WhatsApp: +256 744 512 203</a><a href="mailto:info.mjstreams@gmail.com">info.mjstreams@gmail.com</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Daily UGX 1,500 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Weekly UGX 3,500 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Monthly UGX 6,500 - Subscribe</a></div>
+<div class="footer-contact"><h4>Contact<span class="mj-plans-word"> &amp; Plans</span></h4><a href="https://wa.me/256744512203" target="_blank">WhatsApp: +256 744 512 203</a><a href="mailto:info.mjstreams@gmail.com">info.mjstreams@gmail.com</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Daily UGX 1,000 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Weekly UGX 3,000 - Subscribe</a><a href="/subscribe" onclick="event.preventDefault();showPage('subscribe')">Monthly UGX 10,000 - Subscribe</a></div>
 <p class="copy"><span>© <span id="year"></span> M J STREAMS. All rights reserved.</span><span>Uganda • Luganda Translated Entertainment</span></p>
 <div class="kei-sign">
 <span><small>Designed and developed by</small><b>Kei Technologies</b></span>
@@ -687,6 +687,36 @@ t.forEach(function(col,n){col.forEach(function(el,j){var x=u[(n*5+j%5)%u.length]
 <dialog class="dialog" id="movieDialog"><div class="dialog-head"><button type="button" class="close-x" onclick="document.getElementById('movieDialog').close()">X</button><div id="dialogHead"></div></div><div class="dialog-body" id="dialogContent"></div></dialog>
 <dialog class="player-dialog mj-player-dialog" id="playerDialog"><div class="player-shell mj-player-shell"><div class="mj-player-header"><div class="mj-player-brand"><img src="mj-icon.jpg" alt=""><span>M J <b>STREAMS</b></span></div><div class="mj-player-header-right"><span class="mj-player-mode" id="mjPlayerMode">NOW PLAYING</span><button type="button" class="mj-close-player" onclick="closePlayer()" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div><div id="playerContent" class="mj-player-content"></div></div></dialog>
 
+<dialog class="dialog mj-pay-dialog" id="paymentDialog">
+<div class="mj-pay-sheet">
+  <button type="button" class="mj-pay-close" onclick="document.getElementById('paymentDialog').close()" aria-label="Close">×</button>
+  <div class="mj-pay-head">
+    <span class="mj-pay-kicker">CHECKOUT</span>
+    <h2 id="paymentPlanLabel">Plan</h2>
+    <p class="mj-pay-sub">Choose how you want to pay. Activation after verification.</p>
+  </div>
+  <div class="mj-pay-methods" role="listbox" aria-label="Payment methods">
+    <button type="button" id="payMTN" class="mj-pay-card active" onclick="selectPaymentMethod('MTN MoMo')" role="option" aria-selected="true">
+      <span class="mj-pay-logo mtn">MTN</span>
+      <span class="mj-pay-meta"><b>MTN MoMo</b><small>Mobile Money</small></span>
+      <span class="mj-pay-check" aria-hidden="true">✓</span>
+    </button>
+    <button type="button" id="payAirtel" class="mj-pay-card" onclick="selectPaymentMethod('Airtel Money')" role="option" aria-selected="false">
+      <span class="mj-pay-logo airtel">Airtel</span>
+      <span class="mj-pay-meta"><b>Airtel Money</b><small>Mobile Money</small></span>
+      <span class="mj-pay-check" aria-hidden="true">✓</span>
+    </button>
+  </div>
+  <label class="form-label" for="paymentPhone">Mobile number</label>
+  <div class="mj-pay-phone">
+    <span>+256</span>
+    <input class="input" id="paymentPhone" inputmode="numeric" autocomplete="tel" placeholder="7XX XXX XXX" style="margin:0">
+  </div>
+  <button type="button" class="btn btn-green mj-pay-cta" onclick="submitPaymentRequest()">Pay Now</button>
+  <p id="paymentMessage" class="form-note"></p>
+  <p class="mj-pay-note">You will confirm payment with support. No automatic charge is made here.</p>
+</div>
+</dialog>
 <style id="mj-pay-css">
 .mj-pay-dialog{width:min(420px,96vw);border:0;padding:0;background:transparent;max-height:92vh}
 .mj-pay-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
@@ -1256,8 +1286,11 @@ async function submitAccount(e){e.preventDefault();const g=id=>document.getEleme
 function updateAccountUI(){let b=document.getElementById("signBtn");if(b){let signedIn=!!(currentUser&&String(currentUser.name||"").trim()&&String(currentUser.email||"").trim());b.setAttribute("aria-label",signedIn?"Open profile":"Sign in");b.setAttribute("title",signedIn?"Profile":"Sign in");if(signedIn){let photo=currentUser.profilePic||currentUser.photoURL||currentUser.avatar||"";let first=String(currentUser.name).trim().charAt(0).toUpperCase();b.innerHTML=photo?`<img class="account-avatar-image" src="${escapeHTML(photo)}" alt="Profile">`:`<span class="account-avatar-letter">${escapeHTML(first)}</span>`}else{b.innerHTML='<span class="account-signin-content"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.4 3.2-5.4 7.2-5.4s6.5 2 7.2 5.4"></path></svg><span>Sign In</span></span>'}}document.getElementById("profileName").textContent=currentUser?currentUser.name:"Guest";document.getElementById("profileEmail").textContent=currentUser?currentUser.email:"Sign in to manage your account";document.getElementById("profileAvatar").textContent=currentUser?currentUser.name.split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase():"MJ";document.getElementById("profilePlan").textContent=paidPlan||"No active plan";let expiry=localStorage.getItem("mj_expiry")||"—";document.getElementById("profileExpiry").textContent=expiry;document.getElementById("invoiceDate").textContent=localStorage.getItem("mj_invoice_date")||"—";document.getElementById("invoicePlan").textContent=localStorage.getItem("mj_invoice_plan")||"—";document.getElementById("invoiceAmount").textContent=localStorage.getItem("mj_invoice_amount")||"—";let hist=viewHistory.map(id=>movies.find(m=>m.id===id)).filter(Boolean);document.getElementById("historyGrid").innerHTML=hist.map((m,i)=>cardHTML(m,i)).join("");document.getElementById("historyEmpty").style.display=hist.length?"none":"block"}
 function logoutUser(){currentUser=null;localStorage.removeItem("mj_user");localStorage.removeItem("mj_name");updateAccountUI();showPage("home")}
 function shareCurrentMovie(){let m=movies.find(x=>x.id===currentMovieId);if(!m)return;let url=location.href.split("#")[0]+"#movie-"+m.id;if(navigator.share){navigator.share({title:m.title,text:"Watch "+m.title+" on M J STREAMS",url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast("Movie link copied"),()=>toast("Could not copy link"))}else{toast(url)}}
-function choosePlan(){showPage('subscribe')}
-function beginPayment(){showPage('subscribe')}
+let selectedPaymentMethod="MTN MoMo",selectedPlan="DAILY";
+function selectPaymentMethod(method){selectedPaymentMethod=method;var m=document.getElementById("payMTN"),a=document.getElementById("payAirtel");if(m){m.classList.toggle("active",method==="MTN MoMo");m.setAttribute("aria-selected",method==="MTN MoMo"?"true":"false")}if(a){a.classList.toggle("active",method==="Airtel Money");a.setAttribute("aria-selected",method==="Airtel Money"?"true":"false")}}
+function choosePlan(plan){let key=String(plan).toUpperCase().includes("WEEK")?"WEEKLY":String(plan).toUpperCase().includes("MONTH")?"MONTHLY":"DAILY";beginPayment(key)}
+function beginPayment(plan){selectedPlan=plan;let amount=mjPlanAmount(plan);let pretty=(String(plan||"").charAt(0)+String(plan||"").slice(1).toLowerCase());document.getElementById("paymentPlanLabel").textContent=pretty+" · UGX "+Number(amount).toLocaleString();document.getElementById("paymentPhone").value=currentUser&&currentUser.phone?currentUser.phone.replace(/^\+256/,""):"";document.getElementById("paymentMessage").textContent="";selectPaymentMethod("MTN MoMo");document.getElementById("paymentDialog").showModal()}
+function submitPaymentRequest(){let phone=document.getElementById("paymentPhone").value.replace(/\D/g,"");if(phone.startsWith("256"))phone=phone.slice(3);if(phone.length!==9){document.getElementById("paymentMessage").textContent="Enter a valid 9-digit Ugandan mobile number.";return}let amount=mjPlanAmount(selectedPlan);let msg=`Hello M J STREAMS. I want the ${selectedPlan} plan (UGX ${amount}). Payment method: ${selectedPaymentMethod}. Mobile number: +256${phone}. Please send official payment instructions and confirm after verification.`;window.open("https://wa.me/256744512203?text="+encodeURIComponent(msg),"_blank");document.getElementById("paymentMessage").textContent="Opened in WhatsApp. Activation after verification.";toast("Opening WhatsApp")}
 function toast(message,opts){opts=opts||{};var short=String(message||'').trim();
  // Keep messages short & professional
  var map={
@@ -1302,6 +1335,7 @@ function toast(message,opts){opts=opts||{};var short=String(message||'').trim();
  clearTimeout(window.mjToastTimer);
  window.mjToastTimer=setTimeout(function(){t.classList.remove('on')},2000);
 }
+function choosePlan(plan){window.open("https://wa.me/256744512203?text="+encodeURIComponent("Hi M J STREAMS, I want to subscribe: "+plan+" - I will pay with Airtel Money. Please activate me."),"_blank")}
 function markPaid(plan){toast("Subscriptions can only be activated after payment is verified by M J STREAMS support.")}
 
 /* RULE 1: ADMIN FUNCTIONS 100% UNTOUCHED */
@@ -2054,9 +2088,9 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
 (function(){
  const KEY='mj_plans_v1';
  const DEF={plans:[
-  {id:'DAILY',name:'Daily',price:1500,days:1,popular:false,features:['All Full Movies - 24 Hours','HD Quality','1 Device','Download 1 Movie']},
-  {id:'WEEKLY',name:'Weekly',price:3500,days:7,popular:true,features:['All Movies + TV Series','HD - No Ads','2 Devices','Download 5 Movies']},
-  {id:'MONTHLY',name:'Monthly',price:6500,days:30,popular:false,features:['All Movies + Series + Trending','HD - No Ads','3 Devices','Unlimited Downloads']}],
+  {id:'DAILY',name:'Daily',price:1000,days:1,popular:false,features:['All Full Movies - 24 Hours','HD Quality','1 Device','Download 1 Movie']},
+  {id:'WEEKLY',name:'Weekly',price:3000,days:7,popular:true,features:['All Movies + TV Series','HD - No Ads','2 Devices','Download 5 Movies']},
+  {id:'MONTHLY',name:'Monthly',price:10000,days:30,popular:false,features:['All Movies + Series + Trending','HD - No Ads','3 Devices','Unlimited Downloads']}],
   payDial:'*185#',payNumber:'+256 744 512 203',payName:'M J STREAMS',announceOn:false,announce:'',requestOn:true};
  const $=s=>document.querySelector(s);
  const esc=v=>typeof escapeHTML==='function'?escapeHTML(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2083,6 +2117,8 @@ if(document.getElementById('seriesDraftSeasons'))renderDraftSeasons();
   const bn=$('.plans-banner>div');
   if(bn)bn.innerHTML=`<h3>Unlimited Luganda movies from UGX ${fmt(cheap.price)} ${cheap.days===1?'a day':'for '+dur(cheap.days).toLowerCase()}</h3><p>${P.map(p=>esc(p.name)+' UGX '+fmt(p.price)).join(' • ')}. MTN MoMo or Airtel Money.</p>`;
   document.querySelectorAll('.footer-contact a[href="/subscribe"]').forEach((a,i)=>{if(P[i])a.textContent=P[i].name+' UGX '+fmt(P[i].price)+' - Subscribe'});
+  const ol=$('#page-subscribe .pay-box ol');
+  if(ol)ol.innerHTML=`<li>Dial <b>${esc(c.payDial)}</b> - Send Money</li><li>Send to: <code>${esc(c.payNumber)}</code> - ${esc(c.payName)}</li><li>Tap WhatsApp, send screenshot + your plan.</li>`;
   const hint=$('#mjMenuPlanHint');if(hint)hint.textContent='From UGX '+fmt(cheap.price)+' '+(cheap.days===1?'a day':'for '+dur(cheap.days).toLowerCase());
   const rq=$('#mjMenuRequest');if(rq)rq.classList.toggle('mj-off',!c.requestOn);
   const an=$('#mjAnnounce');
@@ -3498,7 +3534,7 @@ html.mj-client button[onclick*="deleteAdminMovie"],html.mj-client button[onclick
  function applyPay(S){
   var code=$('#page-subscribe .pay-box code'); if(!code)return;
   var parts=[]; if(S.mtn_number)parts.push('MTN '+S.mtn_number); if(S.airtel_number)parts.push('Airtel '+S.airtel_number);
-  
+  if(parts.length)code.textContent=parts.join(' / ');
  }
  function applyApp(S){
   var A=S.app_install; if(!A||typeof A!=='object')return;
@@ -4097,10 +4133,10 @@ html body .mjn-skel{flex:0 0 var(--mj-card-w);width:var(--mj-card-w);border-radi
  /* ---- Passes come from the admin (Passes & Pricing). These are only the defaults. ---- */
  var DEF_FEAT=['Watch all full movies','HD quality','Download movies'];
  var CFG={gate:true,plans:[
-  {id:'DAILY',name:'Daily',price:1500,days:1,enabled:true},
-  {id:'WEEKLY',name:'Weekly',price:3500,days:7,enabled:true},
-  {id:'MONTHLY',name:'1 Month',price:6500,days:30,popular:true,enabled:true},
-  {id:'MONTH2',name:'2 Months',price:12000,days:60,enabled:true}]};
+  {id:'DAILY',name:'Daily',price:1500,days:1,badge:'1 DAY',enabled:true,features:DEF_FEAT},
+  {id:'WEEKLY',name:'Weekly',price:5000,days:7,badge:'7 DAYS',enabled:true,features:DEF_FEAT},
+  {id:'TWO_WEEKS',name:'2 Weeks',price:10000,days:14,badge:'14 DAYS',enabled:true,features:DEF_FEAT},
+  {id:'MONTHLY',name:'Monthly',price:15000,days:30,badge:'30 DAYS',popular:true,enabled:true,features:DEF_FEAT}]};
  try{var c0=JSON.parse(localStorage.getItem('mjg_cfg')||'null');if(c0&&c0.plans)CFG=c0}catch(e){}
  function plansOn(){return (CFG.plans||[]).filter(function(p){return p&&p.enabled!==false})}
  function gateOn(){return CFG.gate!==false}
@@ -4176,28 +4212,28 @@ html body .mjn-skel{flex:0 0 var(--mj-card-w);width:var(--mj-card-w);border-radi
 
  /* ---------- ACTIVE PASS CHECK ----------
     Reads (1) existing paidPlan, (2) a local cache, (3) Supabase table "passes"
-    (columns: user_id uuid, expires_at timestamptz). */
+    (columns: user_id uuid, expires_at timestamptz). When Jjuma / MarzPay is connected,
+    just insert a row into "passes" after a successful payment, or call window.mjActivatePass(days). */
  function userEmail(){try{return String((session&&session.user&&session.user.email)||(currentUser&&currentUser.email)||'').trim().toLowerCase()}catch(e){return ''}}
  function readPass(){try{return JSON.parse(localStorage.getItem('mj_pass')||'null')}catch(e){return null}}
  function localActive(){
   try{if(typeof paidPlan!=='undefined'&&paidPlan)return true}catch(e){}
-  var o=readPass();return !!(o&&o.key===userEmail()&&o.exp>Date.now()&&Date.now()-(o.at||0)<6e5);
+  var o=readPass();return !!(o&&o.key===userEmail()&&o.exp>Date.now()&&Date.now()-(o.at||0)<216e5);
  }
  window.mjActivatePass=function(days,plan){try{localStorage.setItem('mj_pass',JSON.stringify({key:userEmail(),exp:Date.now()+days*864e5,plan:plan||'',at:Date.now()}))}catch(e){}};
  /* A pass is active when the admin's Subscribers list has a non-expired row with this person's email */
  function hasPass(){
   if(localActive())return Promise.resolve(true);
-  var c=client();if(!c||!userEmail())return Promise.resolve(false);
-  return c.rpc('mj_my_pass').then(function(r){var d=r&&r.data;if(!d||!d.active){if(d)localStorage.removeItem('mj_pass');return false}
-   window.mjActivatePass(d.seconds/86400,d.plan);return true}).catch(function(){return false});
+  var c=client(),em=userEmail();if(!c||!em)return Promise.resolve(false);
+  return c.from('subscribers').select('plan,status,expires_at').ilike('email',em).order('expires_at',{ascending:false}).limit(5).then(function(r){
+   var now=Date.now(),row=null;
+   ((r&&!r.error&&r.data)||[]).forEach(function(x){if(row)return;var st=String(x.status||'active').toLowerCase(),ex=x.expires_at?new Date(x.expires_at).getTime():null;if(st!=='expired'&&(ex===null||ex>now))row=x});
+   if(!row)return false;
+   var ex=row.expires_at?new Date(row.expires_at).getTime():now+30*864e5;
+   try{localStorage.setItem('mj_pass',JSON.stringify({key:em,exp:ex,plan:row.plan||'',at:now}))}catch(e){}
+   return true;
+  }).catch(function(){return false});
  }
- /* lock the pass when it ends */
- function checkExpiry(){var c=client();if(!c||!session)return;c.rpc('mj_my_pass').then(function(r){var d=r&&r.data;if(!d||d.active)return;
-  var had=readPass();localStorage.removeItem('mj_pass');
-  if(had&&gateOn()&&playerIsFull()&&!currentFree())showPage('home');
-  if(d.expired_at&&(had||localStorage.getItem('mj_exp_seen')!==d.expired_at)){localStorage.setItem('mj_exp_seen',d.expired_at);openMJModal('Pass ended','Your pass expired. Buy new one.',function(){openPlans()},'Buy Pass')}
- }).catch(function(){})}
- setTimeout(checkExpiry,4000);setInterval(checkExpiry,60000);
  function passLabel(id){var p=(CFG.plans||[]).filter(function(x){return x.id===String(id).toUpperCase()})[0];return p?p.name:(id||'Active pass')}
  function openPlans(){if(!isLoggedIn()){pending=null;wantPlans=true;viewSignIn();return}viewPass()}
  /* ---------- gate ---------- */
@@ -4290,7 +4326,11 @@ html body .mjn-skel{flex:0 0 var(--mj-card-w);width:var(--mj-card-w);border-radi
   plan:function(t){selPlan=t.getAttribute('data-id');card.querySelectorAll('.mjg-plan').forEach(function(b){b.classList.toggle('sel',b===t)});var p=(CFG.plans||[]).filter(function(x){return x.id===selPlan})[0];var b=card.querySelector('[data-a=pay]');if(b&&p)b.textContent='ACTIVATE NOW · '+fmt(p.price)+' UGX'},
   pay:function(){
    var p=(CFG.plans||[]).filter(function(x){return x.id===selPlan})[0];if(!p)return;
-   if(typeof window.mjPayHandler==='function')window.mjPayHandler(p);
+   /* Jjuma / MarzPay hook: define window.mjPayHandler(plan,user) later; it should call mjActivatePass(plan.days) when paid */
+   if(typeof window.mjPayHandler==='function'){window.mjPayHandler(p,currentUser||{});return}
+   var text='Hello M J STREAMS. I want the '+p.name+' pass ('+fmt(p.price)+' UGX). My account: '+((currentUser&&currentUser.email)||'')+'. Please send payment instructions.';
+   window.open('https://wa.me/256744512203?text='+encodeURIComponent(text),'_blank');
+   msg('Online payment is coming soon. Opened WhatsApp for now.',true);
   }
  };
  card.addEventListener('click',function(ev){var t=ev.target.closest('[data-a]');if(!t)return;var f=actions[t.getAttribute('data-a')];if(f){ev.preventDefault();f(t)}});
@@ -4419,55 +4459,91 @@ html body .mjn-skel{flex:0 0 var(--mj-card-w);width:var(--mj-card-w);border-radi
 })();
 </script>
 <script>
-/* ---------- VOUCHER SYSTEM: buy and unlock ---------- */
+/* ---------- PAWAPAY: refreshed Supabase session, UG phone normalization, live subscription unlock ---------- */
 (function(){
- var TYPE={1:'DAILY',7:'WEEKLY',30:'MONTHLY',60:'MONTH2'};
  function $(i){return document.getElementById(i)}
- function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
- async function rpc(n,a){var r=await window.sb.rpc(n,a);if(r.error)throw new Error('Could not connect. Check your internet and try again.');return r.data}
- function show(h){var c=$('mjgCard');c.className='mjg-card';c.innerHTML='<button type="button" class="mjg-x" aria-label="Close" data-a="close">×</button>'+h+'<div class="mjg-msg" id="mjvMsg"></div>'}
- function say(t){var m=$('mjvMsg');if(m)m.textContent=t}
- function btn(id,t){return '<button type="button" class="mjg-btn" style="margin-top:10px" id="'+id+'">'+t+'</button>'}
- function on(id,f){var b=$(id);if(b)b.onclick=async function(){b.disabled=true;say('');try{await f()}catch(x){say(x.message)}b.disabled=false}}
- function h(t){var x=5381;for(var i=0;i<t.length;i++)x=(x*33^t.charCodeAt(i))>>>0;return x.toString(36)}
- function device(){var d;try{d=localStorage.getItem('mj_dev')||(document.cookie.match(/mj_dev=([\w-]+)/)||[])[1]}catch(x){}
-  if(!d){var a=new Uint32Array(4);crypto.getRandomValues(a);d=Array.from(a).join('-')}
-  try{localStorage.setItem('mj_dev',d);document.cookie='mj_dev='+d+';max-age=63072000;path=/;SameSite=Lax'}catch(x){}
-  var n=navigator,c=document.createElement('canvas'),g=c.getContext('2d'),pic='';if(g){g.font='16px Arial';g.fillText('MJ Streams 😀',2,20);pic=c.toDataURL()}
-  return {p_dev:d,p_hw:h([n.userAgent,screen.width,screen.height,screen.colorDepth,devicePixelRatio,n.hardwareConcurrency,n.deviceMemory,Intl.DateTimeFormat().resolvedOptions().timeZone,pic].join('|'))}}
- function codeBox(v){return '<input type="text" id="mjvCode" placeholder="MJ-XXXX-XXXX" autocapitalize="characters" value="'+e(v||'')+'">'}
- async function redeem(code){
-  var k=typeof code==='string'?code:$('mjvCode').value,r=await rpc('mj_redeem',Object.assign({p_code:k},device()));
-  if(r.error)return say(r.error);
-  window.mjActivatePass(r.seconds/86400,r.plan);
-  var d=r.seconds/86400;
-  show('<h2>Your Code:</h2><p style="font-size:30px;font-weight:900;margin:14px 0;user-select:all">'+e(k.toUpperCase())+'</p><p class="mjg-sub">Your pass is ON for '+(d===1?'24 hours':d+' days')+'.</p>'+btn('mjvGo','Start watching'));
-  on('mjvGo',function(){$('mjgCard').querySelector('[data-a=close]').click();if(currentPage==='detail'&&currentMovieId!=null)openFullMovie(currentMovieId)});
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function say(t,ok){var m=$('mjnMsg');if(m){m.textContent=t||'';m.className='mjg-msg'+(ok?' ok':'')}}
+ function phone256(raw){
+  var d=String(raw||'').replace(/\D/g,'');
+  if(d.indexOf('256')===0)d=d.slice(3);
+  else if(d.indexOf('0')===0)d=d.slice(1);
+  return '256'+d;
  }
- async function got(code){show('<h2>Your Code:</h2><p style="font-size:30px;font-weight:900;margin:14px 0">'+e(code)+'</p>'+btn('mjvUse','Unlock with this Code'));on('mjvUse',function(){return redeem(code)});try{await redeem(code)}catch(x){say(x.message)}}
- function shrink(file){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var s=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.6))};i.onerror=function(){no(new Error('Choose a picture.'))};i.src=URL.createObjectURL(file)})}
- window.mjPayHandler=async function(plan){
-  var type=TYPE[plan.days],price=Number(plan.price).toLocaleString('en-US')+' UGX';
-  show('<h2>'+e(plan.name)+'</h2><p class="mjg-sub">Loading…</p>');
-  var info;try{info=await rpc('mj_info',device())}catch(x){return say(x.message)}
-  var mine=(info.mine||[]).filter(function(m){return m.plan===type})[0];
-  if(mine)return got(mine.code);
-  var have=function(){show('<h2>Enter your code</h2>'+codeBox()+btn('mjvUse','Unlock with this Code'));on('mjvUse',redeem)};
-  if(info.stop){show('<h2>'+e(info.stop)+'</h2>'+btn('mjvHave','I already have a code'));return on('mjvHave',have)}
-  if(!info.number||!info.name||!(info.stock||{})[type]){show('<h2>'+e(plan.name)+'</h2><p class="mjg-sub">Not on sale right now. Please contact support.</p>'+btn('mjvHave','I already have a code'));return on('mjvHave',have)}
-  show('<h2>How will you pay?</h2><p class="mjg-sub">'+e(plan.name)+' · '+price+'</p>'+btn('mjvMtn','I have MTN')+btn('mjvAir','I have Airtel')+'<div class="mjg-link"><a id="mjvHave">I already have a code</a></div>');
-  on('mjvHave',have);
-  function pay(net){
-   var to='<b>'+price+'</b> to <b style="user-select:all">'+e(info.number)+'</b><br>Name: <b>'+e(info.name)+'</b>';
-   show('<h2>Pay with '+net+'</h2><p class="mjg-sub">'+(net==='MTN'?'In your MTN App, tap Send to Other Network / Send to Airtel.<br>Send '+to+'<br>MTN will charge a small cross-network fee.':'Send '+to)+'</p>'
-    +'<div style="display:flex;gap:6px;text-align:center;font-size:12px;margin:12px 0">'+[['💸','1. Send money'],['✉️','2. You get an SMS with a CODE (Transaction ID)'],['📋','3. Copy it and paste it here']].map(function(s){return '<div style="flex:1;border:1px solid #2e2e3a;border-radius:10px;padding:8px"><div style="font-size:28px">'+s[0]+'</div>'+s[1]+'</div>'}).join('')+'</div>'
-     +'<input type="text" inputmode="tel" id="mjvPhone" placeholder="Your phone number (the one that paid)">'
-    +'<input type="text" id="mjvSms" placeholder="Paste CODE from SMS here">'+btn('mjvPaid','I Paid')
-    +'<label class="mjg-link" style="display:block;cursor:pointer">Don\'t know CODE? Upload screenshot of SMS<input type="file" id="mjvShot" accept="image/*" hidden></label>');
-   on('mjvPaid',async function(){var r=await rpc('mj_claim',Object.assign({p_plan:type,p_method:net,p_phone:$('mjvPhone').value,p_sms:$('mjvSms').value},device()));if(r.error)return say(r.error);got(r.code)});
-   $('mjvShot').onchange=async function(){try{say('Uploading…');var r=await rpc('mj_claim',Object.assign({p_plan:type,p_method:net,p_phone:$('mjvPhone').value,p_shot:await shrink(this.files[0])},device()));say(r.error||'Screenshot sent. We will check it. Come back later and tap this pass again to see your code.')}catch(x){say(x.message)}};
+ function phoneValid(p){return /^256[37]\d{8}$/.test(p)}
+ async function freshSession(){
+  var c=window.sb||window.supabaseClient;
+  if(!c||!c.auth)throw new Error('Supabase authentication is not ready.');
+  var r=await c.auth.getSession();
+  if(r.error)throw r.error;
+  var s=r.data&&r.data.session;
+  if(s&&(!s.access_token||(s.expires_at&&s.expires_at*1000<Date.now()+90000))){
+   var rr=await c.auth.refreshSession();
+   if(rr.error)throw rr.error;
+   s=rr.data&&rr.data.session;
   }
-  on('mjvMtn',function(){pay('MTN')});on('mjvAir',function(){pay('Airtel')});
+  if(!s||!s.access_token||!s.user||s.user.is_anonymous)throw new Error('Please sign in or create an account first.');
+  try{session=s;if(typeof setUser==='function')setUser(s.user)}catch(e){}
+  return {client:c,session:s};
+ }
+ window.mjPayHandler=function(plan,user){
+  var card=$('mjgCard');if(!card)return;
+  var saved='';try{saved=localStorage.getItem('mj_pay_phone')||''}catch(e){}
+  card.className='mjg-card mjg-payment-card';
+  card.innerHTML='<button type="button" class="mjg-x" aria-label="Close" data-a="close">×</button><h2>Enter Phone Number</h2><p class="mjg-sub mjg-pay-help">Enter your Mobile Money number starting with 0, for example 0781230949.</p><label class="mjg-phone-label" for="mjnPhone">Mobile Money Number</label><div class="mjg-phone-wrap"><span aria-hidden="true">☎</span><input id="mjnPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0781230949" value="'+esc(saved)+'"></div><div class="mjg-pay-actions"><button type="button" class="mjg-back" data-a="close">Cancel</button><button type="button" class="mjg-btn" id="mjnGo">PAY '+Number(plan.price).toLocaleString()+' UGX</button></div><div class="mjg-msg" id="mjnMsg"></div>';
+  var btn=$('mjnGo');
+  btn.onclick=async function(){
+   var raw=($('mjnPhone').value||'').trim(),phone=phone256(raw);
+   if(!phoneValid(phone)){say('Enter a valid Ugandan MTN or Airtel number, e.g. 0744512203.');return}
+   try{localStorage.setItem('mj_pay_phone',raw)}catch(e){}
+   btn.disabled=true;btn.textContent='CONNECTING…';say('Preparing secure payment…',true);
+   try{
+    var auth=await freshSession();
+    if(!auth)return;
+    var c=auth.client,s=auth.session;
+    var endpoint=String(c.supabaseUrl||'').replace(/\/$/,'')+'/functions/v1/smart-handler';
+    if(!c.supabaseUrl)throw new Error('Supabase project URL is not configured.');
+    var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token,'apikey':c.supabaseKey},body:JSON.stringify({phone:phone,plan:plan.id,amount:String(plan.price),user_id:s.user.id,access_token:s.access_token})});
+    var rawBody=await response.text(),j={};try{j=JSON.parse(rawBody)}catch(e){j={raw:rawBody}}
+    console.log('[MJ Streams PawaPay] HTTP',response.status,'response:',j);
+    if(!response.ok||j.ok===false||j.error)throw new Error(j.error||j.message||('Payment request failed (HTTP '+response.status+').'));
+    var data=j.data||j;
+    if(data.status==='REJECTED')throw new Error((data.rejectionReason&&data.rejectionReason.rejectionMessage)||data.message||'PawaPay could not accept this payment. Check the number and try again.');
+    var depositId=j.depositId||data.depositId;
+    if(!depositId)throw new Error('PawaPay did not return a deposit ID. Please try again.');
+    card.className='mjg-card mjg-wait-card';
+    card.innerHTML='<div class="mjg-spinner"></div><h2>Waiting for PIN confirmation</h2><p class="mjg-sub">Sending payment request to '+esc(raw)+'...</p><p class="mjg-wait-note">Enter your Mobile Money PIN and keep the app open while we confirm the payment.</p><div class="mjg-msg ok" id="mjnMsg">Waiting for your approval…</div><button type="button" class="mjg-back" data-a="close">Close</button>';
+    var tries=0,finished=false;
+    async function poll(){
+     if(finished)return;tries++;
+     try{
+      var result=await c.from('subscriptions').select('id,status,expires_at,plan_name,plan_id').eq('deposit_id',depositId).eq('user_id',s.user.id).maybeSingle();
+      if(result.error)console.warn('[MJ Streams subscription status]',result.error);
+      var row=result.data;
+      if(row&&String(row.status).toUpperCase()==='COMPLETED'){
+       finished=true;
+       var days=Number(plan.days)||1;
+       try{window.mjActivatePass(days,plan.id)}catch(e){console.error(e)}
+       try{if(typeof window.refreshMembership==='function')window.refreshMembership()}catch(e){}
+       card.className='mjg-card';card.innerHTML='<div class="mjg-premium-icon"><span>✓</span></div><h2>Payment received</h2><p class="mjg-sub">Your '+esc(plan.name)+' subscription is active. Enjoy MJ Streams Premium.</p><button type="button" class="mjg-btn" id="mjgStartWatching">START WATCHING</button>';
+       $('mjgStartWatching').onclick=function(){var f=pending;pending=null;close();if(f)f();else{try{if(typeof currentMovieId!=='undefined'&&currentMovieId!==null)openMovie(currentMovieId)}catch(e){}}};
+       return;
+      }
+      if(row&&['FAILED','EXPIRED','CANCELLED'].indexOf(String(row.status).toUpperCase())>=0){
+       finished=true;card.className='mjg-card';card.innerHTML='<h2>Payment not completed</h2><p class="mjg-sub">The Mobile Money payment was not completed. You can try again.</p><button type="button" class="mjg-btn" id="mjgRetryPay">TRY AGAIN</button>';
+       $('mjgRetryPay').onclick=function(){window.mjPayHandler(plan,user)};return;
+      }
+     }catch(e){console.warn('[MJ Streams payment polling]',e)}
+     if(tries>=90){var m=$('mjnMsg');if(m)m.textContent='Payment is still processing. Keep the app open; you can return later to check your subscription.';return}
+     setTimeout(poll,4000);
+    }
+    poll();
+   }catch(e){
+    console.error('[MJ Streams PawaPay] Full payment error:',e);
+    btn.disabled=false;btn.textContent='PAY '+Number(plan.price).toLocaleString()+' UGX';
+    say(e&&e.message?e.message:'Payment could not be started. Please try again.');
+   }
+  };
  };
 })();
 </script>
