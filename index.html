@@ -5063,6 +5063,19 @@ html body #page-detail .luga-credit-item b{display:block;margin-top:5px;font-siz
   check();setInterval(check,20000);
 })();
 </script>
+<style id="mj-sticky-player">
+/* Keep the player pinned under the top bar while the details scroll */
+html body #page-detail #detailTrailerPlayer:not(.mjn-fs){position:sticky!important;top:var(--mj-top,60px);z-index:90;flex-shrink:0;background:#000}
+@media (orientation:landscape) and (max-height:520px){html body #page-detail #detailTrailerPlayer:not(.mjn-fs){position:relative!important;top:auto}}
+</style>
+<script>
+(function(){
+  var bar=document.querySelector('.topbar');if(!bar)return;
+  function set(){document.documentElement.style.setProperty('--mj-top',bar.offsetHeight+'px')}
+  set();addEventListener('resize',set);
+  if(window.ResizeObserver)new ResizeObserver(set).observe(bar);
+})();
+</script>
 </body>
 
 </html>
