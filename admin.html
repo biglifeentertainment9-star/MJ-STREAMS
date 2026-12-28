@@ -436,7 +436,7 @@ function paintList(kind){
     '<div class="row" data-id="' + esc(r.id) + '"><div class="th" style="background-image:url(\'' + esc(r.poster_url || "") + '\')"></div>' +
     '<div class="rinfo"><b>' + esc(r.title) + '</b><small>' + [r.category, r.year, r.vj_name].filter(Boolean).map(esc).join(" - ") + '</small>' +
     '<div class="tags">' +
-      '<span class="tag btnlike ' + (r.free ? "g" : "y") + '" data-a="free">' + (r.free ? "FREE" : "PAID") + '</span>' +
+      '<span class="tag btnlike ' + (r.free ? "g" : "y") + '" data-a="free">' + (r.free ? "FREE" : "PREMIUM") + '</span>' +
       '<span class="tag btnlike ' + (r.show_in_featured ? "y" : "") + '" data-a="feat">' + (r.show_in_featured ? "Featured" : "Not featured") + '</span>' +
       (kind === "series" ? '<span class="tag">' + esc(r.series_status || "Ongoing") + ' - ' + ((Array.isArray(r.seasons) ? r.seasons.length : 0)) + ' season(s), ' + (r.seasons || []).reduce((n, s) => n + (s.episodes || []).length, 0) + ' episode(s)</span>' : '') +
     '</div></div>' +
@@ -642,7 +642,7 @@ function openItemForm(kind, item, preset){
     (isS ? "" : '<label class="lb">Download URL</label><input class="inp" name="download_url" value="' + esc(it.download_url || "") + '">') +
     '<label class="lb">Trailer URL</label><input class="inp" name="trailer_url" value="' + esc(it.trailer_url || "") + '">' +
     '<datalist id="dlc">' + cats.map(c => '<option value="' + esc(c) + '">').join("") + '</datalist><datalist id="dlv">' + vjs.map(c => '<option value="' + esc(c) + '">').join("") + '</datalist>' +
-    '<div class="chk"><label><input type="checkbox" name="free"' + (it.free ? " checked" : "") + '>Free</label>' +
+    '<div class="chk"><label><input type="checkbox" name="free"' + (it.free ? " checked" : "") + '>Free (leave unticked for PREMIUM)</label>' +
     (isS ? "" : '<label><input type="checkbox" name="is_new"' + (item ? (it.is_new ? " checked" : "") : " checked") + '>New</label>') +
     '<label><input type="checkbox" name="show_in_featured"' + (it.show_in_featured ? " checked" : "") + '>Featured</label></div>' +
     (isS ? '<h3 style="margin-top:20px">Seasons &amp; episodes</h3><div id="seaBox"></div><button type="button" id="addSea" class="btn sm" style="margin-top:12px">' + ico("plus") + 'Add season</button>' : "") +
@@ -1681,7 +1681,12 @@ async function maintBox(){
   $("page").insertAdjacentHTML("afterbegin", '<div class="box"><h3>Updating screen</h3><p style="color:var(--mute)">Visitors are ' + (on ? "seeing the updating screen now." : "seeing your normal site.") + '</p><button class="btn pri" id="mtBtn">' + (on ? "Turn off" : "Turn on") + '</button></div>');
   $("mtBtn").onclick = async () => { try { await putSet("maintenance", { on: !on }); toast("Saved"); go("settings"); } catch(e){ toast(errText(e), true); } };
 }
-const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); } };
+async function lockBox(){
+  const on = String(JSON.stringify(await getSet("client_lock"))).includes("true");
+  $("page").insertAdjacentHTML("afterbegin", '<div class="box"><h3>Client admin on main site</h3><p style="color:var(--mute)">' + (on ? "LOCKED. It will not open." : "Open for viewing only.") + '</p><button class="btn pri" id="lkBtn">' + (on ? "Unlock" : "Lock") + '</button></div>');
+  $("lkBtn").onclick = async () => { try { await putSet("client_lock", { on: !on }); toast("Saved"); go("settings"); } catch(e){ toast(errText(e), true); } };
+}
+const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
 
 /* ---------- start ---------- */
 modalInit();
