@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.web.mjstreams.twa",
+        "sha256_cert_fingerprints": ["FE:91:D4:83:2F:E3:35:5F:BE:08:1E:BC:9A:7F:A6:56:C6:49:2F:35:0F:AA:BD:4D:56:7A:5E:B5:77:DB:B0:4C"]
+      }
+    }]
