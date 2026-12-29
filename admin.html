@@ -279,7 +279,7 @@ $("logout").onclick = async () => { try { await supabase.auth.signOut(); } catch
 /* ---------- navigation ---------- */
 const PAGES = [
   ["dashboard","Dashboard","dash"],["stats","Most Watched","star"],["activity","Who Watched","users"],["reports","Problem Reports","bell"],["movies","Movies","film"],["series","Series","tv"],["live","Live TV","live"],["converter","Link Converter","edit"],
-  ["notifications","Notifications","bell"],["pushpeople","Who Gets Alerts","users"],["subscribers","Subscribers","users"],["accounts","Accounts","users"],["passes","Passes & Pricing","gear"],["clientaccess","Client Panel","users"],
+  ["notifications","Notifications","bell"],["pushpeople","Who Gets Alerts","users"],["welcomes","Welcome Messages","bell"],["subscribers","Subscribers","users"],["accounts","Accounts","users"],["passes","Passes & Pricing","gear"],["clientaccess","Client Panel","users"],
   ["controls","Site Controls","gear"],["design","Site Design","brush"],["content","Site Content","edit"],["settings","Settings","gear"]
 ];
 let cur = "dashboard";
@@ -1031,6 +1031,20 @@ async function pushPeoplePage(){
   paint();
 }
 
+/* ---------- WELCOME MESSAGES ---------- */
+async function welcomesPage(){
+  let rows = [];
+  for (let from = 0; ; from += 1000) {
+    const r = await supabase.rpc("mj_welcome_list").range(from, from + 999);
+    if (r.error) throw r.error;
+    rows = rows.concat(r.data || []);
+    if ((r.data || []).length < 1000) break;
+  }
+  if (cur !== "welcomes") return;
+  $("page").innerHTML = '<div class="stats"><div class="stat"><small>Messages sent</small><b>' + rows.length + '</b></div><div class="stat"><small>Read</small><b>' + rows.filter(x => x.seen_at).length + '</b></div></div><div class="list">' +
+    (rows.length ? rows.map(x => '<div class="row"><div class="rinfo"><b style="white-space:normal">' + esc(x.name || x.email || "Member") + '</b><small>' + esc(x.email || "") + '</small><small style="white-space:normal">' + esc(x.message) + '</small><div class="tags"><span class="tag">' + esc(fmtDate(x.created_at)) + '</span><span class="tag">' + (x.seen_at ? "Read" : "Not read yet") + '</span></div></div></div>').join("") : '<div class="empty">No welcome messages yet.</div>') + '</div>';
+}
+
 /* ---------- SUBSCRIBERS ---------- */
 const PLAN_DAYS = { DAILY: 1, WEEKLY: 7, MONTHLY: 30 };
 DATA.subs = [];
@@ -1753,7 +1767,7 @@ async function lockBox(){
   $("page").insertAdjacentHTML("afterbegin", '<div class="box"><h3>Client admin on main site</h3><p style="color:var(--mute)">' + (on ? "LOCKED. It will not open." : "Open for viewing only.") + '</p><button class="btn pri" id="lkBtn">' + (on ? "Unlock" : "Lock") + '</button></div>');
   $("lkBtn").onclick = async () => { try { await putSet("client_lock", { on: !on }); toast("Saved"); go("settings"); } catch(e){ toast(errText(e), true); } };
 }
-const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, pushpeople: pushPeoplePage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
+const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, pushpeople: pushPeoplePage, welcomes: welcomesPage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
 
 /* ---------- start ---------- */
 modalInit();

@@ -5095,6 +5095,26 @@ html body #page-detail #detailTrailerPlayer:not(.mjn-fs){position:sticky!importa
   if(window.ResizeObserver)new ResizeObserver(set).observe(bar);
 })();
 </script>
+<script>
+/* Welcome message for new members */
+window.addEventListener('load',function(){
+ var c=window.sb;if(!c||!c.auth)return;
+ c.auth.onAuthStateChange(function(ev,s){
+  if((ev!=='SIGNED_IN'&&ev!=='INITIAL_SESSION')||!s||!s.user||s.user.is_anonymous)return;
+  setTimeout(function(){
+   c.rpc('mj_my_welcome').then(function(r){
+    if(r.error||!r.data||document.getElementById('mjWelcome'))return;
+    var d=document.createElement('div');d.id='mjWelcome';
+    d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px';
+    d.innerHTML='<div style="background:#15151d;border:1px solid #333;border-radius:16px;padding:22px;max-width:340px;text-align:center;color:#fff"><h2 style="margin:0 0 10px">Welcome to MJ Streams</h2><p style="color:#bbb;line-height:1.5"></p><button type="button" class="btn btn-red">Continue</button></div>';
+    d.querySelector('p').textContent=r.data;
+    d.querySelector('button').onclick=function(){d.remove();c.rpc('mj_welcome_seen').then(function(){})};
+    document.body.appendChild(d);
+   });
+  },800);
+ });
+});
+</script>
 </body>
 
 </html>
