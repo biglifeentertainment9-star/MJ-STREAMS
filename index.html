@@ -4558,6 +4558,10 @@ html body .mjn-skel{flex:0 0 var(--mj-card-w);width:var(--mj-card-w);border-radi
  window.mjPushEnable=async function(silent){
   function say(m){if(!silent&&typeof toast==='function')toast(m)}
   if(!ok()){say('Notifications are not supported here. On iPhone, add the site to your Home Screen first.');return}
+  if(!(window.mjSignedIn&&window.mjSignedIn())){
+   if(!silent){try{sessionStorage.setItem('mj_alert_after','1')}catch(e){}say('Create an account or sign in first to get alerts.');openCreateAccount()}
+   return
+  }
   try{
    var perm=Notification.permission;
    if(perm==='default'&&!silent)perm=await Notification.requestPermission();
@@ -4567,22 +4571,37 @@ html body .mjn-skel{flex:0 0 var(--mj-card-w);width:var(--mj-card-w);border-radi
    if(sub&&new Uint8Array(sub.options.applicationServerKey||[]).join()!==key.join()){await sub.unsubscribe();sub=null}
    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
    var j=sub.toJSON();
-   var r=await window.sb.from('push_subscriptions').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth});
+   var ua=navigator.userAgent,os=/iphone|ipad|ipod/i.test(ua)?'iPhone/iPad':/android/i.test(ua)?'Android':/windows/i.test(ua)?'Windows':/mac/i.test(ua)?'Mac':'Other',br=/edg/i.test(ua)?'Edge':/opr|opera/i.test(ua)?'Opera':/samsungbrowser/i.test(ua)?'Samsung Internet':/firefox|fxios/i.test(ua)?'Firefox':/chrome|crios/i.test(ua)?'Chrome':'Safari';
+   var r=await window.sb.rpc('mj_save_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_device:os+' · '+br});
    if(r.error&&r.error.code!=='23505')throw r.error;
    say('Notifications are on.');
   }catch(e){console.error('[MJ Streams push]',e);say('Could not turn on notifications. Please try again.')}
  };
- window.addEventListener('load',function(){setTimeout(function(){
-  if(!ok())return;
-  if(Notification.permission==='granted'){mjPushEnable(true);return}
-  if(Notification.permission!=='default'||Date.now()-(+localStorage.getItem('mj_alert_later')||0)<7*864e5)return;
+ function ask(){
+  if(document.getElementById('mjAlertAsk'))return;
   var d=document.createElement('div');d.id='mjAlertAsk';
   d.innerHTML='<span style="flex:1">Get an alert when new movies arrive</span><button type="button" style="color:#aaa">Later</button><button type="button" class="btn btn-red">Allow</button>';
-  var b=d.querySelectorAll('button');
-  b[0].onclick=function(){localStorage.setItem('mj_alert_later',Date.now());d.remove()};
-  b[1].onclick=function(){d.remove();mjPushEnable()};
+  var x=d.querySelectorAll('button');
+  x[0].onclick=function(){localStorage.setItem('mj_alert_later',Date.now());d.remove()};
+  x[1].onclick=function(){d.remove();window.mjPushEnable()};
   document.body.appendChild(d);
- },8000)});
+ }
+ window.addEventListener('load',function(){
+  if(window.sb)window.sb.auth.onAuthStateChange(function(ev){
+   if(ev!=='SIGNED_IN'||!ok())return;
+   setTimeout(function(){
+    if(Notification.permission==='granted'){window.mjPushEnable(true);return}
+    var after;try{after=sessionStorage.getItem('mj_alert_after');sessionStorage.removeItem('mj_alert_after')}catch(e){}
+    if(after&&Notification.permission==='default')ask();
+   },500);
+  });
+  setTimeout(function(){
+   if(!ok())return;
+   if(Notification.permission==='granted'){window.mjPushEnable(true);return}
+   if(Notification.permission!=='default'||Date.now()-(+localStorage.getItem('mj_alert_later')||0)<7*864e5)return;
+   ask();
+  },8000);
+ });
 })();
 </script>
 <script>

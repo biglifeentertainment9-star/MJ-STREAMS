@@ -279,7 +279,7 @@ $("logout").onclick = async () => { try { await supabase.auth.signOut(); } catch
 /* ---------- navigation ---------- */
 const PAGES = [
   ["dashboard","Dashboard","dash"],["stats","Most Watched","star"],["activity","Who Watched","users"],["reports","Problem Reports","bell"],["movies","Movies","film"],["series","Series","tv"],["live","Live TV","live"],["converter","Link Converter","edit"],
-  ["notifications","Notifications","bell"],["subscribers","Subscribers","users"],["accounts","Accounts","users"],["passes","Passes & Pricing","gear"],["clientaccess","Client Panel","users"],
+  ["notifications","Notifications","bell"],["pushpeople","Who Gets Alerts","users"],["subscribers","Subscribers","users"],["accounts","Accounts","users"],["passes","Passes & Pricing","gear"],["clientaccess","Client Panel","users"],
   ["controls","Site Controls","gear"],["design","Site Design","brush"],["content","Site Content","edit"],["settings","Settings","gear"]
 ];
 let cur = "dashboard";
@@ -963,6 +963,73 @@ function paintNotifs(){
     : '<div class="empty">No notifications yet.</div>';
 }
 function fmtDate(v){ if (!v) return "-"; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleDateString(undefined, { day: "2-digit", month: "short", year: "numeric" }); }
+
+/* ---------- WHO GETS ALERTS ---------- */
+const PUSH_SQL = `alter table public.push_subscriptions add column if not exists user_id uuid;
+alter table public.push_subscriptions add column if not exists device text;
+alter table public.push_subscriptions add column if not exists created_at timestamptz;
+alter table public.push_subscriptions alter column created_at set default now();
+alter table public.push_subscriptions add column if not exists last_seen timestamptz;
+
+create or replace function public.mj_save_push(p_endpoint text, p_p256dh text, p_auth text, p_device text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or coalesce((auth.jwt()->>'is_anonymous')::boolean, false) then raise exception 'Sign in first'; end if;
+  update public.push_subscriptions set p256dh = p_p256dh, auth = p_auth, device = left(p_device, 60),
+    user_id = coalesce(auth.uid(), user_id), last_seen = now() where endpoint = p_endpoint;
+  if not found then
+    insert into public.push_subscriptions (endpoint, p256dh, auth, device, user_id, last_seen)
+    values (p_endpoint, p_p256dh, p_auth, left(p_device, 60), auth.uid(), now());
+  end if;
+exception when unique_violation then null;
+end; $$;
+revoke all on function public.mj_save_push(text, text, text, text) from public, anon;
+grant execute on function public.mj_save_push(text, text, text, text) to authenticated;
+revoke insert, update on public.push_subscriptions from anon, authenticated;
+
+create or replace function public.mj_push_people()
+returns table (name text, email text, phone text, device text, created_at timestamptz, last_seen timestamptz)
+language plpgsql security definer set search_path = public as $$
+begin
+  if public.mj_role() is distinct from 'owner' then raise exception 'Owner only'; end if;
+  return query
+  select coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name'), u.email::text,
+    u.raw_user_meta_data->>'phone', p.device, p.created_at, p.last_seen
+  from public.push_subscriptions p left join auth.users u on u.id = p.user_id
+  order by p.created_at desc nulls last;
+end; $$;
+revoke all on function public.mj_push_people() from public, anon;
+grant execute on function public.mj_push_people() to authenticated;
+notify pgrst, 'reload schema';`;
+async function pushPeoplePage(){
+  let rows = [], error = null;
+  for (let from = 0; ; from += 1000) {
+    const r = await supabase.rpc("mj_push_people").range(from, from + 999);
+    if (r.error) { error = r.error; break; }
+    rows = rows.concat(r.data || []);
+    if ((r.data || []).length < 1000) break;
+  }
+  if (cur !== "pushpeople") return;
+  if (error) {
+    $("page").innerHTML = '<div class="box hl"><h3>Turn on this list</h3><p style="color:var(--mute);margin-bottom:8px">In Supabase, open <b>SQL Editor</b>, paste this, tap <b>Run</b>, then open this page again.</p><p style="color:var(--bad);margin-bottom:8px">' + esc(errText(error)) + '</p><textarea class="inp" id="ppSql" rows="8" readonly style="font-family:monospace;font-size:11px">' + esc(PUSH_SQL) + '</textarea><button class="btn pri full" id="ppCopy" style="margin-top:8px">Copy SQL</button></div>';
+    $("ppCopy").onclick = () => { $("ppSql").select(); try { navigator.clipboard.writeText(PUSH_SQL); } catch (x) { document.execCommand("copy"); } toast("SQL copied"); };
+    return;
+  }
+  const known = rows.filter(x => x.email).length;
+  $("page").innerHTML = '<div class="stats"><div class="stat"><small>Devices with alerts</small><b>' + rows.length + '</b></div><div class="stat"><small>With an account</small><b>' + known + '</b></div><div class="stat"><small>Guests / unknown</small><b>' + (rows.length - known) + '</b></div></div><div class="bar"><input id="ppq" class="inp" placeholder="Search name, email, phone or device..."><button class="btn sm" id="ppRe">Refresh</button></div><div id="pplst" class="list"></div>';
+  const paint = () => {
+    const q = $("ppq").value.trim().toLowerCase();
+    const list = rows.filter(x => [x.name, x.email, x.phone, x.device].join(" ").toLowerCase().includes(q));
+    $("pplst").innerHTML = list.length ? list.map(x =>
+      '<div class="row"><div class="rinfo"><b style="white-space:normal">' + esc(x.name || x.email || "Guest") + '</b><small>' + esc([x.email, x.phone].filter(Boolean).join(" · ") || "Not signed in") + '</small>' +
+      '<div class="tags"><span class="tag">' + esc(x.device || "Unknown device") + '</span><span class="tag">Joined: ' + esc(x.created_at ? fmtDate(x.created_at) : "before tracking") + '</span>' +
+      (x.last_seen ? '<span class="tag">Last seen: ' + esc(fmtDate(x.last_seen)) + '</span>' : '') + '</div></div></div>').join("")
+      : '<div class="empty">' + (rows.length ? "No match." : "Nobody has turned on alerts yet.") + '</div>';
+  };
+  $("ppq").oninput = paint;
+  $("ppRe").onclick = () => go("pushpeople");
+  paint();
+}
 
 /* ---------- SUBSCRIBERS ---------- */
 const PLAN_DAYS = { DAILY: 1, WEEKLY: 7, MONTHLY: 30 };
@@ -1686,7 +1753,7 @@ async function lockBox(){
   $("page").insertAdjacentHTML("afterbegin", '<div class="box"><h3>Client admin on main site</h3><p style="color:var(--mute)">' + (on ? "LOCKED. It will not open." : "Open for viewing only.") + '</p><button class="btn pri" id="lkBtn">' + (on ? "Unlock" : "Lock") + '</button></div>');
   $("lkBtn").onclick = async () => { try { await putSet("client_lock", { on: !on }); toast("Saved"); go("settings"); } catch(e){ toast(errText(e), true); } };
 }
-const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
+const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, pushpeople: pushPeoplePage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
 
 /* ---------- start ---------- */
 modalInit();
