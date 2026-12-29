@@ -5133,6 +5133,60 @@ window.addEventListener('load',function(){
  });
 });
 </script>
+<script>
+/* Pass expiry reminder + resume where you stopped */
+window.addEventListener('load',function(){
+ var c=window.sb;if(!c||!c.auth)return;
+ var user=null,saved={},last=0;
+ function remind(){
+  if(!user||!user.email||document.getElementById('mjRenew'))return;
+  if(document.getElementById('mjWelcome'))return;
+  var day=new Date().toDateString(),k='mj_renew_'+user.id;
+  try{if(localStorage.getItem(k)===day)return}catch(e){}
+  Promise.all([
+   c.from('subscribers').select('expires_at,status').ilike('email',user.email.replace(/[\\%_]/g,'\\$&')).order('expires_at',{ascending:false}).limit(5),
+   c.from('subscriptions').select('expires_at,status').eq('user_id',user.id).order('expires_at',{ascending:false}).limit(5)
+  ]).then(function(res){
+   var end=0;res.forEach(function(r){(r.data||[]).forEach(function(x){if(/active|paid|success|complete/i.test(x.status||''))end=Math.max(end,Date.parse(x.expires_at)||0)})});
+   var left=end-Date.now();if(left<=0||left>3*864e5)return;
+   var n=Math.ceil(left/864e5),d=document.createElement('div');d.id='mjRenew';
+   d.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:99999;max-width:420px;margin:auto;padding:16px;border-radius:18px;background:#15151d;border:1px solid #e5091466;box-shadow:0 16px 40px #000c;color:#fff';
+   d.innerHTML='<b style="font-size:15px"></b><p style="color:#aaa;font-size:12.5px;margin:6px 0 12px">Renew now so your movies don’t stop.</p><button type="button" class="btn btn-red">Renew pass</button> <button type="button" style="color:#aaa;margin-left:12px">Later</button>';
+   d.querySelector('b').textContent=n<=1?'Your pass ends within 24 hours':'Your pass ends in '+n+' days';
+   var b=d.querySelectorAll('button');
+   b[0].onclick=function(){d.remove();showPage('subscribe')};b[1].onclick=function(){d.remove()};
+   document.body.appendChild(d);
+   try{localStorage.setItem(k,day)}catch(e){}
+  });
+ }
+ c.auth.onAuthStateChange(function(ev,s){
+  var u=s&&s.user&&!s.user.is_anonymous?s.user:null;
+  if(!u){user=null;saved={};return}
+  if(user&&user.id===u.id)return;
+  user=u;saved={};
+  setTimeout(function(){
+   c.from('watch_progress').select('item_key,seconds').order('updated_at',{ascending:false}).limit(500).then(function(r){(r.data||[]).forEach(function(x){saved[x.item_key]=x.seconds})});
+  },0);
+  setTimeout(remind,5000);
+ });
+ function info(v){
+  if(!user||!v||v.id!=='mjMovieVideo'||!isFinite(v.duration)||v.duration<600)return null;
+  return (v.getAttribute('aria-label')||'').slice(0,150)+'|'+Math.round(v.duration/10);
+ }
+ function save(v){
+  var k=info(v);if(!k||v.currentTime<60)return;
+  var t=v.currentTime>v.duration-120?0:Math.floor(v.currentTime);
+  saved[k]=t;last=Date.now();
+  c.from('watch_progress').upsert({user_id:user.id,item_key:k,seconds:t,updated_at:new Date().toISOString()},{onConflict:'user_id,item_key'}).then(function(){});
+ }
+ document.addEventListener('timeupdate',function(e){if(Date.now()-last>15000&&!e.target.paused)save(e.target)},true);
+ document.addEventListener('pause',function(e){save(e.target)},true);
+ document.addEventListener('playing',function(e){
+  var v=e.target,k=info(v);if(!k||v._mjResumed===k)return;v._mjResumed=k;
+  if(saved[k]>60&&v.currentTime<30){v.currentTime=saved[k];if(typeof toast==='function')toast('Resumed where you stopped')}
+ },true);
+});
+</script>
 </body>
 
 </html>

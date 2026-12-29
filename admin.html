@@ -279,7 +279,7 @@ $("logout").onclick = async () => { try { await supabase.auth.signOut(); } catch
 /* ---------- navigation ---------- */
 const PAGES = [
   ["dashboard","Dashboard","dash"],["stats","Most Watched","star"],["activity","Who Watched","users"],["reports","Problem Reports","bell"],["movies","Movies","film"],["series","Series","tv"],["live","Live TV","live"],["converter","Link Converter","edit"],
-  ["notifications","Notifications","bell"],["pushpeople","Who Gets Alerts","users"],["welcomes","Welcome Messages","bell"],["subscribers","Subscribers","users"],["accounts","Accounts","users"],["passes","Passes & Pricing","gear"],["clientaccess","Client Panel","users"],
+  ["notifications","Notifications","bell"],["pushpeople","Who Gets Alerts","users"],["welcomes","Welcome Messages","bell"],["money","Money","dash"],["subscribers","Subscribers","users"],["accounts","Accounts","users"],["passes","Passes & Pricing","gear"],["clientaccess","Client Panel","users"],
   ["controls","Site Controls","gear"],["design","Site Design","brush"],["content","Site Content","edit"],["settings","Settings","gear"]
 ];
 let cur = "dashboard";
@@ -670,6 +670,7 @@ function openItemForm(kind, item, preset){
     u.addEventListener("input", () => { if (!t.value) { t.value = fileName(u.value.trim()); check(); } });
   }
   let warned = "";
+  if (!item) $("ferr").insertAdjacentHTML("beforebegin", '<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="fAlert" checked> Send an alert to members about this new title</label>');
   $("fNo").onclick = closeModal;
   form.onsubmit = async e => {
     e.preventDefault();
@@ -691,7 +692,9 @@ function openItemForm(kind, item, preset){
       if (r.error) throw r.error;
       if (item) await removeFiles([item.poster_url !== row.poster_url ? item.poster_url : null, item.backdrop_url !== row.backdrop_url ? item.backdrop_url : null]);
       const i = DATA[kind].findIndex(x => x.id === r.data.id); if (i >= 0) DATA[kind][i] = r.data; else DATA[kind].unshift(r.data);
+      const alertThem = !item && $("fAlert") && $("fAlert").checked;
       paintList($("lst").dataset.kind); closeModal(); toast("Saved");
+      if (alertThem) sendNewAlert(r.data);
     } catch(err){ $("ferr").textContent = "Save failed: " + errText(err); $("fOk").disabled = false; }
   };
 }
@@ -1043,6 +1046,44 @@ async function welcomesPage(){
   if (cur !== "welcomes") return;
   $("page").innerHTML = '<div class="stats"><div class="stat"><small>Messages sent</small><b>' + rows.length + '</b></div><div class="stat"><small>Read</small><b>' + rows.filter(x => x.seen_at).length + '</b></div></div><div class="list">' +
     (rows.length ? rows.map(x => '<div class="row"><div class="rinfo"><b style="white-space:normal">' + esc(x.name || x.email || "Member") + '</b><small>' + esc(x.email || "") + '</small><small style="white-space:normal">' + esc(x.message) + '</small><div class="tags"><span class="tag">' + esc(fmtDate(x.created_at)) + '</span><span class="tag">' + (x.seen_at ? "Read" : "Not read yet") + '</span></div></div></div>').join("") : '<div class="empty">No welcome messages yet.</div>') + '</div>';
+}
+
+/* ---------- NEW TITLE ALERT ---------- */
+async function sendNewAlert(item){
+  try {
+    const s = (await supabase.auth.getSession()).data.session || {};
+    const res = await fetch(SB_URL + "/functions/v1/send-push", { method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + s.access_token },
+      body: JSON.stringify({ title: "New on MJ Streams", message: item.title + (item.vj_name ? " · " + item.vj_name : "") + " is ready to watch.", url: location.origin + "/", image: item.poster_url || undefined }) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.error || out.ok === false) throw new Error(out.error || "HTTP " + res.status);
+    toast("Saved and alert sent");
+  } catch (e) { toast("Saved, but the alert failed: " + errText(e), true); }
+}
+
+/* ---------- MONEY ---------- */
+async function moneyPage(){
+  let rows = [];
+  for (let from = 0; ; from += 1000) {
+    const r = await supabase.from("subscribers").select("*").order("id").range(from, from + 999);
+    if (r.error) throw r.error;
+    rows = rows.concat(r.data || []);
+    if ((r.data || []).length < 1000) break;
+  }
+  if (cur !== "money") return;
+  const when = x => new Date(x.started_at || x.created_at), amt = x => Number(x.amount) || 0;
+  const sum = l => l.reduce((t, x) => t + amt(x), 0), ugx = v => "UGX " + v.toLocaleString();
+  const now = new Date(), day = d => d.toDateString();
+  const days = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return { d, v: sum(rows.filter(x => day(when(x)) === day(d))) }; });
+  const max = Math.max(1, ...days.map(x => x.v));
+  const plans = {}; rows.forEach(x => { const p = x.plan || "-"; plans[p] = (plans[p] || 0) + 1; });
+  const top = Object.entries(plans).sort((x, y) => y[1] - x[1])[0];
+  const soon = rows.filter(x => { const l = new Date(x.expires_at) - now; return l > 0 && l < 7 * 864e5; }).sort((x, y) => new Date(x.expires_at) - new Date(y.expires_at));
+  const stat = (l, v) => '<div class="stat"><small>' + l + '</small><b>' + v + '</b></div>';
+  $("page").innerHTML = '<div class="stats">' + stat("Today", ugx(days[13].v)) + stat("This month", ugx(sum(rows.filter(x => when(x).getMonth() === now.getMonth() && when(x).getFullYear() === now.getFullYear())))) + stat("All time", ugx(sum(rows))) + stat("Top pass", top ? esc(String(top[0]).toUpperCase()) : "-") + '</div>' +
+    '<div class="box"><h3>Last 14 days</h3><div style="display:flex;align-items:flex-end;gap:4px;height:130px">' + days.map(x => '<div title="' + esc(day(x.d) + ": " + ugx(x.v)) + '" style="flex:1;height:' + Math.max(2, x.v / max * 100) + '%;background:var(--acc);border-radius:4px 4px 0 0"></div>').join("") + '</div><small style="color:var(--mute)">Best day: ' + ugx(Math.max(...days.map(x => x.v))) + '</small></div>' +
+    '<div class="box"><h3>Ending within 7 days (' + soon.length + ')</h3><div class="list">' + (soon.map(x => { let p = String(x.phone || "").replace(/\D/g, ""); if (p.startsWith("0")) p = "256" + p.slice(1);
+      return '<div class="row"><div class="rinfo"><b>' + esc(x.name || x.email || x.phone || "Member") + '</b><small>Ends ' + esc(fmtDate(x.expires_at)) + '</small></div>' + (p ? '<div class="acts"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + p + '?text=' + encodeURIComponent("Hi, your MJ Streams pass is ending soon. Would you like to renew?") + '">WhatsApp</a></div>' : '') + '</div>'; }).join("") || '<div class="empty">Nobody is about to expire.</div>') + '</div></div>';
 }
 
 /* ---------- SUBSCRIBERS ---------- */
@@ -1767,7 +1808,7 @@ async function lockBox(){
   $("page").insertAdjacentHTML("afterbegin", '<div class="box"><h3>Client admin on main site</h3><p style="color:var(--mute)">' + (on ? "LOCKED. It will not open." : "Open for viewing only.") + '</p><button class="btn pri" id="lkBtn">' + (on ? "Unlock" : "Lock") + '</button></div>');
   $("lkBtn").onclick = async () => { try { await putSet("client_lock", { on: !on }); toast("Saved"); go("settings"); } catch(e){ toast(errText(e), true); } };
 }
-const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, pushpeople: pushPeoplePage, welcomes: welcomesPage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
+const RENDER = { converter: converterPage, reports: reportsPage, clientaccess: clientAccessPage, stats: statsPage, controls: controlsPage, passes: passesPage, accounts: accountsPage, design: designPage, content: contentPage, dashboard, movies: () => listPage("movies"), series: () => listPage("series"), live: livePage, notifications: notificationsPage, pushpeople: pushPeoplePage, welcomes: welcomesPage, money: moneyPage, subscribers: subscribersPage, settings: async () => { await settingsPage(); await maintBox(); await lockBox(); } };
 
 /* ---------- start ---------- */
 modalInit();
