@@ -40,5 +40,11 @@
   "categories": [
     "entertainment",
     "video"
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "app.web.mjstreams"
+    }
   ]
 }
